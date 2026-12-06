@@ -1,8 +1,8 @@
 title: 'Chopdrop'
 kind: game
 description: 'An arcade helicopter game for the browser: fly about, pick deliveries up, and set them down where they are wanted.'
-picture: ../pictures/chopdrop.png
-pictureAlt: 'A small helicopter on a helipad on an island of palms and pines, the sea beyond.'
+picture: ../pictures/chopdrop.webp
+pictureAlt: 'The Chopdrop title in fat yellow letters over an orange and white helicopter flying above a coast of pines, a harbour town and a hilltop helipad.'
 url: https://copter.ooer.com
 loop: ../loops/chopdrop.webm
 needs: []
