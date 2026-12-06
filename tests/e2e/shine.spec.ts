@@ -244,8 +244,12 @@ test.describe('a mouse', () => {
     page,
   }) => {
     await ready(page);
-    await firstRowInView(page);
-    const card = cardOf(page, 'chess');
+    // Chess is the second row's first card since the rows were put in a new
+    // order (2026-12-06); its row is brought to the middle of the window.
+    const card = page.locator('li.card[data-entry="chess"]').first();
+    await card.evaluate((el) => {
+      el.scrollIntoView({ block: 'center', behavior: 'instant' });
+    });
     expect(await card.getAttribute('data-best')).toBeNull();
     expect(await card.getAttribute('data-finish')).toBe('reverse');
     expect(Object.values(await setOn(card)).join('')).toBe('');

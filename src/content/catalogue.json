@@ -13,22 +13,23 @@
       "title": "Play now",
       "sites": [
         "aquaclysm",
-        "tiny-slots",
-        "chess",
         "ooergolf",
         "pushminer",
         "chopdrop",
-        "petz-9000"
+        "petz-9000",
+        "coinpush"
       ]
     },
     {
       "id": "more-to-play",
       "title": "More to play",
       "sites": [
+        "chess",
+        "tiny-slots",
+        "quack-attack",
         "book-worm",
         "codex-squadron",
         "propshop",
-        "coinpush",
         "fruit-machine"
       ]
     },
@@ -43,10 +44,11 @@
       "sites": ["nuclear-fishin", "snappy", "ooerrace"]
     },
     {
-      "id": "arcade",
-      "title": "Arcade",
+      "id": "experiments",
+      "title": "Experiments",
       "sites": [
-        "quack-attack",
+        "artshape",
+        "ooer-art",
         "pong",
         "mccree",
         "smash",
@@ -58,14 +60,12 @@
       "id": "generative-art",
       "title": "Generative art",
       "sites": [
-        "ooer-art",
         "mandala",
         "autograph",
         "pixel-heart",
         "snowfall",
         "light",
-        "disco",
-        "artshape"
+        "disco"
       ]
     },
     {

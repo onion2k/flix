@@ -676,7 +676,7 @@ test.describe('the shine', () => {
   });
 });
 
-// The Arcade row on a touch phone, at its end: the one picture of what a
+// The Experiments row on a touch phone, at its end: the one picture of what a
 // touch-only screen alone draws. The cards that play by touch come first and
 // the two that need more (Pong a keyboard, Scratchy a mouse) last, each saying
 // so on its front under its title (plans: needs). Every other phone picture
@@ -689,7 +689,7 @@ test.describe('a touch phone', () => {
     hasTouch: true,
   });
 
-  test('the Arcade row at its end on a touch phone, the needs lines on the fronts', async ({
+  test('the Experiments row at its end on a touch phone, the needs lines on the fronts', async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -698,7 +698,7 @@ test.describe('a touch phone', () => {
       page.locator('section.row[data-arrows]').first(),
     ).toBeAttached();
     await settle(page);
-    const row = page.locator('section#arcade');
+    const row = page.locator('section#experiments');
     await row.evaluate((el: HTMLElement) => {
       const strip = el.querySelector<HTMLElement>('.strip');
       if (strip === null) throw new Error('no strip');
@@ -712,7 +712,7 @@ test.describe('a touch phone', () => {
           requestAnimationFrame(() => requestAnimationFrame(() => done())),
         ),
     );
-    await expect(row).toHaveScreenshot('arcade-touch-phone-390.png', {
+    await expect(row).toHaveScreenshot('experiments-touch-phone-390.png', {
       ...TOLERANCE,
     });
   });

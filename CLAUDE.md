@@ -930,7 +930,7 @@ The nine points of the definition of done, as this project has them.
 
 - **The subdomain sites' cards are drafts** (2026-11-25): twenty-three of
   the ooer.com subdomains found by certificate transparency (crt.sh) and
-  DNS, in four rows (Arcade, Generative art, Music, Tools for the web), less
+  DNS, in four rows (Arcade, called Experiments since 2026-12-06, Generative art, Music, Tools for the web), less
   the blog, Speedlify, React Neon's docs and a Storybook, by the owner's
   choice. Their titles, descriptions and alt words are Claude's drafts for
   the owner to edit. Their pictures were screenshots of that day until
