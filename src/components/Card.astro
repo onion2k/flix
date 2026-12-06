@@ -100,7 +100,11 @@ const tail = rest.slice(rest.lastIndexOf(' ') + 1);
 
 // The same three files <Picture> would make (AVIF, WebP, then the JPEG that
 // is the fallback), written here so that their addresses can go in data-
-// attributes instead of src and srcset.
+// attributes instead of src and srcset. The JPEG is written as its one address
+// and not at each width: a browser that runs the page's script and reads
+// neither AVIF nor WebP is rare enough that the list was not worth its bytes on
+// every late card, which is nearly every card (the page's budget without
+// pictures, gates/weight.json). The <noscript> picture keeps every width.
 const [avif, webp, jpeg] = late
   ? await Promise.all([
       getImage({ ...shared, format: 'avif' }),
@@ -137,7 +141,6 @@ const [avif, webp, jpeg] = late
             />
             <img
               data-src={jpeg.src}
-              data-srcset={jpeg.srcSet.attribute}
               data-alt={card.pictureAlt}
               alt=""
               sizes={sizes}

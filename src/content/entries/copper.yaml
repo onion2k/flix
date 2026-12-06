@@ -1,7 +1,7 @@
 title: 'Copper'
 kind: tool
 description: 'A node editor for shaders: wire time and inputs into a shader and watch it run.'
-picture: ../pictures/copper.png
-pictureAlt: 'Two nodes wired together on a grid, a timer feeding a shader that draws red and black chevrons.'
+picture: ../pictures/copper.webp
+pictureAlt: 'The Copper title over small panels of a clock, a wave and sliders, wired through a swirl pattern to a glass ball of swirls.'
 url: https://copper.ooer.com
 needs: [mouse]

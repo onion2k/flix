@@ -1,7 +1,7 @@
 title: 'Autograph'
 kind: toy
 description: 'Two iterators and an oscillator trace a curve, like a harmonograph.'
-picture: ../pictures/autograph.png
-pictureAlt: 'A red ring of finely traced lines beside three grey dials.'
+picture: ../pictures/autograph.webp
+pictureAlt: 'The Autograph title over a brass and wood drawing machine whose pen traces a looping figure of eight on paper, on a desk in a library.'
 url: https://autograph.ooer.com
 needs: []

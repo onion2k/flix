@@ -1,7 +1,7 @@
 title: 'BG'
 kind: tool
 description: 'A gradient background built from four corner colours, with its CSS to copy.'
-picture: ../pictures/bg.png
-pictureAlt: 'A square of purple, pink and cyan gradient between four colour pickers, its CSS laid over it.'
+picture: ../pictures/bg.webp
+pictureAlt: 'The letters BG over a glass panel filled with a gradient from pink through purple to teal and yellow, a card of gradient code beneath it.'
 url: https://bg.ooer.com
 needs: []

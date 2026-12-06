@@ -1,7 +1,7 @@
 title: 'Advent Calendar'
 kind: toy
 description: 'Twenty-four doors to open, one for each day of December.'
-picture: ../pictures/advent-calendar.png
-pictureAlt: 'A grid of white doors on a mint green ground scattered with snowflakes.'
+picture: ../pictures/advent-calendar.webp
+pictureAlt: 'The Advent Calendar title over a gingerbread house fronted with numbered doors, some open on toys, in a snowy village.'
 url: https://advent.ooer.com
 needs: []

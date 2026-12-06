@@ -1,8 +1,8 @@
 title: 'Coinpush'
 kind: game
 description: 'A coin pusher, the arcade kind.'
-picture: ../pictures/coinpush.png
-pictureAlt: 'A dark coin-pusher machine: a field of pegs above shelves crowded with gold coins.'
+picture: ../pictures/coinpush.webp
+pictureAlt: 'The Coinpush title over a red coin pusher machine heaped with gold coins spilling from its shelves, in a neon arcade.'
 url: https://onion2k.github.io/coinpush/
 needs: []
 requires: [webgpu]

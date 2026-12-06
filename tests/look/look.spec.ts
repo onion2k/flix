@@ -41,27 +41,21 @@ const LATE_IDS = readRows()
 const TOLERANCE = { maxDiffPixels: 20, threshold: 0.02 };
 
 /**
- * Fonts ready, every image loaded now and decoded, with no timeout. The late
- * rows' pictures wait for script until their row is near, so first the page
- * is scrolled to its foot a window at a time and back as a reader would, and
- * every picture is waited for to have an address. A page with no late row has none to wait for.
+ * Fonts ready, every image loaded now and decoded, with no timeout. A late
+ * card's picture waits for script until it is near showing, down the page or
+ * along its row, and a picture taken after a strip has been moved must not
+ * race one arriving, so first the page is told it is about to be printed,
+ * which brings every late picture in at once (src/scripts/pictures.ts), and
+ * every picture is waited for to have an address. That a picture waits, and
+ * what brings it in, is held by tests/e2e/late.spec.ts and not here.
  */
 async function settle(page: Page): Promise<void> {
-  await page.evaluate(async () => {
-    const frames = () =>
-      new Promise<void>((done) =>
-        requestAnimationFrame(() => requestAnimationFrame(() => done())),
-      );
-    // A window's height at a time, so that every row is passed through: a row
-    // jumped over is not near at any moment, and so is not brought in.
-    const foot = document.documentElement.scrollHeight;
-    for (let at = 0; at < foot; at += window.innerHeight) {
-      window.scrollTo(0, at);
-      await frames();
-    }
-    window.scrollTo(0, 0);
-    await frames();
-  });
+  // A page with no rows (the 404, the privacy page) has none to wait for.
+  if ((await page.locator('section.row').count()) > 0)
+    await expect(
+      page.locator('section.row[data-arrows]').first(),
+    ).toBeAttached();
+  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
   await expect(page.locator('section.row img[data-src]')).toHaveCount(0);
   await page.evaluate(async () => {
     await document.fonts.ready;
@@ -380,7 +374,12 @@ test('the top of the home page at 1440 with the hero’s loop held at 2.0 second
         [...document.images]
           .filter((image) => {
             const box = image.getBoundingClientRect();
-            return box.top < window.innerHeight && box.bottom > 0;
+            return (
+              box.top < window.innerHeight &&
+              box.bottom > 0 &&
+              box.left < window.innerWidth &&
+              box.right > 0
+            );
           })
           .every((image) => image.complete && image.naturalWidth > 0),
       ),

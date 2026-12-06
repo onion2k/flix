@@ -1,7 +1,7 @@
 title: 'Quack Attack'
 kind: game
 description: 'Aim a cannon by rotation and elevation and knock the rubber ducks off the wall.'
-picture: ../pictures/quack-attack.png
-pictureAlt: 'A cannon in the foreground aimed at a brick wall on a green field, rubber ducks in hats on its posts, with rotation and elevation dials and a red fire button.'
+picture: ../pictures/quack-attack.webp
+pictureAlt: 'The Quack Attack title over a toy cannon firing a red ball at rubber ducks on a brick wall, knocking them off with a splash, at a funfair.'
 url: https://q3a.ooer.com
 needs: []

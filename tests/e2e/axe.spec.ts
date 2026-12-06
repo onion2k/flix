@@ -161,17 +161,35 @@ test('the home page has no axe violation once the late rows have loaded', async 
   await page.goto('/');
   await expect(page.locator('section.row[data-arrows]').first()).toBeAttached();
   // Scroll down through every row, as a reader does, and wait for every
-  // picture to come. A jump straight to the foot passes the middle rows by,
-  // and their pictures are rightly never asked for.
+  // picture the window shows any of to come. A jump straight to the foot
+  // passes the middle rows by, and their pictures are rightly never asked
+  // for, as those out of sight along a row are not.
+  let reached = 0;
   for (const row of await page.locator('section.row').all()) {
     await row.scrollIntoViewIfNeeded();
-    await expect(row.locator('img[data-src]')).toHaveCount(0);
+    await expect
+      .poll(() =>
+        row.locator('img').evaluateAll((all: HTMLImageElement[]) =>
+          all
+            .filter((img) => {
+              const box = img.getBoundingClientRect();
+              return box.right > 0 && box.left < innerWidth;
+            })
+            .every((img) => !img.hasAttribute('data-src')),
+        ),
+      )
+      .toBe(true);
+    reached += await row.locator('img:not([data-src])').count();
   }
-  await expect(page.locator('section.row img[data-src]')).toHaveCount(0);
+  expect(reached).toBeGreaterThan(8);
   await page.waitForFunction(() =>
-    // The pictures of a feature candidate that is hidden are never fetched.
+    // The pictures of a feature candidate that is hidden are never fetched,
+    // nor a card's that has not been near showing.
     [...document.images]
-      .filter((img) => img.closest('[hidden]') === null)
+      .filter(
+        (img) =>
+          img.closest('[hidden]') === null && !img.hasAttribute('data-src'),
+      )
       .every((img) => img.complete && img.naturalWidth > 0),
   );
   await audit(page, 'home with the late rows loaded');

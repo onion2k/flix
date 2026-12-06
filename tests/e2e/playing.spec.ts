@@ -237,7 +237,7 @@ function isPlaying(video: Locator): Promise<boolean> {
   );
 }
 
-/** Every picture of a row has arrived (loaded now). */
+/** Every picture of a row that the window shows any of has arrived (loaded now). */
 async function rowArrived(page: Page, row: number): Promise<void> {
   await expect
     .poll(() =>
@@ -246,7 +246,12 @@ async function rowArrived(page: Page, row: number): Promise<void> {
         .nth(row)
         .locator('.frame img')
         .evaluateAll((all: HTMLImageElement[]) =>
-          all.every((image) => image.complete && image.naturalWidth > 0),
+          all
+            .filter((image) => {
+              const box = image.getBoundingClientRect();
+              return box.right > 0 && box.left < innerWidth;
+            })
+            .every((image) => image.complete && image.naturalWidth > 0),
         ),
     )
     .toBe(true);

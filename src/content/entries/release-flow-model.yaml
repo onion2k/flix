@@ -1,7 +1,7 @@
 title: 'Release Flow Model'
 kind: toy
 description: 'An interactive simulator for how work flows through a multi-team release train.'
-picture: ../pictures/release-flow-model.png
-pictureAlt: 'A dense page of text columns above a timeline chart of work moving through a release.'
+picture: ../pictures/release-flow-model.webp
+pictureAlt: 'The Release Flow Model title over a smiling toy train pulling wagons past stations marked Design, Build, Test and Ship.'
 url: https://allaboard.ooer.com
 needs: []

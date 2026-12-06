@@ -1,7 +1,7 @@
 title: 'EmojiLayer'
 kind: tool
 description: 'An emoji layer for OBS.'
-picture: ../pictures/emoji-layer.png
-pictureAlt: 'Rows of emoji on a dark strip above a white page.'
+picture: ../pictures/emoji-layer.webp
+pictureAlt: 'The EmojiLayer title over hearts, a laughing face and a thumbs up bursting from a monitor that shows a streamer waving.'
 url: https://emoji.ooer.com
 needs: []

@@ -1,7 +1,7 @@
 title: 'coinpusher'
 kind: toy
 description: 'A coinpush arcade game toy thing in React, react-three-fiber, and three.js.'
-picture: ../pictures/coinpusher.png
-pictureAlt: 'A pale coin-pusher cabinet seen from above, pink pegs on its back wall and white coins on a green shelf.'
+picture: ../pictures/coinpusher.webp
+pictureAlt: 'The Coinpusher title over a pink and teal seaside coin pusher holding coins, rubber ducks and a teddy bear, on a pier.'
 url: https://coins.ooer.com
 needs: []

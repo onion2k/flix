@@ -1,7 +1,7 @@
 title: 'Mandala'
 kind: toy
 description: 'Type a name and it becomes a mandala.'
-picture: ../pictures/mandala.png
-pictureAlt: 'A round mandala of green, yellow and purple petals on black, with the name Chris above it.'
+picture: ../pictures/mandala.webp
+pictureAlt: 'The Mandala title over a round jewelled flower pattern in many colours, the letters of the word flying into it from a key marked M.'
 url: https://mandala.ooer.com
 needs: []

@@ -245,9 +245,12 @@ test.describe('a picture that fails, a colour that is not one, and no ease', () 
     test(`a data-waiting of ${bad} is not used`, async ({ page }) => {
       await page.route('**/', async (route) => {
         const response = await route.fetch();
+        // The first late frame of Toys, which is not the page's first.
         const body = (await response.text()).replace(
-          /data-waiting="#[0-9a-f]{6}"/,
-          `data-waiting="${bad}"`,
+          new RegExp(
+            `(data-entry="${toys.entries[0] ?? ''}"[\\s\\S]*?)data-waiting="#[0-9a-f]{6}"`,
+          ),
+          `$1data-waiting="${bad}"`,
         );
         await route.fulfill({ response, body });
       });
@@ -259,7 +262,6 @@ test.describe('a picture that fails, a colour that is not one, and no ease', () 
       await expect.poll(() => gate.held()).toBeGreaterThanOrEqual(1);
       const frames = row.locator(FRAME);
       const { panel } = await tokens(page);
-      // Document order: the first late frame in the page is the first of Toys.
       await expect(frames.first()).toHaveAttribute('data-waiting', bad);
       const own = await frames
         .first()

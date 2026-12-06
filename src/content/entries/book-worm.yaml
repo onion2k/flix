@@ -1,8 +1,8 @@
 title: 'Book Worm'
 kind: game
 description: 'A word-grid game: drag across the letter grid to create words and score points.'
-picture: ../pictures/book-worm.png
-pictureAlt: 'A grid of blue letter tiles, eight across, under the title Book Worm.'
+picture: ../pictures/book-worm.webp
+pictureAlt: 'The Book Worm title over a green worm in glasses on a tray of blue letter tiles, the word READ lit in yellow, among piles of books in a library.'
 url: https://bookworm.ooer.com
 loop: ../loops/book-worm.webm
 needs: []

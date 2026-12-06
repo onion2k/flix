@@ -1,7 +1,7 @@
 title: 'McCree'
 kind: toy
 description: 'Go for your guns: every click puts a shot through the page.'
-picture: ../pictures/mccree.png
-pictureAlt: 'A dark grid of empty panels with glowing bullet holes scattered across it.'
+picture: ../pictures/mccree.webp
+pictureAlt: 'The McCree title on a wooden sign over a grinning cowboy with a big moustache holding up a revolver in a desert town.'
 url: https://mccree.ooer.com
 needs: []

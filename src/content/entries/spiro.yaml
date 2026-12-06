@@ -1,7 +1,7 @@
 title: 'Spiro'
 kind: toy
 description: 'Spirograph curves, drawn from the pattern and style you set.'
-picture: ../pictures/spiro.png
-pictureAlt: 'A thin looping curve on a dark ground beside a panel of pattern and style settings.'
+picture: ../pictures/spiro.webp
+pictureAlt: 'The Spiro title over a toothed wheel and a pen drawing looping petals of rainbow light against a starry sky.'
 url: https://spiro.ooer.com
 needs: []

@@ -1,8 +1,8 @@
 title: 'Codex Squadron'
 kind: game
 description: "A small shoot-'em-up prototype."
-picture: ../pictures/codex-squadron.png
-pictureAlt: 'The Codex Squadron title over a dark blue sea and a green coast seen from above.'
+picture: ../pictures/codex-squadron.webp
+pictureAlt: 'The Codex Squadron title over three bright fighter ships firing lasers through an asteroid field, a purple nebula behind.'
 url: https://shump.ooer.com
 loop: ../loops/codex-squadron.webm
 needs: []

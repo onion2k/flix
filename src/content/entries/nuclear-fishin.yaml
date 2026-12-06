@@ -1,8 +1,8 @@
 title: "Nuclear Fishin'"
 kind: game
 description: 'A calm, cosy fishing game in 3D, for a phone or a desktop.'
-picture: ../pictures/nuclear-fishin.png
-pictureAlt: 'A green lake below a dark rock face with two waterfalls, pine trees to the left.'
+picture: ../pictures/nuclear-fishin.webp
+pictureAlt: 'The Nuclear Fishin title over a laughing angler in a boat hooking a glowing green fish, a cooling tower on the far shore.'
 url: https://fish.ooer.com
 loop: ../loops/nuclear-fishin.webm
 needs: []

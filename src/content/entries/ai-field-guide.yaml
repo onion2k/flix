@@ -1,7 +1,7 @@
 title: 'The AI field guide'
 kind: tool
 description: 'A field guide to AI: what it is, how to use it well, how it works underneath, and what is out there.'
-picture: ../pictures/ai-field-guide.png
-pictureAlt: 'The title The AI field guide in large black letters above an introduction and a blue start button.'
+picture: ../pictures/ai-field-guide.webp
+pictureAlt: 'The AI Field Guide title in a jungle, an explorer with binoculars and two small robots behind a notebook of robot sketches.'
 url: https://ai.ooer.com
 needs: []

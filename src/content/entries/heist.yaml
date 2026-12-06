@@ -1,8 +1,8 @@
 title: 'heist'
 kind: toy
 description: "A gemmologist's bench: cut stones drawn by a path tracer, with everything about the cut, the facets and the species laid over them."
-picture: ../pictures/heist.png
-pictureAlt: 'A cut diamond lit on a dark bench, with panels of its measurements and facets on either side.'
+picture: ../pictures/heist.webp
+pictureAlt: 'The Heist title in gold over a huge cut diamond among a ruby, a sapphire and an emerald on dark velvet, with a loupe and tweezers beside them.'
 url: https://heist.ooer.com
 loop: ../loops/heist.webm
 needs: []

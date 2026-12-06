@@ -9,7 +9,8 @@ with Astro into plain files and served by Netlify from `main`, at
 This file says how the project is changed. It was written on 2026-11-22
 from commit `d955f12`, when only the scaffold existed; each part of
 `plans/first-site.md` moved it on as it landed, `plans/cards.md` moved
-it on, on 2026-11-23, and `plans/foils.md` on 2026-11-24. How work is done is the
+it on, on 2026-11-23, `plans/foils.md` on 2026-11-24, and the painted
+covers and the late cards on 2026-12-06. How work is done is the
 guardrails kit's: this project carries no copy of it, and is held to
 `~/projects/guardrails/GUARDRAILS.md` and, as a website, to
 `~/.claude/rules/websites.md`. The bar is WCAG 2.2 AAA, less 3.1.3 to
@@ -169,12 +170,15 @@ commit of its own that says what it is for.
   (`--size-arrow-width`, never less than `--size-target`), whichever is
   wider, so a card at rest starts clear of Previous; the first card, at the
   strip's very start, rests at the gutter, where no Previous shows. `src/scripts/pictures.ts` brings in the
-  pictures of the **late rows**
-  (every row after the second, `LATE_ROWS_FROM` in `Row.astro`): a late
-  card's `<picture>` holds its addresses in `data-` attributes and the
-  ordinary picture sits beside it in a `<noscript>`, and an
-  IntersectionObserver on each late row (`MARGIN`, 300px) moves them into
-  `srcset` and `src`; it also checks each frame's `data-waiting` with
+  pictures of the **late cards** (every card but the first row's first four,
+  `isLate` in `Row.astro`): a late card's `<picture>` holds its addresses in
+  `data-` attributes (the JPEG as one address, not at each width) and the
+  ordinary picture sits beside it in a `<noscript>`, and one
+  IntersectionObserver over every late frame moves them into `srcset` and
+  `src` when the frame is within `MARGIN` (300px) of showing, below the
+  window (`rootMargin`) or along its row past the strip's edge
+  (`scrollMargin`), each picture by itself and not its row together;
+  it also checks each frame's `data-waiting` with
   `colour.ts` and sets `--waiting` through the CSSOM, and marks a picture
   `data-arrived` when it loads or fails. `src/scripts/drag.ts` lets a mouse drag a strip from `dragging.ts` (touch and pen are left to the browser). `src/scripts/moving.ts` reads the cards' live controls at each
   move and the gamepad (only while one is connected), and focuses, from
@@ -583,8 +587,9 @@ Every new thing is taken through each of these that it can reach.
 |                                     | to each end and back, 341 to 2290 and in the bands,     |
 |                                     | the very start too, both motions; swipe                 |
 | `tests/e2e/drag.spec.ts`            | a mouse drag, nothing flipped; touch left alone         |
-| `tests/e2e/late.spec.ts`            | late rows: unfetched, then fetched by scroll,           |
-|                                     | address, Tab, print, no observer; no address in markup  |
+| `tests/e2e/late.spec.ts`            | late cards: only those near showing fetched, down the   |
+|                                     | page and along a row; scroll, a strip moved, address,   |
+|                                     | Tab, print, no observer; no address in markup           |
 | `tests/e2e/keyboard.spec.ts`        | real Tab: order, ring, uncovered; 44px; arrows, Pause   |
 | `tests/e2e/moving.spec.ts`          | arrows through live controls; a stood-in pad, stepped   |
 | `tests/e2e/contrast.spec.ts`        | drawn text 7:1 (large 4.5:1), Tab rings and Pause 3:1;  |
@@ -718,9 +723,17 @@ The nine points of the definition of done, as this project has them.
   `catalogue-file.test.ts`. A site left out of it by accident is only
   said on the build's output, and nothing fails.
 - **No licence or unused-dependency check.** `npm run audit` is by hand.
-- **Late rows' pictures depend on script when it is on.** If
-  `pictures.ts` fails to run (an error, a blocked file) the late rows
-  keep their panel colour and no picture; the words stand and nothing
+- **Late cards' pictures depend on script when it is on,** and that is
+  now every card but the first row's first four (2026-12-06, for the
+  painted covers). The margin along a row is the observer's `scrollMargin`
+  (Chromium 120 and later; seen in Chromium alone): a browser without it
+  fetches a picture as its frame's edge shows, with no lead, and nothing here
+  sees that. A card paged or swiped to may show its waiting colour for a
+  moment; nothing times it. The look pictures bring every late picture in
+  first (`beforeprint`), so they hold the look and not the waiting. A phone's
+  first screen fetches its second row too, which is within the margin. If
+  `pictures.ts` fails to run (an error, a blocked file) the late cards
+  keep their waiting colour and no picture; the words stand and nothing
   holds that case. The waiting colour's rule is held by unit tests on
   made-up pixels; against the real pictures only the look picture shows
   it. `loading="lazy"` alone does not wait (Chromium fetched
@@ -866,9 +879,10 @@ The nine points of the definition of done, as this project has them.
   DNS, in four rows (Arcade, Generative art, Music, Tools for the web), less
   the blog, Speedlify, React Neon's docs and a Storybook, by the owner's
   choice. Their titles, descriptions and alt words are Claude's drafts for
-  the owner to edit, and their pictures are screenshots of that day, at
-  1280 by 800, some after a press (Quack Attack, Smash, Pong, McCree,
-  Scratchy) and some with the GPU on (Disco, Artshape). None has a loop. A
+  the owner to edit. Their pictures were screenshots of that day until
+  2026-12-06, when every card took the owner's painted cover (1672 by 941,
+  kept as WebP at quality 90; the alt words are Claude's, from each cover).
+  The Forza tracker's cover is lettered Car Tracker. None has a loop. A
   subdomain made later is found by nothing here. A tool's link says "Play
   <title>", as every card's does.
 

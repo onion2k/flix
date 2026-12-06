@@ -1,8 +1,8 @@
 title: 'Fruit Machine'
 kind: game
 description: 'An interactive, browser-based slot cabinet rendered in real time. Spin the reels, latch individual columns with hold buttons, and watch the cabinet spring to life.'
-picture: ../pictures/fruit-machine.png
-pictureAlt: 'A gold fruit machine with three reels of fruit and a dot-matrix sign above them.'
+picture: ../pictures/fruit-machine.webp
+pictureAlt: 'The Fruit Machine title on a red and gold machine in a pub, its reels showing cherries, BAR and lemons, coins in its tray.'
 url: https://slots.ooer.com
 loop: ../loops/fruit-machine.webm
 needs: []

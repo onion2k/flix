@@ -1,7 +1,7 @@
 title: 'Pixel Heart'
 kind: toy
 description: 'A grid of pixel hearts in shades of pink and purple.'
-picture: ../pictures/pixel-heart.png
-pictureAlt: 'Rows of pixelated hearts in pinks and purples on white, each turned a little differently.'
+picture: ../pictures/pixel-heart.webp
+pictureAlt: 'The Pixel Heart title in blocky pink letters over rows of pixel hearts in pinks and purples around one large heart.'
 url: https://pixelheart.ooer.com
 needs: []

@@ -1,7 +1,7 @@
 title: 'Synthboard'
 kind: toy
 description: 'A retro synthwave drum board: pick sounds and lay down a track.'
-picture: ../pictures/synthboard.png
-pictureAlt: 'A grid of neon synthwave pictures above a list of drum sounds and a sequencer.'
+picture: ../pictures/synthboard.webp
+pictureAlt: 'The Synthboard title over a pad of sixteen lit coloured squares with knobs at its corners, on a neon grid before a setting sun and palm trees.'
 url: https://synth.ooer.com
 needs: []
