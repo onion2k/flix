@@ -75,9 +75,9 @@ commit of its own that says what it is for.
   stop. `dragging.ts` says, from a mouse's press and where it is now, whether that is a drag and where the strip is then scrolled. `colour.ts` says whether text is a colour the page may
   use (`#` and six lower-case hex digits, nothing else), and works out the
   colour a picture waits in from the pixels of a small copy of it, and the
-  colour a row glows in from that (`glowColour`: the same hue, darkened only
-  if it weighs more than `GLOW_MOST`, 0.07 of relative luminance, so the
-  page's words are 7:1 over it).
+  colour a row glows in from that (`glowColour`: the same hue made purer and
+  brought to `GLOW_MOST`, 0.12 of relative luminance, and no more, so a row
+  title is 4.5:1 over it).
   `fitting.ts` says what a site needs to be played (`NEEDS`: `keyboard`,
   `mouse`, `gamepad`, each one required; an empty list plays by touch,
   mouse or keys alike), whether it fits a touch screen (`fitsTouch`: only an
@@ -204,7 +204,7 @@ commit of its own that says what it is for.
   `hero`, `playing` and `shine`. **The deep space ground** (the owner's,
   2026-12-06, from the mocks in `plans/ground-look/`): on the home page, once
   script has run (`body:has(.row[data-arrows])`), `site.css` draws behind
-  everything four clouds of colour (`--color-space-*`, `body::before`) and
+  everything five clouds of colour (`--color-space-*`, `body::before`) and
   stars (`public/stars.svg`, a tile made by `tools/stars.mjs`, drawn at two
   sizes in `body::after`), both fixed to the window; and each row glows behind
   its cards (`.row::before`) in the colours of its first three covers, which
@@ -212,8 +212,11 @@ commit of its own that says what it is for.
   `src/scripts/ground.ts` checks with `asColour` and sets as `--glow-1` to
   `--glow-3` through the CSSOM. Nothing is added, blended or filtered: clouds
   and glows are laid one over another, so no pixel of the ground is lighter
-  than the lightest cloud, and every cloud and glow keeps the text 7:1, the
-  accent 4.5:1 and a page mark 3:1. It moves only with the reader's scroll
+  than the lightest cloud. **Only large words sit on it,** the row titles:
+  every cloud and glow keeps large text 4.5:1 and the accent and a page mark
+  3:1, which is brighter than small words allow (made bolder at the owner's
+  asking the same day), so the header and the footer keep the plain ground
+  on every page. It moves only with the reader's scroll
   (`animation-timeline: scroll()`, the stars further than the clouds, inside
   the no-preference block; the timeline is in a rule of its own because the
   minifier folds it into the `animation` shorthand, which no browser then
@@ -560,8 +563,10 @@ Every new thing is taken through each of these that it can reach.
   block.
 - The ground: drawn on the home page with script, plain with script off, on
   the 404 and privacy pages and under forced colours; still under reduced
-  motion and when nothing scrolls; the words over its lightest pixel at the
-  top, middle and foot of the page, at a desk and a phone. A test that waits
+  motion and when nothing scrolls; a title, the accent and a mark over its
+  lightest pixel at the top, middle and foot of the page, at a desk and a
+  phone; no small word on it at any width (a new part of the home page that
+  is not a tile or a panel needs a ground of its own or large words). A test that waits
   for animations to end counts only those on the document's timeline, since
   the ground's are on the scroll's and never end.
 - `forced-colors`.
@@ -588,7 +593,7 @@ Every new thing is taken through each of these that it can reach.
 |                                     | and every foil token read by site.css                   |
 | `tests/unit/contrast.test.ts`       | listed pairs: text 7:1, edges and rings 3:1; the ink on |
 |                                     | every colour of every tile, the ice's floor; the text,  |
-|                                     | accent and page mark on every cloud and heaviest glow   |
+|                                     | a title, accent and page mark on every cloud and glow   |
 | `tests/unit/schema.test.ts`         | an entry and the rows file refused by path or name      |
 | `tests/unit/rows.test.ts`           | the page's model, best, finishes, the words, refusals   |
 | `tests/unit/catalogue-file.test.ts` | the real catalogue.json and its site files              |
@@ -653,8 +658,9 @@ Every new thing is taken through each of these that it can reach.
 |                                     | cropped as the picture is on a phone                    |
 | `tests/e2e/ground.spec.ts`          | the deep space ground: drawn with script on the home    |
 |                                     | page only, each row's glow as written, a bad one unset; |
-|                                     | words 7:1, accent 4.5:1, mark 3:1 over its lightest     |
-|                                     | pixel; none forced or script off; moves by scroll alone |
+|                                     | titles 4.5:1, accent and mark 3:1 over its lightest     |
+|                                     | pixel; only large words on it, header and footer plain; |
+|                                     | none forced or script off; moves by scroll alone        |
 | `tests/e2e/waiting.spec.ts`         | waiting frames: colour, arrival, ease, bad colour       |
 | `tests/e2e/flip.spec.ts`            | the flip and back, one at a time, tree, one size        |
 | `tests/e2e/playing.spec.ts`         | the pointed card plays, stepped; Pause; when not        |
@@ -951,9 +957,9 @@ The nine points of the definition of done, as this project has them.
   is told at once, with where the press is going. The marks and arrows are
   not seen by any screen reader test here.
 
-- **The ground is calmer than its mock, and seen in Chromium alone.** The
-  mock's clouds were brighter than words at 7:1 allow; the built ones are held
-  to that. The stars are light dots that pass behind words and marks, and
+- **The ground is seen in Chromium alone.** Its clouds are as bright as
+  large text at 4.5:1 allows, not the 7:1 small text would need, which is
+  within the bar (AAA asks 4.5:1 of large text) but leaves less to spare. The stars are light dots that pass behind words and marks, and
   what a star does to a word it sits beside is not measured (the ground spec
   hides them). The drift needs scroll-driven animations (Chromium 115, Safari
   26; Firefox leaves the ground still), and a row's glow and the ground both
@@ -984,8 +990,9 @@ What `/ooer-design:polish` or a reader may question, kept on purpose.
 - **The space colours and the glows are outside the look's five.** They are
   decoration behind the page and say nothing; the glows are each row's own
   covers', worked out at build, and are not tokens, as the waiting colours
-  are not. `--color-page-mark` was lightened (`#5f7469` to `#93a79c`) so a
-  mark is 3:1 on every cloud.
+  are not. `--color-page-mark` was lightened (`#5f7469` to `#c4cec8`) so a
+  mark is 3:1 on every cloud; it is told from the current page's by its
+  thickness as well as its colour.
 - **`--color-text` is a warm off-white.** The scanner reads it as a cream.
   It is the ink on a dark ground and never a ground itself.
 - **The waiting colours are not tokens.** They are each picture's own,

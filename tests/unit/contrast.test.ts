@@ -60,13 +60,6 @@ const TEXT: [string, string, string][] = [
   ['--color-accent', '--color-panel', 'the feature label'],
   ['--color-accent', '--color-panel', 'a card back’s label'],
   ['--color-on-accent', '--color-accent', 'the Play button, the skip link'],
-  // The deep-space ground: each cloud at its full colour, the lightest the
-  // ground can come to, since clouds are laid one over another and never added.
-  ...SPACE.map((cloud): [string, string, string] => [
-    '--color-text',
-    cloud,
-    'row titles, the footer, over a cloud',
-  ]),
 ];
 
 const EDGES: [string, string, string][] = [
@@ -99,11 +92,14 @@ const EDGES: [string, string, string][] = [
   ]),
 ];
 
-// The wordmark is the accent, large, over the ground's clouds: 4.5:1.
+// Only large words sit on the home page's clouds, the row titles: 4.5:1. Each
+// cloud at its full colour is the lightest the ground can come to, since
+// clouds are laid one over another and never added. The wordmark and the
+// footer's small words are on the plain ground.
 const LARGE: [string, string, string][] = SPACE.map((cloud) => [
-  '--color-accent',
+  '--color-text',
   cloud,
-  'the wordmark over a cloud',
+  'a row title over a cloud',
 ]);
 
 // Every card is a light tile in its finish, with the ground's own dark for its
@@ -184,15 +180,22 @@ describe('contrast from the tokens', () => {
     });
   }
 
-  it('a row’s glow at its heaviest keeps the words 7:1 and a mark 3:1', () => {
+  it('a row’s glow at its heaviest keeps a title 4.5:1 and the marks 3:1', () => {
     // A grey of GLOW_MOST's weight, the lightest a glow is allowed to be.
     const byte = Math.ceil(
       (1.055 * GLOW_MOST ** (1 / 2.4) - 0.055) * 255,
     ).toString(16);
     const glow = `#${byte}${byte}${byte}`;
-    expect(ratio(resolve('--color-text'), glow)).toBeGreaterThanOrEqual(7);
+    expect(ratio(resolve('--color-text'), glow)).toBeGreaterThanOrEqual(4.5);
     expect(ratio(resolve('--color-page-mark'), glow)).toBeGreaterThanOrEqual(3);
-    expect(ratio(resolve('--color-accent'), glow)).toBeGreaterThanOrEqual(4.5);
+    expect(ratio(resolve('--color-accent'), glow)).toBeGreaterThanOrEqual(3);
+  });
+
+  it('a cloud is too light for small words, which is why none sit on one', () => {
+    const least = Math.min(
+      ...SPACE.map((cloud) => ratio(resolve('--color-text'), resolve(cloud))),
+    );
+    expect(least).toBeLessThan(7);
   });
 
   for (const colour of TILE_COLOURS) {

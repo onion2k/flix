@@ -174,19 +174,29 @@ function weight(colour: string): number {
 }
 
 describe('glowColour', () => {
-  it('leaves alone a colour already dark enough', () => {
-    const dark = ['#000000', '#0c1311', '#18251f', '#2a0a3c', '#00403a'];
-    for (const colour of dark) expect(glowColour(colour), colour).toBe(colour);
+  it('leaves black black, which has no hue to glow in', () => {
+    expect(glowColour('#000000')).toBe('#000000');
   });
 
-  it('darkens a heavier colour to no more than GLOW_MOST, and near it', () => {
-    const heavy = ['#ffffff', '#ffb81c', '#7733cc', '#22aa66', '#c04040'];
-    for (const colour of heavy) {
+  it('brings a colour, dark or light, to GLOW_MOST and no more', () => {
+    const colours = ['#ffffff', '#ffb81c', '#7733cc', '#22aa66', '#c04040'];
+    for (const colour of [...colours, '#18251f', '#2a0a3c', '#40303a']) {
       const got = glowColour(colour);
       expect(asColour(got), colour).toBe(got);
       expect(weight(got), colour).toBeLessThanOrEqual(GLOW_MOST);
       expect(weight(got), colour).toBeGreaterThan(GLOW_MOST * 0.85);
     }
+  });
+
+  it('makes a dull colour purer: its channels stand further apart', () => {
+    const spread = (colour: string): number => {
+      const c = [1, 3, 5].map((at) => parseInt(colour.slice(at, at + 2), 16));
+      return (Math.max(...c) - Math.min(...c)) / Math.max(...c);
+    };
+    for (const dull of ['#6d4c58', '#493861', '#55604a'])
+      expect(spread(glowColour(dull)), dull).toBeGreaterThan(
+        spread(dull) + 0.2,
+      );
   });
 
   it('holds every colour of a coarse sweep under GLOW_MOST', () => {

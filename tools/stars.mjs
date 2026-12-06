@@ -8,16 +8,16 @@
 import { writeFileSync } from 'node:fs';
 
 const SIZE = 480;
-const STARS = 64;
+const STARS = 96;
 let seed = 23;
 const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
 // Three kinds, drawn as one path each: faint, plain and bright. A dot is a
 // line of no length with round ends, which is the shortest way to write one.
 const kinds = [
-  { width: 1.2, opacity: 0.45, share: 0.6, dots: [] },
-  { width: 1.8, opacity: 0.7, share: 0.3, dots: [] },
-  { width: 2.6, opacity: 0.95, share: 0.1, dots: [] },
+  { width: 1.4, opacity: 0.55, share: 0.5, dots: [] },
+  { width: 2.2, opacity: 0.8, share: 0.32, dots: [] },
+  { width: 3.4, opacity: 1, share: 0.18, dots: [] },
 ];
 for (let at = 0; at < STARS; at += 1) {
   const pick = random();

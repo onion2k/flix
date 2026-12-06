@@ -62,9 +62,13 @@ a {
   transform: none;
 }
 
+/* The header and the footer keep the plain ground on every page: the home
+   page's clouds are too light for the wordmark's accent and for the footer's
+   small words, and are held only to what large words need. */
 .site-header {
   display: flex;
   align-items: center;
+  background: var(--color-ground);
   padding: var(--space-l) var(--gutter) var(--space-m);
 }
 
@@ -291,7 +295,8 @@ p {
 /* Deep space, the home page's ground, once script has run (a row marked
    data-arrows: with script off a card's label is written on the ground, in the
    accent, which the clouds are too light for). Two layers fixed to the window
-   behind everything: clouds of the four space colours, each fading to nothing,
+   behind everything: five clouds of the four space colours, each whole at its
+   heart and fading to nothing,
    and the stars, one tile drawn twice at two sizes. Nothing is blended or
    filtered, so no pixel is lighter than the lightest cloud. They are still
    here; the no-preference block moves them with the scroll. */
@@ -307,24 +312,34 @@ body:has(.row[data-arrows])::before {
   inset: calc(-1 * var(--size-space-drift)) 0;
   background:
     radial-gradient(
-      45% 38% at 14% 24%,
+      50% 42% at 12% 22%,
       var(--color-space-blue),
-      transparent 70%
+      var(--color-space-blue) var(--share-space-core),
+      transparent var(--share-space-fade)
     ),
     radial-gradient(
-      40% 36% at 84% 16%,
+      46% 40% at 86% 14%,
       var(--color-space-violet),
-      transparent 70%
+      var(--color-space-violet) var(--share-space-core),
+      transparent var(--share-space-fade)
     ),
     radial-gradient(
-      46% 34% at 72% 84%,
+      50% 38% at 74% 86%,
       var(--color-space-rose),
-      transparent 70%
+      var(--color-space-rose) var(--share-space-core),
+      transparent var(--share-space-fade)
     ),
     radial-gradient(
-      38% 34% at 20% 86%,
+      42% 38% at 18% 88%,
       var(--color-space-teal),
-      transparent 70%
+      var(--color-space-teal) var(--share-space-core),
+      transparent var(--share-space-fade)
+    ),
+    radial-gradient(
+      30% 24% at 54% 52%,
+      var(--color-space-violet),
+      var(--color-space-violet) var(--share-space-core),
+      transparent var(--share-space-fade)
     );
 }
 
@@ -351,19 +366,22 @@ body:has(.row[data-arrows])::after {
   pointer-events: none;
   background:
     radial-gradient(
-      34% 60% at 16% 58%,
+      44% 72% at 16% 56%,
       var(--glow-1, transparent),
-      transparent 72%
+      var(--glow-1, transparent) var(--share-space-core),
+      transparent var(--share-space-fade)
     ),
     radial-gradient(
-      34% 60% at 50% 58%,
+      44% 72% at 50% 56%,
       var(--glow-2, transparent),
-      transparent 72%
+      var(--glow-2, transparent) var(--share-space-core),
+      transparent var(--share-space-fade)
     ),
     radial-gradient(
-      34% 60% at 84% 58%,
+      44% 72% at 84% 56%,
       var(--glow-3, transparent),
-      transparent 72%
+      var(--glow-3, transparent) var(--share-space-core),
+      transparent var(--share-space-fade)
     );
 }
 
@@ -1554,6 +1572,10 @@ main {
   margin: 0 var(--gutter);
   padding: var(--space-m) 0 var(--space-xl);
   border-top: var(--size-edge) solid var(--color-picture-edge);
+  /* The plain ground out to the window's edges, past the footer's margins. */
+  background: var(--color-ground);
+  box-shadow: 0 0 0 100vmax var(--color-ground);
+  clip-path: inset(0 -100vmax);
 }
 
 .site-footer p {

@@ -2,8 +2,10 @@
 // behind the page, and each row glowing in its own covers' colours. The words
 // that sit on it must still be read, so with everything but the ground hidden
 // (and the stars, which are dots and not a ground) the lightest pixel drawn,
-// at a desk and a phone and at the top, middle and foot of the page, keeps the
-// text 7:1, the wordmark's accent 4.5:1 and a page mark 3:1. Each row's glow
+// at a desk and a phone and at the top, middle and foot of the page, keeps a
+// row title 4.5:1 (it is large) and the accent and a page mark 3:1; and no
+// small word sits on the ground at all, the header and footer keeping the
+// plain one. Each row's glow
 // is the colours the build wrote on it and nothing else is ever set from that
 // attribute. The ground is drawn only where script has run, never on the 404
 // or privacy pages, and not at all under forced colours; it moves only with
@@ -12,6 +14,7 @@
 // the bar with every token still passing. Each test counts what it reached.
 import { expect, type Page } from '@playwright/test';
 import sharp from 'sharp';
+import { GLOW_MOST } from '../../src/catalogue/colour';
 import { test } from '../clock';
 
 const TEXT = '#f4f1e8';
@@ -92,7 +95,7 @@ test.describe('the deep space ground', () => {
       expect(row.said.length).toBeLessThanOrEqual(3);
       for (const colour of row.said) {
         expect(colour).toMatch(/^#[0-9a-f]{6}$/);
-        expect(hexWeight(colour)).toBeLessThanOrEqual(0.07);
+        expect(hexWeight(colour)).toBeLessThanOrEqual(GLOW_MOST);
       }
       expect(row.set.filter((colour) => colour !== '')).toEqual(row.said);
       expect(row.drawn).toContain('radial-gradient');
@@ -154,15 +157,79 @@ test.describe('the deep space ground', () => {
         // Something is drawn: the plain ground weighs about 0.006.
         expect(ground, `at ${share}`).toBeGreaterThan(0.01);
         const over = (ink: number): number => (ink + 0.05) / (ground + 0.05);
-        expect(over(hexWeight(TEXT)), `text at ${share}`).toBeGreaterThan(7);
+        expect(over(hexWeight(TEXT)), `title at ${share}`).toBeGreaterThan(4.5);
         expect(
           over(hexWeight('#ffb81c')),
           `accent at ${share}`,
-        ).toBeGreaterThan(4.5);
+        ).toBeGreaterThan(3);
         expect(over(markWeight), `mark at ${share}`).toBeGreaterThan(3);
         looked += 1;
       }
       expect(looked).toBe(5);
+    });
+  }
+
+  for (const width of [1440, 390, 320]) {
+    test(`has only large words on it, the header and footer on the plain ground, at ${width}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await open(page);
+      const found = await page.evaluate(() => {
+        const bare = (el: Element): boolean => {
+          for (
+            let at: Element | null = el;
+            at !== null && at !== document.body;
+            at = at.parentElement
+          ) {
+            const style = getComputedStyle(at);
+            if (
+              style.backgroundColor !== 'rgba(0, 0, 0, 0)' ||
+              style.backgroundImage !== 'none'
+            )
+              return false;
+          }
+          return true;
+        };
+        const small: string[] = [];
+        let large = 0;
+        const walker = document.createTreeWalker(
+          document.body,
+          NodeFilter.SHOW_TEXT,
+        );
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          const el = node.parentElement;
+          if (el === null || (node.textContent ?? '').trim() === '') continue;
+          const style = getComputedStyle(el);
+          const box = el.getBoundingClientRect();
+          // Words hidden for a screen reader alone are a pixel or less.
+          if (
+            style.visibility === 'hidden' ||
+            box.width <= 1 ||
+            box.height <= 1
+          )
+            continue;
+          if (!bare(el)) continue;
+          const size = parseFloat(style.fontSize);
+          // WCAG's large text: 24px, or 18.66px bold.
+          if (size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700))
+            large += 1;
+          else small.push((node.textContent ?? '').trim());
+        }
+        const ground = (selector: string): string =>
+          getComputedStyle(document.querySelector(selector) ?? document.body)
+            .backgroundColor;
+        return {
+          small,
+          large,
+          header: ground('.site-header'),
+          footer: ground('.site-footer'),
+        };
+      });
+      expect(found.small).toEqual([]);
+      expect(found.large).toBeGreaterThan(3);
+      expect(found.header).toBe('rgb(12, 19, 17)');
+      expect(found.footer).toBe('rgb(12, 19, 17)');
     });
   }
 

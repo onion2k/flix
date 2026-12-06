@@ -11,8 +11,8 @@
     "1440x1000": {
       "document": {
         "count": 1,
-        "bytes": 207660,
-        "gzip": 26131
+        "bytes": 208484,
+        "gzip": 26246
       },
       "script": {
         "count": 1,
@@ -30,7 +30,7 @@
       },
       "image": {
         "count": 9,
-        "bytes": 170040
+        "bytes": 170344
       },
       "media": {
         "count": 1,
@@ -48,8 +48,8 @@
     "1440x1000 day 1": {
       "document": {
         "count": 1,
-        "bytes": 207660,
-        "gzip": 26131
+        "bytes": 208484,
+        "gzip": 26246
       },
       "script": {
         "count": 1,
@@ -67,7 +67,7 @@
       },
       "image": {
         "count": 9,
-        "bytes": 148304
+        "bytes": 148608
       },
       "media": {
         "count": 1,
@@ -85,8 +85,8 @@
     "1440x1000 day 2": {
       "document": {
         "count": 1,
-        "bytes": 207660,
-        "gzip": 26131
+        "bytes": 208484,
+        "gzip": 26246
       },
       "script": {
         "count": 1,
@@ -104,7 +104,7 @@
       },
       "image": {
         "count": 9,
-        "bytes": 161081
+        "bytes": 161385
       },
       "media": {
         "count": 1,
@@ -122,8 +122,8 @@
     "390x844": {
       "document": {
         "count": 1,
-        "bytes": 207660,
-        "gzip": 26131
+        "bytes": 208484,
+        "gzip": 26246
       },
       "script": {
         "count": 1,
@@ -141,7 +141,7 @@
       },
       "image": {
         "count": 14,
-        "bytes": 146948
+        "bytes": 147252
       },
       "media": {
         "count": 1,
