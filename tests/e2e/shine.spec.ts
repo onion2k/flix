@@ -708,7 +708,15 @@ test.describe('nothing over the picture', () => {
         const frame = el.querySelector('.front .frame') as Element;
         return {
           spans: el.querySelectorAll('.foil, .foil-wash').length,
-          before: getComputedStyle(frame, '::before').content,
+          // A late frame's ::before is its preview, which is under the
+          // picture (a z-index below it, in the frame's own stacking context)
+          // and is the one thing a frame's ::before may be.
+          before:
+            frame.hasAttribute('data-preview') &&
+            getComputedStyle(frame, '::before').zIndex === '-1' &&
+            getComputedStyle(frame).isolation === 'isolate'
+              ? 'none'
+              : getComputedStyle(frame, '::before').content,
           // The picture's own edge is the frame's ::after, a border and no
           // fill, and is not a layer over it.
           fill: getComputedStyle(frame, '::after').backgroundImage,

@@ -560,6 +560,30 @@ p {
   display: block;
 }
 
+/* A late frame that script has given its place in the preview sheet draws its
+   own tiny copy there, enlarged and so blurred, under the picture and over the
+   waiting colour, until the picture has arrived and covers it. The copy is in
+   a box of its own, 16 by 9 and as tall as the frame, centred, so that it is
+   cropped at its sides exactly as the picture is where the frame is narrower
+   than 16 by 9 (a phone's square, a row stretched level). The frame is its
+   own stacking context so that the box can sit under the picture and still
+   over the frame's colour. */
+.frame[data-preview] {
+  isolation: isolate;
+}
+
+.frame[data-preview]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  translate: -50%;
+  background: var(--image-previews) var(--preview) no-repeat;
+}
+
 /* Until a late picture has loaded (or failed, which marks it too so that its
    alt words show) it is fully transparent and the frame's colour shows. Only
    the placeholder is reached: the plain picture in the noscript is a child of

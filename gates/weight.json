@@ -1,7 +1,7 @@
 {
   "note": "Page weight of the built home page, without scrolling, at 1440x1000 on each day that gives a different feature (day 0 as \"1440x1000\") and at 390x844 on day 0. Counts are held exactly. Bytes are held exactly too, since two builds from one commit gave the same figures. Held both ways: a drop fails as a rise does. The hero's loop is the \"media\" kind: it is asked for after the page has loaded, and has a budget of its own. A card's loop is the \"cardLoop\" kind, told from the hero's by its built name, and each one has a budget of its own. Written by npm run weight:update, only for a change meant to move it.",
   "budgets": {
-    "status": "Agreed figures, set by the owner on 2026-11-22 from the measurements of that day. The picture budget was 150000 until later that day, when the owner raised it to 200000 for the moving hero's full-width still, with the feature's pictures drawn at AVIF quality 40. The hero loop has a budget of its own, 450000, which the owner agreed in plans/motion.md the same day: it arrives only after the page has loaded and is neither a picture nor part of the page without pictures. KB here is 1000 bytes. Each card's loop has a budget of its own, 250000, which the owner agreed on 2026-11-23 in plans/cards.md, when the largest card loop was 218,443 bytes: one card plays at a time, and its loop is asked for only once a reader has scrolled past the hero and settled on a card, so no first screen measured here asks for one. The page with fonts and no pictures was 60000 (59,232 measured on 2026-11-24) until the owner raised it that day, in the interview for plans/foils.md, to 63000 for the finishes (every card draws the foil's layers and their rules, and the cracked-ice tile is a file of its own): 61,276 measured, rounded up to the next thousand and a thousand of room. The picture budget and count were not moved: the tile is 3,028 bytes of the first screen's pictures, 162,359 of 200000. Round two of plans/foils.md (2026-11-24) moved the figures without moving a budget: the finishes are now the card's own tile, so the foil's layers went (the document is 5,911 bytes smaller, 107,928) and the glitter file with them, and the sparkle file came (7,633 bytes) with the ice tile at sixteen greys (3,027): the page with fonts and no pictures is 60,897 of 63000 and the first screen's pictures 169,404 of 200000. Written again on 2026-11-24, without moving a budget, when the owner had the sparkles taken out: their rules went (the document is 4,160 bytes smaller, 103,768, 16,436 compressed) and the sparkle file with them (one picture fewer, 14): the page with fonts and no pictures is 60,245 of 63000 and the first screen's pictures 161,771 of 200000. Written again on 2026-11-24, without moving a budget, when the owner had the card in focus be the one a mouse is over: the page's script is 30 bytes larger (20,091, 6,978 compressed) for the choice, and no card loop is asked for on any first screen, as before, since none is pointed at. Written again on 2026-11-25, without moving a budget, when the owner had the wordmark stand on an arc: its rules and its letters drawn one by one make the document 1,115 bytes larger (104,883, 16,794 compressed), and the page with fonts and no pictures is 60,612 of 63000; no request was added. The owner raised the page with fonts and no pictures to 69000 on 2026-11-25 for the twenty-three subdomain sites' cards in four new rows: the document is 194,986 bytes (24,181 compressed) and the page with fonts and no pictures 67,999, rounded up to the next thousand and a thousand of room. The new rows are late, so the first screen's pictures did not move. On 2026-11-26 the owner raised it to 70000 for the WebGPU check (plans/webgpu.md): the needs feature and the touch-first script took the page from about 68,003 to 68,539, and the WebGPU script and marks to 69,004, 4 bytes over; the owner chose a thousand more over trimming. Written again on 2026-12-06, without moving a budget, when Ooergolf, Pushminer and Tiny Slots took painted covers (the owner's art) in place of screenshots: painted art compresses less well, the first screen's pictures are 189,150 of 200000 on day 0, 167,414 on day 1 and 180,191 on day 2, and 95,970 at a phone's width; the document is 256 bytes larger for the longer alt words and addresses. On 2026-12-06 the owner raised the picture budget from 200000 to 232000 for painted covers on Chopdrop, Chess and PETZ-9000, which with the three before them make six of the first row's seven cards painted: 230,585 measured on day 0 (208,849 on day 1, 221,626 on day 2; 119,403 at a phone's width), rounded up to the next thousand and a thousand of room. The owner was shown a card at quality 40 beside today's 50, which measured 184,146 and would have kept the 200000, and chose the higher budget over it; five more painted covers in the second row would need about 300000. Written again on 2026-12-06, without moving a budget, when the other thirty-five cards took painted covers (the owner's art) and the owner asked that the page still load fast: fetched as before, the first screen's pictures were 319,186 at a desk's width and 168,500 at a phone's, so every card's picture but the first row's first four now waits for script until it is within 300px of showing, down the page or along its row, where before only the rows after the second waited and each arrived whole. A desk's first screen asks for 7 pictures where it asked for 14 (the feature's, the ice tile, the first row's first five cards): 162,765 bytes on day 0, 141,029 on day 1 and 153,806 on day 2, of 232000. A phone's asks for 12 where it asked for 14, 146,671 bytes (119,403 before the covers): its second row is within the 300px and is fetched. The thirteen more late cards write their picture twice, once for script and once in a noscript, and the new alt words were longer, which took the page with fonts and no pictures to 70,277, over its 70000; a late card's JPEG is now written as one address and not at four widths (258 bytes) and the longest alt words were shortened, and it is 69,714.",
+    "status": "Agreed figures, set by the owner on 2026-11-22 from the measurements of that day. The picture budget was 150000 until later that day, when the owner raised it to 200000 for the moving hero's full-width still, with the feature's pictures drawn at AVIF quality 40. The hero loop has a budget of its own, 450000, which the owner agreed in plans/motion.md the same day: it arrives only after the page has loaded and is neither a picture nor part of the page without pictures. KB here is 1000 bytes. Each card's loop has a budget of its own, 250000, which the owner agreed on 2026-11-23 in plans/cards.md, when the largest card loop was 218,443 bytes: one card plays at a time, and its loop is asked for only once a reader has scrolled past the hero and settled on a card, so no first screen measured here asks for one. The page with fonts and no pictures was 60000 (59,232 measured on 2026-11-24) until the owner raised it that day, in the interview for plans/foils.md, to 63000 for the finishes (every card draws the foil's layers and their rules, and the cracked-ice tile is a file of its own): 61,276 measured, rounded up to the next thousand and a thousand of room. The picture budget and count were not moved: the tile is 3,028 bytes of the first screen's pictures, 162,359 of 200000. Round two of plans/foils.md (2026-11-24) moved the figures without moving a budget: the finishes are now the card's own tile, so the foil's layers went (the document is 5,911 bytes smaller, 107,928) and the glitter file with them, and the sparkle file came (7,633 bytes) with the ice tile at sixteen greys (3,027): the page with fonts and no pictures is 60,897 of 63000 and the first screen's pictures 169,404 of 200000. Written again on 2026-11-24, without moving a budget, when the owner had the sparkles taken out: their rules went (the document is 4,160 bytes smaller, 103,768, 16,436 compressed) and the sparkle file with them (one picture fewer, 14): the page with fonts and no pictures is 60,245 of 63000 and the first screen's pictures 161,771 of 200000. Written again on 2026-11-24, without moving a budget, when the owner had the card in focus be the one a mouse is over: the page's script is 30 bytes larger (20,091, 6,978 compressed) for the choice, and no card loop is asked for on any first screen, as before, since none is pointed at. Written again on 2026-11-25, without moving a budget, when the owner had the wordmark stand on an arc: its rules and its letters drawn one by one make the document 1,115 bytes larger (104,883, 16,794 compressed), and the page with fonts and no pictures is 60,612 of 63000; no request was added. The owner raised the page with fonts and no pictures to 69000 on 2026-11-25 for the twenty-three subdomain sites' cards in four new rows: the document is 194,986 bytes (24,181 compressed) and the page with fonts and no pictures 67,999, rounded up to the next thousand and a thousand of room. The new rows are late, so the first screen's pictures did not move. On 2026-11-26 the owner raised it to 70000 for the WebGPU check (plans/webgpu.md): the needs feature and the touch-first script took the page from about 68,003 to 68,539, and the WebGPU script and marks to 69,004, 4 bytes over; the owner chose a thousand more over trimming. Written again on 2026-12-06, without moving a budget, when Ooergolf, Pushminer and Tiny Slots took painted covers (the owner's art) in place of screenshots: painted art compresses less well, the first screen's pictures are 189,150 of 200000 on day 0, 167,414 on day 1 and 180,191 on day 2, and 95,970 at a phone's width; the document is 256 bytes larger for the longer alt words and addresses. On 2026-12-06 the owner raised the picture budget from 200000 to 232000 for painted covers on Chopdrop, Chess and PETZ-9000, which with the three before them make six of the first row's seven cards painted: 230,585 measured on day 0 (208,849 on day 1, 221,626 on day 2; 119,403 at a phone's width), rounded up to the next thousand and a thousand of room. The owner was shown a card at quality 40 beside today's 50, which measured 184,146 and would have kept the 200000, and chose the higher budget over it; five more painted covers in the second row would need about 300000. Written again on 2026-12-06, without moving a budget, when the other thirty-five cards took painted covers (the owner's art) and the owner asked that the page still load fast: fetched as before, the first screen's pictures were 319,186 at a desk's width and 168,500 at a phone's, so every card's picture but the first row's first four now waits for script until it is within 300px of showing, down the page or along its row, where before only the rows after the second waited and each arrived whole. A desk's first screen asks for 7 pictures where it asked for 14 (the feature's, the ice tile, the first row's first five cards): 162,765 bytes on day 0, 141,029 on day 1 and 153,806 on day 2, of 232000. A phone's asks for 12 where it asked for 14, 146,671 bytes (119,403 before the covers): its second row is within the 300px and is fetched. The thirteen more late cards write their picture twice, once for script and once in a noscript, and the new alt words were longer, which took the page with fonts and no pictures to 70,277, over its 70000; a late card's JPEG is now written as one address and not at four widths (258 bytes) and the longest alt words were shortened, and it is 69,714. Written again on 2026-12-06, without moving a budget, when the owner asked for blur-up: a late frame waits in a tiny copy of its own picture, drawn enlarged from one sheet of every card's (/previews.webp, 4,340 bytes, one request more on each first screen: 8 at a desk's width, 167,105 bytes on day 0, 145,369 on day 1 and 158,146 on day 2, of 232000; 13 at a phone's, 151,011). The script that places each copy and its rule in the stylesheet took the page with fonts and no pictures to 70,104, over its 70000, and were written more tightly until it is 70,000, which is the budget to the byte: the next thing added to the page's markup, script or styles needs room made or a higher figure from the owner.",
     "pageWithFontsNoPicturesBytes": 70000,
     "firstScreenPicturesDeskBytes": 232000,
     "heroLoopBytes": 450000,
@@ -11,13 +11,13 @@
     "1440x1000": {
       "document": {
         "count": 1,
-        "bytes": 205141,
-        "gzip": 25480
+        "bytes": 205403,
+        "gzip": 25550
       },
       "script": {
         "count": 1,
-        "bytes": 21285,
-        "gzip": 7394
+        "bytes": 21772,
+        "gzip": 7610
       },
       "stylesheet": {
         "count": 0,
@@ -29,8 +29,8 @@
         "bytes": 36840
       },
       "image": {
-        "count": 7,
-        "bytes": 162765
+        "count": 8,
+        "bytes": 167105
       },
       "media": {
         "count": 1,
@@ -48,13 +48,13 @@
     "1440x1000 day 1": {
       "document": {
         "count": 1,
-        "bytes": 205141,
-        "gzip": 25480
+        "bytes": 205403,
+        "gzip": 25550
       },
       "script": {
         "count": 1,
-        "bytes": 21285,
-        "gzip": 7394
+        "bytes": 21772,
+        "gzip": 7610
       },
       "stylesheet": {
         "count": 0,
@@ -66,8 +66,8 @@
         "bytes": 36840
       },
       "image": {
-        "count": 7,
-        "bytes": 141029
+        "count": 8,
+        "bytes": 145369
       },
       "media": {
         "count": 1,
@@ -85,13 +85,13 @@
     "1440x1000 day 2": {
       "document": {
         "count": 1,
-        "bytes": 205141,
-        "gzip": 25480
+        "bytes": 205403,
+        "gzip": 25550
       },
       "script": {
         "count": 1,
-        "bytes": 21285,
-        "gzip": 7394
+        "bytes": 21772,
+        "gzip": 7610
       },
       "stylesheet": {
         "count": 0,
@@ -103,8 +103,8 @@
         "bytes": 36840
       },
       "image": {
-        "count": 7,
-        "bytes": 153806
+        "count": 8,
+        "bytes": 158146
       },
       "media": {
         "count": 1,
@@ -122,13 +122,13 @@
     "390x844": {
       "document": {
         "count": 1,
-        "bytes": 205141,
-        "gzip": 25480
+        "bytes": 205403,
+        "gzip": 25550
       },
       "script": {
         "count": 1,
-        "bytes": 21285,
-        "gzip": 7394
+        "bytes": 21772,
+        "gzip": 7610
       },
       "stylesheet": {
         "count": 0,
@@ -140,8 +140,8 @@
         "bytes": 36840
       },
       "image": {
-        "count": 12,
-        "bytes": 146671
+        "count": 13,
+        "bytes": 151011
       },
       "media": {
         "count": 1,

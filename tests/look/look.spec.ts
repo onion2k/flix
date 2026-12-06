@@ -203,9 +203,10 @@ test('the first row at 1440 part way along, with both arrows and the page marks'
 });
 
 // The Toys row at 1440 as it waits: its pictures' requests are held at a route
-// (and let go after the shot), so that what is drawn is each frame's own
-// colour, mixed with the panel, and no picture. The colours are each picture's
-// and are not tokens, so this is the one place they are seen and held.
+// (and let go after the shot), so that what is drawn is each frame's own tiny
+// copy of its picture from the preview sheet, enlarged, and no picture. The
+// copies are each picture's and are not tokens, so this is the one place they
+// are seen and held.
 test('the Toys row at 1440 with its pictures held back', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   let release: () => void = () => undefined;
@@ -219,13 +220,25 @@ test('the Toys row at 1440 with its pictures held back', async ({ page }) => {
     if (waits) await gate;
     await route.continue().catch(() => undefined);
   });
-  await page.goto('/');
+  // The preview sheet is not held: each frame draws its own copy from it, and
+  // it is waited for whole, and two frames more, so that it is drawn.
+  const sheet = page.waitForResponse(
+    (response) => new URL(response.url()).pathname === '/previews.webp',
+  );
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('section.row[data-arrows]').first()).toBeAttached();
   const row = page.locator('section[id="toys"]');
   await row.evaluate((el) => {
     el.scrollIntoView();
   });
   await expect(row.locator('img[data-src]')).toHaveCount(0);
+  await (await sheet).finished();
+  await page.evaluate(
+    () =>
+      new Promise<void>((done) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => done())),
+      ),
+  );
   await expect(row).toHaveScreenshot('late-row-waiting-1440.png', {
     ...TOLERANCE,
   });

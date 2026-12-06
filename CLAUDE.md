@@ -178,6 +178,16 @@ commit of its own that says what it is for.
   `src` when the frame is within `MARGIN` (300px) of showing, below the
   window (`rootMargin`) or along its row past the strip's edge
   (`scrollMargin`), each picture by itself and not its row together;
+  it gives each late frame its place in the **preview sheet**
+  (`--preview`, and the mark `data-preview`), which `site.css` draws in the
+  frame's `::before`, 16 by 9, as tall as the frame and centred, under the
+  picture and over the waiting colour: the blur-up (the owner's, 2026-12-06).
+  The sheet is `/previews.webp`, made at build by `src/pages/previews.webp.ts`
+  and `src/build/preview-sheet.ts` (sharp): a 16 by 9 pixel copy of every
+  card's picture with a one-pixel edge of its own, eight to a row, in the order
+  of the cards' ids sorted, which `src/catalogue/preview.ts` says once for the
+  build and the page (`sheetIds`, `cellAt`, `previewPlaces`). A picture that
+  fails loses the mark, so its alt words are read on the waiting colour;
   it also checks each frame's `data-waiting` with
   `colour.ts` and sets `--waiting` through the CSSOM, and marks a picture
   `data-arrived` when it loads or fails. `src/scripts/drag.ts` lets a mouse drag a strip from `dragging.ts` (touch and pen are left to the browser). `src/scripts/moving.ts` reads the cards' live controls at each
@@ -255,7 +265,8 @@ commit of its own that says what it is for.
   is the sheet and stays the dark panel, with no tile or glare. With
   script off a card is as it was, no tile and no finish. **Nothing is laid
   over a picture or a loop** (the owner's choice, below): no layer span in
-  the markup, no `.frame::before`. `data-best` is the label's and no longer
+  the markup, no `.frame::before`. (A late frame's `::before` is its
+  preview, under the picture and never over it.) `data-best` is the label's and no longer
   decides a look. Every tile has a glare (`.front::after`, a soft light where
   the pointer is; the tiles had sparkles too, and the owner had them taken
   out on 2026-11-24 as adding little, so nothing draws a tile's `::before`);
@@ -571,6 +582,7 @@ Every new thing is taken through each of these that it can reach.
 | `tests/unit/prefixes.test.ts`       | every `user-select` beside its `-webkit-` twin          |
 | `tests/unit/today-inline.test.ts`   | the inline script equals the rule, many dates           |
 | `tests/unit/fitting.test.ts`        | needs words, fits touch, touchFirst stable, every row   |
+| `tests/unit/preview.test.ts`        | the preview sheet: order, size, each card's own copy    |
 | `tests/unit/webgpu.test.ts`         | the WebGPU verdict, every case; the words, the wait     |
 | `tests/unit/touch-first.test.ts`    | the touch-first script equals the rule; still on a      |
 |                                     | desk, with a mouse, without matchMedia; static text     |
@@ -608,6 +620,9 @@ Every new thing is taken through each of these that it can reach.
 | `tests/e2e/phone.spec.ts`           | a phone: never stacks at any width or text size, small  |
 |                                     | cards with square pictures, the sheet, no touch arrows  |
 | `tests/e2e/nojs.spec.ts`            | whole with script off: a card one link, no flip         |
+| `tests/e2e/preview.spec.ts`         | blur-up: each waiting frame its own picture's copy, one |
+|                                     | sheet asked for; none plain, failed or with script off; |
+|                                     | cropped as the picture is on a phone                    |
 | `tests/e2e/waiting.spec.ts`         | waiting frames: colour, arrival, ease, bad colour       |
 | `tests/e2e/flip.spec.ts`            | the flip and back, one at a time, tree, one size        |
 | `tests/e2e/playing.spec.ts`         | the pointed card plays, stepped; Pause; when not        |
@@ -732,7 +747,14 @@ The nine points of the definition of done, as this project has them.
   moment; nothing times it. The look pictures bring every late picture in
   first (`beforeprint`), so they hold the look and not the waiting. A phone's
   first screen fetches its second row too, which is within the margin. If
-  `pictures.ts` fails to run (an error, a blocked file) the late cards
+  The blur-up is seen in Chromium alone: the sheet is WebP, enlarged by the
+  browser's own smoothing (no blur filter), and how another browser smooths
+  sixteen pixels across a card is not seen; nothing times whether the sheet
+  arrives before a picture would have. `preview.spec.ts` tells a frame's copy
+  from its neighbours' by the colour of its four quarters, in one row.
+  `reflow.spec.ts` passes over a frame cropping its preview, which is wider
+  than a narrow frame on purpose. The page with fonts and no pictures is at
+  its budget to the byte (70,000). If
   keep their waiting colour and no picture; the words stand and nothing
   holds that case. The waiting colour's rule is held by unit tests on
   made-up pixels; against the real pictures only the look picture shows

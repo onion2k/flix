@@ -140,6 +140,9 @@
    * it. The colours themselves are each picture's and are not tokens.
    */
   --share-waiting: 50%;
+  /* The preview sheet: a tiny copy of every card's picture, made at build
+     (src/pages/previews.webp.ts). */
+  --image-previews: url('/previews.webp');
   --duration-arrive: 400ms;
 
   /*

@@ -48,7 +48,12 @@ async function problems(page: Page): Promise<string[]> {
       // its text.
       if (el.closest('.visually-hidden') !== null) continue;
       const tag = `${el.tagName.toLowerCase()} "${(el.textContent ?? '').trim().slice(0, 30)}"`;
-      if (el !== inStrip) {
+      // A frame waiting in its preview crops it at its sides on purpose, as it
+      // crops its picture, in a box wider than itself (site.css). It holds no
+      // words while it has one: a picture that fails loses its preview, and
+      // its alt words are then held here as any are.
+      const cropsPreview = el.matches('.frame[data-preview]');
+      if (el !== inStrip && !cropsPreview) {
         if (
           style.overflowX !== 'visible' &&
           el.scrollWidth > el.clientWidth + 1

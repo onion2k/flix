@@ -16,9 +16,11 @@
 // frame the colour it waits in, which the build wrote as data-waiting and
 // which is checked here as a colour before it is used, and it marks each
 // picture arrived when it has loaded, or failed, so that the stylesheet, which
-// keeps a late picture clear until then, shows it or its alt words.
+// keeps a late picture clear until then, shows it or its alt words. And it
+// gives each late frame its copy from the preview sheet to wait in (below).
 
 import { asColour } from '../catalogue/colour';
+import { previewPlaces } from '../catalogue/preview';
 
 /**
  * How far from showing a picture may be, in pixels, and still be fetched:
@@ -42,7 +44,7 @@ function markArrived(image: HTMLImageElement): void {
 }
 
 /** Moves one frame's picture's addresses to where a browser fetches from. */
-function bringIn(frame: Element): void {
+function bringIn(frame: HTMLElement): void {
   for (const source of frame.querySelectorAll<HTMLSourceElement>(
     'source[data-srcset]',
   )) {
@@ -55,7 +57,16 @@ function bringIn(frame: Element): void {
     // The sources' srcset first, then the img's src: the img is what starts
     // the fetch, and it should find the sources already set.
     image.addEventListener('load', () => markArrived(image), { once: true });
-    image.addEventListener('error', () => markArrived(image), { once: true });
+    image.addEventListener(
+      'error',
+      () => {
+        // A picture that failed shows its alt words, which a preview of the
+        // picture behind them would make hard to read.
+        delete frame.dataset['preview'];
+        markArrived(image);
+      },
+      { once: true },
+    );
     image.src = image.dataset['src'] ?? '';
     image.alt = image.dataset['alt'] ?? '';
     delete image.dataset['src'];
@@ -67,10 +78,25 @@ function bringIn(frame: Element): void {
 // build wrote, and is used only if it is a colour; the custom property is set
 // through the CSSOM, which the content policy allows where it refuses a style
 // attribute.
+// Over that colour each waits in a tiny copy of its own picture, drawn
+// enlarged and so blurred: one sheet holds every card's (/previews.webp, made
+// at build), and a card's copy is found from its id among every card's, as the
+// build found it (src/catalogue/preview.ts). Where it is in the sheet is set
+// the same way and the frame is marked, which is what makes the stylesheet
+// draw it, and so what asks for the sheet: with script off nothing does.
 const frames = [...document.querySelectorAll<HTMLElement>('.frame[data-late]')];
+const entryOf = (within: Element): string =>
+  within.closest<HTMLElement>('li.card')?.dataset['entry'] ?? '';
+const places = previewPlaces(
+  [...document.querySelectorAll('main li.card')].map(entryOf),
+);
 for (const frame of frames) {
   const colour = asColour(frame.dataset['waiting'] ?? '');
   if (colour !== null) frame.style.setProperty('--waiting', colour);
+  const place = places.get(entryOf(frame));
+  if (place === undefined) continue;
+  frame.style.setProperty('--preview', place);
+  frame.dataset['preview'] = '';
 }
 
 function bringInAll(): void {
@@ -88,7 +114,7 @@ if (typeof IntersectionObserver === 'undefined') {
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      bringIn(entry.target);
+      bringIn(entry.target as HTMLElement);
       observer.unobserve(entry.target);
     }
   }, options);
