@@ -134,7 +134,10 @@ test('the home page with a card flipped has no axe violation', async ({
   await expect(page.locator('li.card[data-flipped] .card-link')).toBeFocused();
   await page.evaluate(() =>
     Promise.all(
-      document.getAnimations().map((each) => each.finished.catch(() => null)),
+      document
+        .getAnimations()
+        .filter((each) => each.timeline === document.timeline)
+        .map((each) => each.finished.catch(() => null)),
     ),
   );
   await audit(page, 'home with a card flipped');
@@ -219,7 +222,10 @@ for (const width of WIDTHS) {
     await expect(card).toHaveAttribute('data-flipped', '');
     await page.evaluate(() =>
       Promise.all(
-        document.getAnimations().map((each) => each.finished.catch(() => null)),
+        document
+          .getAnimations()
+          .filter((each) => each.timeline === document.timeline)
+          .map((each) => each.finished.catch(() => null)),
       ),
     );
     await audit(page, `home with the WebGPU line, flipped, at ${width}`);

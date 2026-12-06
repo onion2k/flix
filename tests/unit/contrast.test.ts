@@ -13,6 +13,7 @@
 // is under it, which no token can say, and is held by the drawn-colour spec.
 // It prints nothing but failures.
 import { describe, expect, it } from 'vitest';
+import { GLOW_MOST } from '../../src/catalogue/colour';
 import tokens from '../../src/styles/tokens.css?raw';
 
 /** The value a token is declared with, with var() followed to its end. */
@@ -43,6 +44,13 @@ function ratio(foreground: string, background: string): number {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
+const SPACE = [
+  '--color-space-blue',
+  '--color-space-violet',
+  '--color-space-rose',
+  '--color-space-teal',
+];
+
 // [foreground token, background token, where the site draws it]
 const TEXT: [string, string, string][] = [
   ['--color-text', '--color-ground', 'body text, titles, cards'],
@@ -52,6 +60,13 @@ const TEXT: [string, string, string][] = [
   ['--color-accent', '--color-panel', 'the feature label'],
   ['--color-accent', '--color-panel', 'a card back’s label'],
   ['--color-on-accent', '--color-accent', 'the Play button, the skip link'],
+  // The deep-space ground: each cloud at its full colour, the lightest the
+  // ground can come to, since clouds are laid one over another and never added.
+  ...SPACE.map((cloud): [string, string, string] => [
+    '--color-text',
+    cloud,
+    'row titles, the footer, over a cloud',
+  ]),
 ];
 
 const EDGES: [string, string, string][] = [
@@ -78,7 +93,18 @@ const EDGES: [string, string, string][] = [
     '--color-ground',
     'a page mark that is not the current',
   ],
+  ...SPACE.flatMap((cloud): [string, string, string][] => [
+    ['--color-page-mark', cloud, 'a page mark over a cloud'],
+    ['--color-accent', cloud, 'the bar, a ring, the current mark over a cloud'],
+  ]),
 ];
+
+// The wordmark is the accent, large, over the ground's clouds: 4.5:1.
+const LARGE: [string, string, string][] = SPACE.map((cloud) => [
+  '--color-accent',
+  cloud,
+  'the wordmark over a cloud',
+]);
 
 // Every card is a light tile in its finish, with the ground's own dark for its
 // words (a card's front, and its back at a desk; a phone's back is the dark
@@ -147,6 +173,27 @@ describe('contrast from the tokens', () => {
       ).toBeGreaterThanOrEqual(3);
     });
   }
+
+  for (const [foreground, background, where] of LARGE) {
+    it(`${foreground} on ${background}, large, is 4.5:1 or better (${where})`, () => {
+      const got = ratio(resolve(foreground), resolve(background));
+      expect(
+        got,
+        `${foreground} on ${background} is ${got.toFixed(2)}:1`,
+      ).toBeGreaterThanOrEqual(4.5);
+    });
+  }
+
+  it('a row’s glow at its heaviest keeps the words 7:1 and a mark 3:1', () => {
+    // A grey of GLOW_MOST's weight, the lightest a glow is allowed to be.
+    const byte = Math.ceil(
+      (1.055 * GLOW_MOST ** (1 / 2.4) - 0.055) * 255,
+    ).toString(16);
+    const glow = `#${byte}${byte}${byte}`;
+    expect(ratio(resolve('--color-text'), glow)).toBeGreaterThanOrEqual(7);
+    expect(ratio(resolve('--color-page-mark'), glow)).toBeGreaterThanOrEqual(3);
+    expect(ratio(resolve('--color-accent'), glow)).toBeGreaterThanOrEqual(4.5);
+  });
 
   for (const colour of TILE_COLOURS) {
     it(`the ground’s ink on ${colour}, a colour of a card’s tile, is 7:1 or better`, () => {

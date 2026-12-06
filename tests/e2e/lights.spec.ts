@@ -44,7 +44,11 @@ async function quiet(page: Page): Promise<void> {
       new Promise<boolean>((done) =>
         requestAnimationFrame(() =>
           requestAnimationFrame(() =>
-            done(document.getAnimations().length === 0),
+            done(
+              document
+                .getAnimations()
+                .every((each) => each.timeline !== document.timeline),
+            ),
           ),
         ),
       ),

@@ -12,9 +12,28 @@
   --color-text: #f4f1e8;
   --color-accent: #ffb81c;
   --color-picture-edge: #2c3d35;
-  /* The marks of the pages a row is not on: muted, but 3:1 on the ground, so
-     that they are seen as marks (1.4.11). The words say the page as well. */
-  --color-page-mark: #5f7469;
+  /* The marks of the pages a row is not on: muted, but 3:1 on the ground and
+     on the lightest of the space colours below, so that they are seen as marks (1.4.11). The words say the page as well. */
+  --color-page-mark: #93a79c;
+  /* The home page's ground is deep space (the owner, 2026-12-06): four clouds
+     of colour over the ground, a field of stars (public/stars.svg, made by
+     tools/stars.mjs) and each row's own glow. Each cloud is dark enough that
+     the text is 7:1 on it, the mark 4.5:1 and a page mark 3:1
+     (tests/unit/contrast.test.ts), and nothing is laid over them that could
+     make them lighter. */
+  --color-space-blue: #1a2cdc;
+  --color-space-violet: #5010d8;
+  --color-space-rose: #920868;
+  --color-space-teal: #00564c;
+  --image-stars: url('/stars.svg');
+  --size-stars: 480px;
+  --size-stars-far: 300px;
+  --share-stars: 0.85;
+  /* How far the clouds and the stars move over the whole of a scroll, as a
+     share of the window: the stars more, so that they are nearer. */
+  --size-space-drift: 6vh;
+  --size-stars-drift: 18vh;
+  --space-glow-reach: 3rem;
   /* Text on the accent is the ground, said by name so that it cannot drift. */
   --color-on-accent: var(--color-ground);
 

@@ -44,8 +44,11 @@ async function feet(page: Page): Promise<{
       // The accent is bright and the ground near black: a pixel more than half
       // lit in its red channel is the word, its antialiased edge included at
       // half, so that the edge is found to the pixel.
+      // A star of the home page's ground is light in every channel and the
+      // accent has almost no blue, so a pixel with much blue is not the word.
       const lit = (x: number, y: number) =>
-        (data[(y * width + x) * 4] ?? 0) > 128;
+        (data[(y * width + x) * 4] ?? 0) > 128 &&
+        (data[(y * width + x) * 4 + 2] ?? 0) < 128;
       let top = height;
       const foot: (number | null)[] = [];
       for (let x = 0; x < width; x += 1) {

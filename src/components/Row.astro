@@ -18,6 +18,8 @@
 // drift apart.
 import type { Page } from '../catalogue/rows';
 import Card from './Card.astro';
+import { glowColour } from '../catalogue/colour';
+import { pictureColour } from '../build/picture-colour';
 import { withoutLeadingComment } from '../build/inline-script';
 import touchFirstRaw from '../scripts/touch-first-inline.js?raw';
 import touchFirstCall from '../scripts/touch-first-call.js?raw';
@@ -45,10 +47,32 @@ const EAGER_CARDS = 4;
 // shown. Without a script the same pictures are in a <noscript>, and the page
 // is whole.
 const isLate = (index: number): boolean => at > 0 || index >= EAGER_CARDS;
+
+// The colours the row glows in behind its cards, on the home page's deep
+// space ground: its first three pictures' own, each made dark enough for the
+// page's words to be read over it (glowColour). They are written as one
+// attribute, which script checks and sets (src/scripts/ground.ts), since the
+// content policy refuses a style attribute.
+const GLOWS = 3;
+const glow = (
+  await Promise.all(
+    row.cards.slice(0, GLOWS).map(async (card) => {
+      const file = (card.picture as ImageMetadata & { fsPath?: string }).fsPath;
+      if (file === undefined)
+        throw new Error(`${card.id}: Astro gave no file path for the picture`);
+      return glowColour(await pictureColour(file));
+    }),
+  )
+).join(' ');
 ---
 
 {at === 0 && <script is:inline set:html={touchFirstScript} />}
-<section class="row" id={row.id} aria-labelledby={`${row.id}-title`}>
+<section
+  class="row"
+  id={row.id}
+  data-glow={glow}
+  aria-labelledby={`${row.id}-title`}
+>
   <div class="row-head">
     <h2 id={`${row.id}-title`}>{row.title}</h2>
     <div class="row-pages" aria-hidden="true" hidden></div>

@@ -10,8 +10,10 @@
 // empty list is a failure and not a pass.
 import { describe, expect, it } from 'vitest';
 import {
+  GLOW_MOST,
   WAITING_LIGHTNESS,
   asColour,
+  glowColour,
   waitingColour,
 } from '../../src/catalogue/colour';
 
@@ -157,5 +159,61 @@ describe('the colour a picture waits in', () => {
     expect(() => waitingColour(Uint8Array.from([1, 2, 3, 4]))).toThrow(
       /three bytes/,
     );
+  });
+});
+
+/** WCAG relative luminance, worked out here and not taken from the rule. */
+function weight(colour: string): number {
+  const [r, g, b] = [1, 3, 5].map((at) => {
+    const channel = parseInt(colour.slice(at, at + 2), 16) / 255;
+    return channel <= 0.03928
+      ? channel / 12.92
+      : ((channel + 0.055) / 1.055) ** 2.4;
+  }) as [number, number, number];
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+describe('glowColour', () => {
+  it('leaves alone a colour already dark enough', () => {
+    const dark = ['#000000', '#0c1311', '#18251f', '#2a0a3c', '#00403a'];
+    for (const colour of dark) expect(glowColour(colour), colour).toBe(colour);
+  });
+
+  it('darkens a heavier colour to no more than GLOW_MOST, and near it', () => {
+    const heavy = ['#ffffff', '#ffb81c', '#7733cc', '#22aa66', '#c04040'];
+    for (const colour of heavy) {
+      const got = glowColour(colour);
+      expect(asColour(got), colour).toBe(got);
+      expect(weight(got), colour).toBeLessThanOrEqual(GLOW_MOST);
+      expect(weight(got), colour).toBeGreaterThan(GLOW_MOST * 0.85);
+    }
+  });
+
+  it('holds every colour of a coarse sweep under GLOW_MOST', () => {
+    let tried = 0;
+    for (let r = 0; r < 256; r += 15)
+      for (let g = 0; g < 256; g += 15)
+        for (let b = 0; b < 256; b += 15) {
+          const colour = `#${[r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('')}`;
+          expect(weight(glowColour(colour)), colour).toBeLessThanOrEqual(
+            GLOW_MOST,
+          );
+          tried += 1;
+        }
+    expect(tried).toBe(18 ** 3);
+  });
+
+  it('keeps the hue: the heaviest channel stays the heaviest', () => {
+    const got = glowColour('#22aa66');
+    const [r, g, b] = [1, 3, 5].map((at) =>
+      parseInt(got.slice(at, at + 2), 16),
+    );
+    expect(g).toBeGreaterThan(b ?? 0);
+    expect(b).toBeGreaterThan(r ?? 0);
+  });
+
+  it('stops on text that is not a colour', () => {
+    expect(() => glowColour('red')).toThrow(/not a colour/);
+    expect(() => glowColour('#FFF')).toThrow(/not a colour/);
   });
 });

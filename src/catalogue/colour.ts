@@ -8,7 +8,9 @@
 // other from outside. Only this one spelling is allowed, which is the one the
 // build writes, so a name, a url(), a function, white space or a semicolon
 // that could carry a second declaration are all refused. Without it the
-// script would set whatever the attribute held.
+// script would set whatever the attribute held. A third thing: the colour a
+// row glows in behind its cards (glowColour), which is a waiting colour made
+// dark enough for the page's words to be read over it.
 
 const COLOUR = /^#[0-9a-f]{6}$/;
 
@@ -67,6 +69,43 @@ export function waitingColour(pixels: Uint8Array): string {
   return hex(
     fromHsl(hue, Math.min(saturation, MOST_SATURATED), WAITING_LIGHTNESS),
   );
+}
+
+/**
+ * The most a row's glow may weigh, as WCAG has relative luminance: the page's
+ * text is 7:1 on anything this dark or darker (7.4:1 at 0.075, measured as
+ * drawn by tests/e2e/ground.spec.ts), so words on the ground can be read
+ * whatever glows behind them.
+ */
+export const GLOW_MOST = 0.07;
+
+/** One channel of a colour, 0 to 1, as light, and back. */
+const toLight = (channel: number): number =>
+  channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+const fromLight = (light: number): number =>
+  light <= 0.0030353 ? light * 12.92 : 1.055 * light ** (1 / 2.4) - 0.055;
+
+/**
+ * The colour a row glows in behind its cards, from one of its pictures'
+ * waiting colours: the same hue, made darker only if it weighs more than
+ * GLOW_MOST, and then by as much light taken from each channel alike. Text
+ * that is not a colour stops the build that asked.
+ */
+export function glowColour(colour: string): string {
+  if (asColour(colour) === null) throw new Error(`${colour} is not a colour`);
+  const light = [1, 3, 5].map((at) =>
+    toLight(parseInt(colour.slice(at, at + 2), 16) / 255),
+  ) as [number, number, number];
+  const weight = 0.2126 * light[0] + 0.7152 * light[1] + 0.0722 * light[2];
+  if (weight <= GLOW_MOST) return colour;
+  // Rounded down, so that rounding to a byte cannot put it back over.
+  return `#${light
+    .map((each) =>
+      Math.floor(fromLight((each * GLOW_MOST) / weight) * 255)
+        .toString(16)
+        .padStart(2, '0'),
+    )
+    .join('')}`;
 }
 
 /** Hue in turns (0 to 1) and saturation (0 to 1), as HSL has them. */

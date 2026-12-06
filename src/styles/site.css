@@ -288,6 +288,85 @@ p {
   margin-bottom: var(--space-s);
 }
 
+/* Deep space, the home page's ground, once script has run (a row marked
+   data-arrows: with script off a card's label is written on the ground, in the
+   accent, which the clouds are too light for). Two layers fixed to the window
+   behind everything: clouds of the four space colours, each fading to nothing,
+   and the stars, one tile drawn twice at two sizes. Nothing is blended or
+   filtered, so no pixel is lighter than the lightest cloud. They are still
+   here; the no-preference block moves them with the scroll. */
+body:has(.row[data-arrows])::before,
+body:has(.row[data-arrows])::after {
+  content: '';
+  position: fixed;
+  z-index: -2;
+  pointer-events: none;
+}
+
+body:has(.row[data-arrows])::before {
+  inset: calc(-1 * var(--size-space-drift)) 0;
+  background:
+    radial-gradient(
+      45% 38% at 14% 24%,
+      var(--color-space-blue),
+      transparent 70%
+    ),
+    radial-gradient(
+      40% 36% at 84% 16%,
+      var(--color-space-violet),
+      transparent 70%
+    ),
+    radial-gradient(
+      46% 34% at 72% 84%,
+      var(--color-space-rose),
+      transparent 70%
+    ),
+    radial-gradient(
+      38% 34% at 20% 86%,
+      var(--color-space-teal),
+      transparent 70%
+    );
+}
+
+body:has(.row[data-arrows])::after {
+  inset: 0 0 calc(-1 * var(--size-stars-drift));
+  background:
+    var(--image-stars) 0 0 / var(--size-stars),
+    var(--image-stars) 40% 30% / var(--size-stars-far);
+  opacity: var(--share-stars);
+}
+
+/* A row glows behind its cards in its own pictures' colours, which script sets
+   (src/scripts/ground.ts); one not set is clear. The glow reaches a little
+   past the row, over the clouds and under the row's own parts. */
+.row {
+  position: relative;
+}
+
+.row::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--space-glow-reach)) 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      34% 60% at 16% 58%,
+      var(--glow-1, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      34% 60% at 50% 58%,
+      var(--glow-2, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      34% 60% at 84% 58%,
+      var(--glow-3, transparent),
+      transparent 72%
+    );
+}
+
 .row-head {
   display: flex;
   flex-wrap: wrap;
@@ -1684,6 +1763,13 @@ main {
    borders and outlines and not backgrounds. Nothing here needs a colour of its
    own. */
 @media (forced-colors: active) {
+  /* No deep space: the system's own ground, with nothing drawn over it. */
+  body:has(.row[data-arrows])::before,
+  body:has(.row[data-arrows])::after,
+  .row::before {
+    content: none;
+  }
+
   .frame::after,
   .card[data-flips] .back {
     border-color: CanvasText;
@@ -1714,6 +1800,43 @@ main {
 @media (prefers-reduced-motion: no-preference) {
   .strip {
     scroll-behavior: smooth;
+  }
+
+  /* The clouds and the stars move up as the page is scrolled down, the stars
+     further, so that they seem nearer: a scroll moves them and nothing else
+     does, so they are still when the reader is. A browser with no scroll
+     timeline leaves them still. */
+  @supports (animation-timeline: scroll()) {
+    body:has(.row[data-arrows])::before {
+      animation: space-drift linear both;
+    }
+
+    body:has(.row[data-arrows])::after {
+      animation: stars-drift linear both;
+    }
+
+    /* In a rule of its own: written beside the shorthand, the minifier folds
+       the timeline into it, which no browser reads. */
+    body:has(.row[data-arrows])::before,
+    body:has(.row[data-arrows])::after {
+      animation-timeline: scroll();
+    }
+  }
+
+  @keyframes space-drift {
+    from {
+      translate: 0 var(--size-space-drift);
+    }
+
+    to {
+      translate: 0 calc(-1 * var(--size-space-drift));
+    }
+  }
+
+  @keyframes stars-drift {
+    to {
+      translate: 0 calc(-1 * var(--size-stars-drift));
+    }
   }
 
   .frame img {

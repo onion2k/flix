@@ -320,7 +320,10 @@ for (const [width, height] of [
     await page.mouse.move(2, 2);
     await page.evaluate(() =>
       Promise.all(
-        document.getAnimations().map((each) => each.finished.catch(() => null)),
+        document
+          .getAnimations()
+          .filter((each) => each.timeline === document.timeline)
+          .map((each) => each.finished.catch(() => null)),
       ),
     );
     // On a phone the back is a sheet at the foot of the window, not in the
@@ -400,7 +403,10 @@ test('the top of the home page at 1440 with the hero’s loop held at 2.0 second
     .toBe(true);
   await page.evaluate(() =>
     Promise.all(
-      document.getAnimations().map((each) => each.finished.catch(() => null)),
+      document
+        .getAnimations()
+        .filter((each) => each.timeline === document.timeline)
+        .map((each) => each.finished.catch(() => null)),
     ),
   );
   await expect(page).toHaveScreenshot('hero-loop-held-1440.png', {
@@ -478,7 +484,10 @@ for (const [width, height] of [
     await page.evaluate(() => (document.activeElement as HTMLElement).blur());
     await page.evaluate(() =>
       Promise.all(
-        document.getAnimations().map((each) => each.finished.catch(() => null)),
+        document
+          .getAnimations()
+          .filter((each) => each.timeline === document.timeline)
+          .map((each) => each.finished.catch(() => null)),
       ),
     );
     await expect(row).toHaveScreenshot(
@@ -535,7 +544,10 @@ test.describe('the shine', () => {
       .toMatch(/deg$/);
     await page.evaluate(() =>
       Promise.all(
-        document.getAnimations().map((each) => each.finished.catch(() => null)),
+        document
+          .getAnimations()
+          .filter((each) => each.timeline === document.timeline)
+          .map((each) => each.finished.catch(() => null)),
       ),
     );
     await expect(row).toHaveScreenshot('first-row-shine-mouse-1440.png', {
@@ -588,6 +600,7 @@ test.describe('the shine', () => {
         Promise.all(
           document
             .getAnimations()
+            .filter((each) => each.timeline === document.timeline)
             .map((each) => each.finished.catch(() => null)),
         ),
       );
@@ -626,6 +639,7 @@ test.describe('the shine', () => {
         Promise.all(
           document
             .getAnimations()
+            .filter((each) => each.timeline === document.timeline)
             .map((each) => each.finished.catch(() => null)),
         ),
       );
@@ -651,6 +665,7 @@ test.describe('the shine', () => {
         Promise.all(
           document
             .getAnimations()
+            .filter((each) => each.timeline === document.timeline)
             .map((each) => each.finished.catch(() => null)),
         ),
       );

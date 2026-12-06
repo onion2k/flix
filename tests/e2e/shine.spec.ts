@@ -106,7 +106,10 @@ const cardOf = (page: Page, id: string): Locator =>
 function still(page: Page): Promise<void> {
   return page.evaluate(() =>
     Promise.all(
-      document.getAnimations().map((each) => each.finished.catch(() => null)),
+      document
+        .getAnimations()
+        .filter((each) => each.timeline === document.timeline)
+        .map((each) => each.finished.catch(() => null)),
     ).then(() => undefined),
   );
 }
@@ -327,7 +330,11 @@ test.describe('on a touch screen at a phone’s width', () => {
     await ready(page);
     await firstRowInView(page);
     await expect.poll(() => focused(page)).toHaveLength(1);
-    await page.waitForFunction(() => document.getAnimations().length === 0);
+    await page.waitForFunction(() =>
+      document
+        .getAnimations()
+        .every((each) => each.timeline !== document.timeline),
+    );
     const [id] = await focused(page);
     const card = cardOf(page, id ?? '');
     expect(await onOf(card)).toBe(1);
@@ -392,7 +399,11 @@ test.describe('on a touch screen at a phone’s width', () => {
         '--tilt-x': '',
         '--tilt-y': '',
       });
-    await page.waitForFunction(() => document.getAnimations().length === 0);
+    await page.waitForFunction(() =>
+      document
+        .getAnimations()
+        .every((each) => each.timeline !== document.timeline),
+    );
     expect(await onOf(lost)).toBeLessThan(1);
     // Down the page to the next row, with the card that was in focus still
     // in the window: the focus moves, and still there is one.

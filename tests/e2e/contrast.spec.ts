@@ -97,7 +97,11 @@ for (const width of WIDTHS) {
           .locator('.frame img')
           .first(),
       ).not.toHaveCSS('filter', 'none');
-      await page.waitForFunction(() => document.getAnimations().length === 0);
+      await page.waitForFunction(() =>
+        document
+          .getAnimations()
+          .every((each) => each.timeline !== document.timeline),
+      );
       const pieces = await textPieces(page);
       expect(pieces.length, 'text nodes measured').toBeGreaterThan(3);
       const short = pieces.filter(
@@ -128,7 +132,11 @@ for (const width of WIDTHS) {
       await expect(
         first.getByRole('button', { name: /^Previous/ }),
       ).toBeVisible();
-      await page.waitForFunction(() => document.getAnimations().length === 0);
+      await page.waitForFunction(() =>
+        document
+          .getAnimations()
+          .every((each) => each.timeline !== document.timeline),
+      );
       const drawn = await page.evaluate(() => {
         const luminance = (colour: string): number => {
           const channels =

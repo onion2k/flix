@@ -160,6 +160,10 @@ for (const width of WIDTHS) {
       test('Tab reaches every link and button in order, each seen, ringed and uncovered', async ({
         page,
       }) => {
+        // The home page's walk is every stop of nine rows in real time, each
+        // waited to rest: about 14 s here (measured 2026-12-06), which the
+        // suite's 15 s cut off at the last stop when the machine was busy.
+        test.setTimeout(45_000);
         const expected = await tabbable(page);
         expect(expected.length).toBeGreaterThan(3);
         expect(expected[0]?.name).toBe(skip);

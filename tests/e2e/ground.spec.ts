@@ -1,0 +1,234 @@
+// Holds the home page's deep space ground: clouds of colour and stars fixed
+// behind the page, and each row glowing in its own covers' colours. The words
+// that sit on it must still be read, so with everything but the ground hidden
+// (and the stars, which are dots and not a ground) the lightest pixel drawn,
+// at a desk and a phone and at the top, middle and foot of the page, keeps the
+// text 7:1, the wordmark's accent 4.5:1 and a page mark 3:1. Each row's glow
+// is the colours the build wrote on it and nothing else is ever set from that
+// attribute. The ground is drawn only where script has run, never on the 404
+// or privacy pages, and not at all under forced colours; it moves only with
+// the reader's own scroll, and not under reduced motion. Without this a
+// lighter cloud, a filter or a blend added for looks could put words under
+// the bar with every token still passing. Each test counts what it reached.
+import { expect, type Page } from '@playwright/test';
+import sharp from 'sharp';
+import { test } from '../clock';
+
+const TEXT = '#f4f1e8';
+
+function light(channel: number): number {
+  const c = channel / 255;
+  return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+}
+
+function weight(r: number, g: number, b: number): number {
+  return 0.2126 * light(r) + 0.7152 * light(g) + 0.0722 * light(b);
+}
+
+function hexWeight(hex: string): number {
+  const [r, g, b] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
+  return weight(r ?? 0, g ?? 0, b ?? 0);
+}
+
+/** The pseudo-elements' content, as computed: 'none' where not drawn. */
+async function layers(page: Page): Promise<string[]> {
+  return page.evaluate(() => [
+    getComputedStyle(document.body, '::before').content,
+    getComputedStyle(document.body, '::after').content,
+  ]);
+}
+
+async function open(page: Page): Promise<void> {
+  await page.goto('/');
+  await page.locator('.row[data-arrows]').first().waitFor();
+}
+
+/** Leaves only the ground drawn: clouds and glows, no stars, no parts. */
+async function bare(page: Page): Promise<number> {
+  return page.evaluate(() => {
+    const parts = document.querySelectorAll<HTMLElement>(
+      'body > header, body > footer, main > :not(.row), .row > *',
+    );
+    for (const part of parts) part.style.visibility = 'hidden';
+    document.body.style.setProperty('--share-stars', '0');
+    return parts.length;
+  });
+}
+
+/** The heaviest pixel of the window as drawn. */
+async function heaviest(page: Page): Promise<number> {
+  const { data } = await sharp(await page.screenshot())
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  let most = 0;
+  for (let at = 0; at < data.length; at += 3)
+    most = Math.max(
+      most,
+      weight(data[at] ?? 0, data[at + 1] ?? 0, data[at + 2] ?? 0),
+    );
+  return most;
+}
+
+test.describe('the deep space ground', () => {
+  test('is drawn on the home page once script has run', async ({ page }) => {
+    await open(page);
+    expect(await layers(page)).toEqual(['""', '""']);
+  });
+
+  test('gives each row the colours the build wrote on it', async ({ page }) => {
+    await open(page);
+    const rows = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('section.row')].map((row) => ({
+        said: (row.dataset['glow'] ?? '').split(' '),
+        set: [1, 2, 3].map((n) => row.style.getPropertyValue(`--glow-${n}`)),
+        drawn: getComputedStyle(row, '::before').backgroundImage,
+      })),
+    );
+    expect(rows.length).toBeGreaterThan(3);
+    for (const row of rows) {
+      // A row of fewer than three cards says as many colours as it has.
+      expect(row.said.length).toBeGreaterThan(0);
+      expect(row.said.length).toBeLessThanOrEqual(3);
+      for (const colour of row.said) {
+        expect(colour).toMatch(/^#[0-9a-f]{6}$/);
+        expect(hexWeight(colour)).toBeLessThanOrEqual(0.07);
+      }
+      expect(row.set.filter((colour) => colour !== '')).toEqual(row.said);
+      expect(row.drawn).toContain('radial-gradient');
+    }
+  });
+
+  test('sets nothing from a glow that is not a colour', async ({ page }) => {
+    await page.route('/', async (route) => {
+      const response = await route.fetch();
+      const body = (await response.text()).replace(
+        /data-glow="#[0-9a-f]{6}/,
+        'data-glow="red',
+      );
+      await route.fulfill({ response, body });
+    });
+    await open(page);
+    const first = await page.evaluate(() => {
+      const row = document.querySelector<HTMLElement>('section.row');
+      return {
+        said: row?.dataset['glow'] ?? '',
+        set: [1, 2, 3].map((n) => row?.style.getPropertyValue(`--glow-${n}`)),
+      };
+    });
+    expect(first.said.startsWith('red ')).toBe(true);
+    expect(first.set[0]).toBe('');
+    expect(first.set[1]).toMatch(/^#[0-9a-f]{6}$/);
+  });
+
+  for (const [name, width, height] of [
+    ['a desk', 1440, 900],
+    ['a phone', 390, 844],
+  ] as const) {
+    test(`keeps the words read over its lightest pixel, at ${name}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await open(page);
+      expect(await bare(page)).toBeGreaterThan(10);
+      const mark = await page.evaluate(() => {
+        const probe = document.createElement('i');
+        probe.className = 'page-mark';
+        document.body.append(probe);
+        const colour = getComputedStyle(probe).borderTopColor;
+        probe.remove();
+        return colour;
+      });
+      const [r, g, b] = (mark.match(/\d+/g) ?? []).map(Number);
+      const markWeight = weight(r ?? 0, g ?? 0, b ?? 0);
+      expect(markWeight).toBeGreaterThan(0.2);
+      const most = await page.evaluate(
+        () => document.documentElement.scrollHeight - window.innerHeight,
+      );
+      let looked = 0;
+      for (const share of [0, 0.25, 0.5, 0.75, 1]) {
+        await page.evaluate((top) => {
+          window.scrollTo({ top, behavior: 'instant' });
+        }, most * share);
+        const ground = await heaviest(page);
+        // Something is drawn: the plain ground weighs about 0.006.
+        expect(ground, `at ${share}`).toBeGreaterThan(0.01);
+        const over = (ink: number): number => (ink + 0.05) / (ground + 0.05);
+        expect(over(hexWeight(TEXT)), `text at ${share}`).toBeGreaterThan(7);
+        expect(
+          over(hexWeight('#ffb81c')),
+          `accent at ${share}`,
+        ).toBeGreaterThan(4.5);
+        expect(over(markWeight), `mark at ${share}`).toBeGreaterThan(3);
+        looked += 1;
+      }
+      expect(looked).toBe(5);
+    });
+  }
+
+  test('is not drawn on the 404 or the privacy page', async ({ page }) => {
+    for (const address of ['/404.html', '/privacy/']) {
+      await page.goto(address);
+      await page.waitForLoadState('load');
+      expect(await layers(page), address).toEqual(['none', 'none']);
+    }
+  });
+
+  test('is not drawn under forced colours', async ({ page }) => {
+    await page.emulateMedia({ forcedColors: 'active' });
+    await open(page);
+    expect(await layers(page)).toEqual(['none', 'none']);
+    expect(
+      await page.evaluate(
+        () =>
+          getComputedStyle(document.querySelector('section.row')!, '::before')
+            .content,
+      ),
+    ).toBe('none');
+  });
+
+  test('moves only with the scroll, and not under reduced motion', async ({
+    page,
+  }) => {
+    await open(page);
+    const moving = await page.evaluate(() =>
+      document.getAnimations().flatMap((animation) => {
+        const name = (animation as CSSAnimation).animationName;
+        return name === 'space-drift' || name === 'stars-drift'
+          ? [`${name}:${animation.timeline?.constructor.name ?? 'none'}`]
+          : [];
+      }),
+    );
+    expect(moving.sort()).toEqual([
+      'space-drift:ScrollTimeline',
+      'stars-drift:ScrollTimeline',
+    ]);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await open(page);
+    expect(await layers(page)).toEqual(['""', '""']);
+    const still = await page.evaluate(
+      () =>
+        document
+          .getAnimations()
+          .filter((animation) =>
+            /-drift$/.test((animation as CSSAnimation).animationName ?? ''),
+          ).length,
+    );
+    expect(still).toBe(0);
+  });
+});
+
+test.describe('the ground with script off', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('is the plain ground, where a card’s label is written on it', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    expect(await page.locator('section.row').count()).toBeGreaterThan(3);
+    // The row still says its colours; nothing reads them.
+    const html = await page.content();
+    expect(html).toContain('data-glow="#');
+    expect(await layers(page)).toEqual(['none', 'none']);
+  });
+});
