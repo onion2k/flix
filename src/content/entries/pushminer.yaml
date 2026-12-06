@@ -1,8 +1,8 @@
 title: 'Pushminer'
 kind: game
 description: 'A bulldozer in a cave full of coins, and a hole to push them into.'
-picture: ../pictures/pushminer.png
-pictureAlt: 'A dark cave floor scattered with glowing coins and purple crystal, a round hole lit at the left.'
+picture: ../pictures/pushminer.webp
+pictureAlt: 'The Pushminer title in gold letters in a crystal cave, a grinning driver in a yellow bulldozer pushing a heap of gold coins into a round stone hole.'
 url: https://miner.ooer.com
 loop: ../loops/pushminer.webm
 heroLoop: ../loops/pushminer.hero.webm

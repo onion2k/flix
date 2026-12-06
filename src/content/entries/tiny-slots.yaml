@@ -1,8 +1,8 @@
 title: 'Tiny Slots'
 kind: game
 description: 'A 3D WebGL slot machine with drum reels, bloom lighting and a dot matrix marquee.'
-picture: ../pictures/tiny-slots.png
-pictureAlt: 'A neon slot machine in the dark, five reels of fruit and stars, with bet and start buttons below.'
+picture: ../pictures/tiny-slots.webp
+pictureAlt: 'The Tiny Slots title in gold letters above a red and gold slot machine showing cherries, a bell and a lemon, with coins and cherries flying around it.'
 url: https://tinyslots.ooer.com
 loop: ../loops/tiny-slots.webm
 needs: []

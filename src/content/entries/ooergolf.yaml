@@ -1,8 +1,8 @@
 title: 'Ooergolf'
 kind: game
 description: 'Golf in 3D, played like a physics game.'
-picture: ../pictures/ooergolf.png
-pictureAlt: 'An L-shaped minigolf hole from above, a white ball at one end and the flag at the other, in a flowery meadow.'
+picture: ../pictures/ooergolf.webp
+pictureAlt: 'The words Of Course! in rounded white letters over a sunny golf course, a ball and a club in the grass before a red flag, a clubhouse and a waterfall behind.'
 url: https://golf.ooer.com
 loop: ../loops/ooergolf.webm
 heroLoop: ../loops/ooergolf.hero.webm
