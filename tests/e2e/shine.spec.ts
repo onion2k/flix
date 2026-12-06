@@ -926,7 +926,12 @@ test.describe('the shine at rest and under a mouse', () => {
     }) => {
       await ready(page);
       await firstRowInView(page);
-      // A card that is not the one in focus (that one shows whole).
+      // A card that is not the one in focus (that one shows whole), found
+      // once the one in focus is marked: a phone's first card is now the
+      // nearest the middle, and found a frame early it was taken for another.
+      await expect(
+        page.locator('section.row').first().locator('li.card[data-foil-focus]'),
+      ).toHaveCount(1);
       const card = page
         .locator('section.row')
         .first()

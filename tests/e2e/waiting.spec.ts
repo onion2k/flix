@@ -80,6 +80,23 @@ async function near(page: Page): Promise<Locator> {
   await row.evaluate((el) => {
     el.scrollIntoView();
   });
+  // A phone's row is longer than the lead a late picture is given along it,
+  // so the strip is taken to its end and back, a window at a time, for every
+  // frame to have been near showing.
+  await row.locator('.strip').evaluate(async (strip) => {
+    const frame = () =>
+      new Promise((done) => requestAnimationFrame(() => done(null)));
+    strip.style.scrollBehavior = 'auto';
+    strip.style.scrollSnapType = 'none';
+    for (let x = 0; x < strip.scrollWidth; x += strip.clientWidth / 2) {
+      strip.scrollLeft = x;
+      await frame();
+      await frame();
+    }
+    strip.scrollLeft = 0;
+    strip.style.scrollBehavior = '';
+    strip.style.scrollSnapType = '';
+  });
   await expect(row.locator('img[data-src]')).toHaveCount(0);
   return row;
 }

@@ -10,7 +10,8 @@ This file says how the project is changed. It was written on 2026-11-22
 from commit `d955f12`, when only the scaffold existed; each part of
 `plans/first-site.md` moved it on as it landed, `plans/cards.md` moved
 it on, on 2026-11-23, `plans/foils.md` on 2026-11-24, and the painted
-covers, the late cards and the deep space ground on 2026-12-06. How work is done is the
+covers, the late cards, the deep space ground and the whole 16 by 9 pictures
+on 2026-12-06. How work is done is the
 guardrails kit's: this project carries no copy of it, and is held to
 `~/projects/guardrails/GUARDRAILS.md` and, as a website, to
 `~/.claude/rules/websites.md`. The bar is WCAG 2.2 AAA, less 3.1.3 to
@@ -238,11 +239,14 @@ commit of its own that says what it is for.
   no-preference block only). Under `data-flips` each face is a tile (below),
   with the front's label and title padded inside it. The faces share one grid
   cell, so a card is as tall as its taller face and one size flipped or
-  not; a strip stretches a row's cards level, and the front's frame takes
-  the room left (never shorter than 16 by 9, the picture cropped at its
-  sides to cover it). **On a phone** (to 40rem) a card is a small
-  card, `--card-width-phone` (`max(36vw, 7.75rem)`, so it widens with the
-  reader's text) wide, its frame square, its label and title smaller, and
+  not; a strip stretches a row's cards level, and the front's frame is
+  16 by 9 on every card at every width, the picture whole in it, with the
+  room a taller neighbour leaves under the words, in the tile (the owner,
+  2026-12-06: a frame that grew to fill the room cropped the covers' sides
+  and stood at a different height in each row). **On a phone** (to 40rem) a
+  card is `--card-width-phone` (`max(56vw, 7.75rem)`, one and most of the
+  next to a row, never narrower than the reader's text needs) wide, its
+  label and title smaller, and
   never trimmed narrower than `--card-least-phone` (7rem: no word breaks
   above about 5.8rem, measured, and the tile's inset takes another 0.9rem), which `rows.ts` reads as the registered
   length `--card-least`; where clearing the arrows would take it under
@@ -556,7 +560,8 @@ Every new thing is taken through each of these that it can reach.
   between two widths that both pass. WCAG 1.4.12 text spacing. A reader's
   larger text (the browser's standard font size, as a phone's setting sets
   it: `Page.setFontSizes` in `phone.spec.ts`), which moves every `rem`.
-- A phone: small cards that never stack, a card's sheet (a tap, Escape,
+- A phone: cards that never stack, each picture whole at 16 by 9 and one
+  height on every row, a card's sheet (a tap, Escape,
   Close, a tap on the sheet, another card), no arrows on touch and arrows for
   a mouse, a tap on a card cut off at the edge.
 - `prefers-reduced-motion`: motion exists only inside a `no-preference`
@@ -650,12 +655,12 @@ Every new thing is taken through each of these that it can reach.
 |                                     | no module, UTC, script off, arrows, clean console       |
 | `tests/e2e/reflow.spec.ts`          | each side of every layout step, 320 to 1440, spaced;    |
 |                                     | at 320 and 339 a row scrolls and the page does not      |
-| `tests/e2e/phone.spec.ts`           | a phone: never stacks at any width or text size, small  |
-|                                     | cards with square pictures, the sheet, no touch arrows  |
+| `tests/e2e/phone.spec.ts`           | a phone: never stacks at any width or text size, whole  |
+|                                     | 16 by 9 pictures, the sheet, no touch arrows            |
 | `tests/e2e/nojs.spec.ts`            | whole with script off: a card one link, no flip         |
 | `tests/e2e/preview.spec.ts`         | blur-up: each waiting frame its own picture's copy, one |
 |                                     | sheet asked for; none plain, failed or with script off; |
-|                                     | cropped as the picture is on a phone                    |
+|                                     | its frame's size, as the picture is, on a phone         |
 | `tests/e2e/ground.spec.ts`          | the deep space ground: drawn with script on the home    |
 |                                     | page only, each row's glow as written, a bad one unset; |
 |                                     | titles 4.5:1, accent and mark 3:1 over its lightest     |
@@ -790,8 +795,8 @@ The nine points of the definition of done, as this project has them.
   sixteen pixels across a card is not seen; nothing times whether the sheet
   arrives before a picture would have. `preview.spec.ts` tells a frame's copy
   from its neighbours' by the colour of its four quarters, in one row.
-  `reflow.spec.ts` passes over a frame cropping its preview, which is wider
-  than a narrow frame on purpose. The page with fonts and no pictures is at
+  `reflow.spec.ts` still passes over a frame's preview, which no longer
+  crops it. The page with fonts and no pictures is at
   its budget to the byte (70,000). If
   keep their waiting colour and no picture; the words stand and nothing
   holds that case. The waiting colour's rule is held by unit tests on
@@ -887,11 +892,16 @@ The nine points of the definition of done, as this project has them.
   to the page; nothing holds where it should go. A focused card at a desk's
   width is brought to its own start, which may move a row more than a
   reader expects; nothing pictures it.
-- **A phone card's picture is cropped** square from a 16 by 9 picture (the
-  owner's choice over 3 by 4, which made a card too tall for its width), so
-  a little over half of its width shows, and less where a long label or
-  title makes a row's cards taller. Its `sizes` asks for a file 64vw wide to
-  cover the crop sharply, which nothing measures on a real screen.
+- **A phone's row shows one card and most of the next** (the owner asked,
+  2026-12-06, that no cover be cropped and every picture be one height; the
+  card's width, 56vw, is Claude's choice to keep a whole 16 by 9 cover's
+  lettering readable, and the owner's to change at `--card-width-phone`).
+  Where a row's cards differ in their words, the shorter ones have plain tile
+  under their titles (up to about 50px on a touch phone, where a needs or
+  WebGPU line is on one card's front and not its neighbour's). A phone's
+  later cards in a row are past the lead a late picture is given and are
+  fetched as a swipe nears them; `waiting.spec.ts` and `preview.spec.ts` take
+  the strip to its end and back for that. No real phone was tried.
 - **In a few bands of window width a row's cards are drawn a little
   narrower than the stylesheet's width,** by script alone (`trim`, up to
   about 30px at a 680px window), so that a card just fitting does not rest

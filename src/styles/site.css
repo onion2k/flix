@@ -660,9 +660,8 @@ body:has(.row[data-arrows])::after {
 /* A late frame that script has given its place in the preview sheet draws its
    own tiny copy there, enlarged and so blurred, under the picture and over the
    waiting colour, until the picture has arrived and covers it. The copy is in
-   a box of its own, 16 by 9 and as tall as the frame, centred, so that it is
-   cropped at its sides exactly as the picture is where the frame is narrower
-   than 16 by 9 (a phone's square, a row stretched level). The frame is its
+   a box of its own, 16 by 9 and as tall as the frame, centred, so that it
+   sits exactly where the picture will. The frame is its
    own stacking context so that the box can sit under the picture and still
    over the frame's colour. */
 .frame[data-preview] {
@@ -773,7 +772,7 @@ body:has(.row[data-arrows])::after {
    or as tall as its one line of words and padding need, so that it is level
    with the Close button beside it. As a plain button's least height is that
    of its words alone, it stood 78px tall, and since the back is what sets a
-   row's height, every front in a phone's row was cropped to fill it. */
+   row's height, every card in its row was taller for it. */
 .card .card-link {
   box-sizing: border-box;
 }
@@ -831,20 +830,20 @@ body:has(.row[data-arrows])::after {
 }
 
 /* The front of a card that flips is as tall as the row makes it, which is the
-   row's tallest back, so its picture takes whatever room the label and the
-   title leave: the frame is the first row of a grid that grows to fill it and
-   is never shorter than 16 by 9 (its ratio is its least height), and the
-   picture, a late one and its waiting colour, and a playing loop cover it,
-   cropped at their sides. Without this a phone's fronts stood over 79 to 165px
-   of empty ground under their titles. The card itself is one size, flipped or
-   not, as the owner asked. */
+   row's tallest card, and its picture is 16 by 9 whatever that is (the owner,
+   2026-12-06: a frame that grew to fill the room cropped the covers' sides
+   and stood at a different height in each row): the frame is the first row of
+   a grid whose rows are packed to its top, so the room a taller neighbour
+   leaves is under the words, in the tile. The card itself is one size,
+   flipped or not, as the owner asked. */
 .card[data-flips] .front {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   /* The fourth row is the needs line's, which a touch-only device draws for a
      site a phone cannot play, and the fifth the line that says the browser
      cannot run the site; empty, each is no height. */
-  grid-template-rows: 1fr auto auto auto auto;
+  grid-template-rows: auto auto auto auto auto;
+  align-content: start;
   /* A tile, as the back is: the panel colour inside the picture's edge, the
      same on every card (the owner, 2026-11-23), with the label and the title
      padded inside it. */
@@ -868,8 +867,7 @@ body:has(.row[data-arrows])::after {
 
 /* Stretched both ways, so that the ratio sets neither side (a box with a ratio
    is otherwise sized from the side that is set, and grew wider than the card
-   in the stack below 340px), and is only what the grid's row reads as the
-   frame's least height. */
+   in the stack below 340px), and is what the grid's row reads as its height. */
 .card[data-flips] .frame {
   /* Its cell said, as the Pause button's place says the same one: an item
      placed by the grid itself would be put round a cell already taken. */
@@ -998,9 +996,8 @@ body:has(.row[data-arrows])::after {
   pointer-events: none;
 }
 
-/* On a card that flips the picture's frame is as tall as the row leaves it and
-   not 16 by 9, so the place is laid in the frame's own cell of the front's grid
-   and is the frame's size, whatever that is: the button stays its inset in from
+/* On a card that flips the place is laid in the frame's own cell of the
+   front's grid and is the frame's size: the button stays its inset in from
    the picture's lower right corner. */
 .card[data-flips] .card-pause-place {
   position: relative;
@@ -1651,12 +1648,10 @@ main {
     font-size: var(--size-row-title-phone);
   }
 
-  /* A phone's cards are small cards, about two and a half to a row, as a film
-     service's posters are (the owner, 2026-11-23): the picture is square,
-     cropped at its sides (3 by 4 made a card too tall for its width), and
-     the label and the title are smaller and padded more tightly. The card's
-     width grows with the reader's text (tokens.css), so that a larger text
-     gives fewer, wider cards and never a word broken in two. */
+  /* A phone's cards: one and most of the next to a row, the picture whole at
+     16 by 9 as at a desk (the owner, 2026-12-06), and the label and the title
+     smaller and padded more tightly. The card's width grows with the reader's
+     text (tokens.css), so that no word is broken in two. */
   .card .label {
     margin-top: var(--space-s);
     font-size: var(--size-card-label-phone);
@@ -1664,10 +1659,6 @@ main {
 
   .card-title {
     font-size: var(--size-card-title-phone);
-  }
-
-  .card[data-flips] .frame {
-    aspect-ratio: 1;
   }
 
   .card[data-flips]

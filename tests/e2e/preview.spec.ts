@@ -65,6 +65,23 @@ async function near(page: Page): Promise<Locator> {
   await row.evaluate((el) => {
     el.scrollIntoView();
   });
+  // A phone's row is longer than the lead a late picture is given along it,
+  // so the strip is taken to its end and back, a window at a time, for every
+  // frame to have been near showing.
+  await row.locator('.strip').evaluate(async (strip) => {
+    const frame = () =>
+      new Promise((done) => requestAnimationFrame(() => done(null)));
+    strip.style.scrollBehavior = 'auto';
+    strip.style.scrollSnapType = 'none';
+    for (let x = 0; x < strip.scrollWidth; x += strip.clientWidth / 2) {
+      strip.scrollLeft = x;
+      await frame();
+      await frame();
+    }
+    strip.scrollLeft = 0;
+    strip.style.scrollBehavior = '';
+    strip.style.scrollSnapType = '';
+  });
   await expect(row.locator('img[data-src]')).toHaveCount(0);
   return row;
 }
@@ -212,7 +229,7 @@ test.describe('at a desk’s width', () => {
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test('the copy is as tall as its frame, 16 by 9 and centred, so cropped at its sides as the picture is', async ({
+  test('the copy is its frame’s size, 16 by 9 and centred, whole as the picture is', async ({
     page,
   }) => {
     const release = await hold(page, toys.entries);
@@ -231,7 +248,7 @@ test.describe('on a phone', () => {
           left: parseFloat(copy.left),
         };
       });
-      expect(box.frameWidth).toBeLessThan((box.frameHeight * 16) / 9);
+      expect(box.frameWidth).toBeCloseTo((box.frameHeight * 16) / 9, 0);
       expect(box.height).toBeCloseTo(box.frameHeight, 0);
       expect(box.width).toBeCloseTo((box.frameHeight * 16) / 9, 0);
       // Its middle on the frame's: left is half the frame, less half itself.

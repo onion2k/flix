@@ -1071,35 +1071,22 @@ test.describe('a card keeps one size', () => {
         );
       });
 
-      test('at rest no front stands over empty ground, and every picture fills a frame no shorter than 16 by 9', async ({
+      // The owner, 2026-12-06: a picture is never cropped, and every card's
+      // picture is one height whatever its words. The frame is 16 by 9, as the
+      // picture is, and the room a row's taller card leaves is under the
+      // words, in the tile, and never the picture's.
+      test('at rest every picture is whole in a frame exactly 16 by 9, one size on every card, with no gap over the label', async ({
         page,
       }) => {
         await ready(page);
         const found = await page.locator('main li.card').evaluateAll((all) =>
           all.map((card) => {
-            const title = card.querySelector('.front .card-title');
             const frame = card.querySelector('.front .frame');
             const image = frame?.querySelector('img');
-            if (!title || !frame || !image) return { problems: ['parts'] };
+            if (!frame || !image)
+              return { problems: ['parts'], width: 0, height: 0 };
             const problems: string[] = [];
-            // What the stylesheet gives under the title: its margin and the
-            // front's own edge (its padding is inside the title's box).
-            const front = card.querySelector('.front');
-            const under =
-              parseFloat(getComputedStyle(title).marginBottom) +
-              (front
-                ? parseFloat(getComputedStyle(front).borderBottomWidth)
-                : NaN);
-            const ground =
-              card.getBoundingClientRect().bottom -
-              title.getBoundingClientRect().bottom;
-            if (!(under >= 0) || ground > under + 0.5)
-              problems.push(
-                `${ground}px under the title, where ${under} is given`,
-              );
             const box = frame.getBoundingClientRect();
-            // Nor between the picture and the label: the room left over is
-            // the picture's, and not a gap above the words.
             const label = card.querySelector('.front .label');
             const over = label
               ? parseFloat(getComputedStyle(label).marginTop)
@@ -1108,23 +1095,29 @@ test.describe('a card keeps one size', () => {
               (label?.getBoundingClientRect().top ?? NaN) - box.bottom;
             if (!(over >= 0) || !(gap <= over + 0.5))
               problems.push(`${gap}px over the label, where ${over} is given`);
-            if (box.height < (box.width * 9) / 16 - 0.5)
+            if (Math.abs(box.height - (box.width * 9) / 16) > 0.5)
               problems.push(`a frame ${box.width} by ${box.height}`);
             const drawn = image.getBoundingClientRect();
             for (const side of ['left', 'top', 'right', 'bottom'] as const)
               if (Math.abs(drawn[side] - box[side]) > 0.5)
                 problems.push(`the picture's ${side} is not the frame's`);
-            if (getComputedStyle(image).objectFit !== 'cover')
-              problems.push('the picture does not cover');
-            return { problems };
+            return { problems, width: box.width, height: box.height };
           }),
         );
         expect(found.length).toBe(
           catalogue.rows.reduce((sum, row) => sum + row.entries.length, 0),
         );
-        found.forEach((card, at) =>
-          expect(card.problems, `card ${at}`).toEqual([]),
-        );
+        found.forEach((card, at) => {
+          expect(card.problems, `card ${at}`).toEqual([]);
+          expect(card.width, `card ${at}: width`).toBeCloseTo(
+            found[0]?.width ?? NaN,
+            0,
+          );
+          expect(card.height, `card ${at}: height`).toBeCloseTo(
+            found[0]?.height ?? NaN,
+            0,
+          );
+        });
       });
 
       // The Play link is the back's tallest thing in its foot, and the back is
