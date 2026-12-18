@@ -10,7 +10,7 @@
 // empty list is a failure and not a pass.
 import { describe, expect, it } from 'vitest';
 import {
-  GLOW_MOST,
+  GLOW_LEAST,
   WAITING_LIGHTNESS,
   asColour,
   glowColour,
@@ -174,39 +174,49 @@ function weight(colour: string): number {
 }
 
 describe('glowColour', () => {
-  it('leaves black black, which has no hue to glow in', () => {
-    expect(glowColour('#000000')).toBe('#000000');
+  it('makes black a grey, which has no hue to glow in', () => {
+    const got = glowColour('#000000');
+    expect(got.slice(1, 3)).toBe(got.slice(3, 5));
+    expect(got.slice(3, 5)).toBe(got.slice(5, 7));
+    expect(weight(got)).toBeGreaterThanOrEqual(GLOW_LEAST);
   });
 
-  it('brings a colour, dark or light, to GLOW_MOST and no more', () => {
+  it('brings a colour, dark or light, to GLOW_LEAST and no less', () => {
     const colours = ['#ffffff', '#ffb81c', '#7733cc', '#22aa66', '#c04040'];
     for (const colour of [...colours, '#18251f', '#2a0a3c', '#40303a']) {
       const got = glowColour(colour);
       expect(asColour(got), colour).toBe(got);
-      expect(weight(got), colour).toBeLessThanOrEqual(GLOW_MOST);
-      expect(weight(got), colour).toBeGreaterThan(GLOW_MOST * 0.85);
+      expect(weight(got), colour).toBeGreaterThanOrEqual(GLOW_LEAST);
+      expect(weight(got), colour).toBeLessThan(GLOW_LEAST * 1.1);
     }
   });
 
-  it('makes a dull colour purer: its channels stand further apart', () => {
-    const spread = (colour: string): number => {
-      const c = [1, 3, 5].map((at) => parseInt(colour.slice(at, at + 2), 16));
-      return (Math.max(...c) - Math.min(...c)) / Math.max(...c);
+  it('makes a dull colour purer: its saturation, as HSL has it, rises', () => {
+    // Saturation as HSL has it, and not the channels' spread, since a light
+    // glow is mixed toward white where its hue alone cannot weigh GLOW_LEAST,
+    // which narrows the spread of a colour that is no less pure for it.
+    const saturation = (colour: string): number => {
+      const c = [1, 3, 5].map(
+        (at) => parseInt(colour.slice(at, at + 2), 16) / 255,
+      );
+      const [most, least] = [Math.max(...c), Math.min(...c)];
+      if (most === least) return 0;
+      return (most - least) / (1 - Math.abs(most + least - 1));
     };
     for (const dull of ['#6d4c58', '#493861', '#55604a'])
-      expect(spread(glowColour(dull)), dull).toBeGreaterThan(
-        spread(dull) + 0.2,
+      expect(saturation(glowColour(dull)), dull).toBeGreaterThan(
+        saturation(dull) + 0.2,
       );
   });
 
-  it('holds every colour of a coarse sweep under GLOW_MOST', () => {
+  it('holds every colour of a coarse sweep at GLOW_LEAST or over', () => {
     let tried = 0;
     for (let r = 0; r < 256; r += 15)
       for (let g = 0; g < 256; g += 15)
         for (let b = 0; b < 256; b += 15) {
           const colour = `#${[r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('')}`;
-          expect(weight(glowColour(colour)), colour).toBeLessThanOrEqual(
-            GLOW_MOST,
+          expect(weight(glowColour(colour)), colour).toBeGreaterThanOrEqual(
+            GLOW_LEAST,
           );
           tried += 1;
         }

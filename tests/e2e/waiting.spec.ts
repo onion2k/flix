@@ -122,7 +122,8 @@ async function tokens(
   const read = await page.evaluate(() => {
     const style = getComputedStyle(document.documentElement);
     return {
-      panel: style.getPropertyValue('--color-panel').trim(),
+      // A card's faces are a sticker, in the sticker panel (2026-12-18).
+      panel: style.getPropertyValue('--color-sticker-panel').trim(),
       share: style.getPropertyValue('--share-waiting').trim(),
       duration: style.getPropertyValue('--duration-arrive').trim(),
     };

@@ -8,12 +8,22 @@
  * the accent a neon pink, and three pop colours that are decoration alone.
  */
 :root {
-  /* The ground is a plum-black, not black, and the panel a shade lighter;
-     the text is a pink-white and the accent hot pink, 7:1 on both. */
-  --color-ground: #14041a;
-  --color-panel: #240826;
-  --color-text: #fff4fb;
-  --color-accent: #ff7ad0;
+  /* The page is hot pink (the owner, 2026-12-18, chosen from mocks A and B in
+     plans/pink-look/: "the main theme is still black"), the panel a paler
+     pink, and the words, the accent and the rings a plum-black ink, 7:1 on
+     both. */
+  --color-ground: #ff6ec7;
+  --color-panel: #ff8fd6;
+  --color-text: #1a0414;
+  --color-accent: #1a0414;
+  /* The stickers: the feature's panel, a card's faces, a row's arrows, the
+     hero's button and the rows' links are dark on the pink page, in these,
+     which site.css puts in place of the five above inside them. The cards'
+     tiles take the sticker ground as their ink. */
+  --color-sticker-ground: #14041a;
+  --color-sticker-panel: #240826;
+  --color-sticker-text: #fff4fb;
+  --color-sticker-accent: #ff7ad0;
   --color-picture-edge: #5a2350;
   /* The 90s pop colours: a hard offset shadow behind a title or a button, the
      chrome of the wordmark, the header's rule and the footer's band. Decoration only: no word is
@@ -22,25 +32,23 @@
   --color-pop-yellow: #ffe94a;
   --color-pop-white: #ffffff;
   --color-pop-violet: #9b5cff;
-  /* The marks of the pages a row is not on: paler than the accent and thinner,
-     and 3:1 on the ground and on the lightest of the space colours below, so
-     that they are seen as marks (1.4.11). The words say the page as well. */
-  --color-page-mark: #f5c6e4;
-  /* The home page's ground is deep space (the owner, 2026-12-06, made bolder
-     the same day): clouds of colour over the ground, a field of stars
-     (public/stars.svg, made by tools/stars.mjs) and each row's own glow. Only
-     large words sit on it, the row titles: the header and the footer keep the
-     plain ground. Each cloud is dark enough that large text is 4.5:1 on it,
-     and the accent and a page mark 3:1 (tests/unit/contrast.test.ts), and
-     nothing is laid over them that could make them lighter. */
-  /* Since 2026-12-18 the clouds are hot pinks (the owner: "more of the hot
-     pink theme"): a hot pink, a magenta and an orchid, with one violet, each
-     as deep as the accent's 3:1 on it allows, under a field of dark halftone dots, a
-     90s print's. */
-  --color-space-pink: #9c0062;
-  --color-space-magenta: #a3007a;
-  --color-space-orchid: #8e0b8a;
-  --color-space-violet: #5a18c4;
+  /* The marks of the pages a row is not on: lighter than the accent and
+     thinner, and 3:1 on the ground and on the darkest of the space colours
+     below, so that they are seen as marks (1.4.11). The words say the page
+     as well. */
+  --color-page-mark: #6a1258;
+  /* The home page's ground (the owner, 2026-12-06; hot pink since 2026-12-18):
+     clouds of pink over the pink page, a field of stars (public/stars.svg,
+     made by tools/stars.mjs), a field of halftone dots and each row's own
+     light glow. Only large words sit on it, the row titles: the header and
+     the footer keep the plain ground. Each cloud is light enough that the
+     dark ink is 4.5:1 on it as large text, and the accent and a page mark
+     3:1 (tests/unit/contrast.test.ts), and nothing is laid over them that
+     could make them darker: the halftone dots are the darkest cloud. */
+  --color-space-pink: #ff5ab8;
+  --color-space-magenta: #e84aa8;
+  --color-space-orchid: #ffa8e0;
+  --color-space-violet: #c99bff;
   --size-halftone: 16px;
   --share-halftone-dot: 30%;
   --size-band: 0.75rem;

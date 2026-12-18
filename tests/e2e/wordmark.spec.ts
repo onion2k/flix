@@ -41,17 +41,15 @@ async function feet(page: Page): Promise<{
         image.width,
         image.height,
       );
-      // The word's chrome (yellow, pink and violet) is bright in red and the
-      // ground near black: a pixel more than half lit in its red channel is
-      // the word, its antialiased edge included at half, so that the edge is
-      // found to the pixel. A star of the home page's ground is light in every
-      // channel, and every colour of the chrome is low in green or in blue,
-      // so a pixel high in both is not the word; nor is the cyan shadow, which
-      // has little red.
+      // The word is the dark ink on the pink page (2026-12-18), and its
+      // shadow is cyan: a pixel less than half lit in its red channel is the
+      // word, its antialiased edge included at half, so that the edge is
+      // found to the pixel. The pink, the cyan shadow's edge against it and a
+      // star are all high in red or in green, so a pixel low in both is the
+      // word alone (the cyan itself is low in red and high in green).
       const lit = (x: number, y: number) =>
-        (data[(y * width + x) * 4] ?? 0) > 128 &&
-        ((data[(y * width + x) * 4 + 1] ?? 0) < 160 ||
-          (data[(y * width + x) * 4 + 2] ?? 0) < 128);
+        (data[(y * width + x) * 4] ?? 0) < 128 &&
+        (data[(y * width + x) * 4 + 1] ?? 0) < 128;
       let top = height;
       const foot: (number | null)[] = [];
       for (let x = 0; x < width; x += 1) {

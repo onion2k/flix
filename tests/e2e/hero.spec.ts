@@ -184,7 +184,7 @@ for (let place = 0; place < COUNT; place += 1) {
             const probe = document.createElement('i');
             probe.style.color = getComputedStyle(
               document.documentElement,
-            ).getPropertyValue('--color-ground');
+            ).getPropertyValue('--color-sticker-ground');
             document.body.append(probe);
             const colour = getComputedStyle(probe).color;
             probe.remove();

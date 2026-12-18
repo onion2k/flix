@@ -72,12 +72,14 @@ export function waitingColour(pixels: Uint8Array): string {
 }
 
 /**
- * The most a row's glow may weigh, as WCAG has relative luminance. Only large
- * words sit on the home page's ground, the row titles, and they are 4.5:1 on
- * anything this dark or darker, with the accent and a page mark 3:1 (measured
- * as drawn by tests/e2e/ground.spec.ts).
+ * The least a row's glow may weigh, as WCAG has relative luminance. Only large
+ * words sit on the home page's ground, the row titles, in the dark ink, and
+ * they are 4.5:1 on anything this light or lighter, with the accent and a page
+ * mark 3:1 (measured as drawn by tests/e2e/ground.spec.ts). Since the page
+ * became hot pink (2026-12-18) a glow is a light one; before, it was dark and
+ * this was the most it could weigh.
  */
-export const GLOW_MOST = 0.095;
+export const GLOW_LEAST = 0.4;
 
 /** One channel of a colour, 0 to 1, as light, and back. */
 const toLight = (channel: number): number =>
@@ -95,10 +97,11 @@ const GLOW_PURER = 0.8;
 /**
  * The colour a row glows in behind its cards, from one of its pictures'
  * waiting colours: the same hue made purer (most of what its three channels
- * share is taken away, as light) and then made to weigh GLOW_MOST and no
- * more, by as much light given to or taken from each channel alike. Black has
- * no hue and stays black. Text that is not a colour stops the build that
- * asked.
+ * share is taken away, as light), then given light, each channel alike, until
+ * it weighs GLOW_LEAST, and where a channel is full before that (a deep blue
+ * has little weight to give) the rest is made up by mixing it toward white.
+ * Black has no hue and is a grey of that weight. Text that is not a colour
+ * stops the build that asked.
  */
 export function glowColour(colour: string): string {
   if (asColour(colour) === null) throw new Error(`${colour} is not a colour`);
@@ -107,14 +110,18 @@ export function glowColour(colour: string): string {
   ) as [number, number, number];
   const shared = Math.min(...light) * GLOW_PURER;
   const pure = light.map((each) => each - shared) as [number, number, number];
-  const weight = 0.2126 * pure[0] + 0.7152 * pure[1] + 0.0722 * pure[2];
-  if (weight === 0) return '#000000';
-  // No channel can be given more light than there is; rounded down, so that
-  // rounding to a byte cannot put the weight over.
-  const by = Math.min(GLOW_MOST / weight, 1 / Math.max(...pure));
-  return `#${pure
+  const weigh = (c: readonly number[]): number =>
+    0.2126 * (c[0] ?? 0) + 0.7152 * (c[1] ?? 0) + 0.0722 * (c[2] ?? 0);
+  const weight = weigh(pure);
+  const by =
+    weight === 0 ? 0 : Math.min(GLOW_LEAST / weight, 1 / Math.max(...pure));
+  const scaled = pure.map((each) => each * by);
+  const short = weigh(scaled);
+  const toWhite = short >= GLOW_LEAST ? 0 : (GLOW_LEAST - short) / (1 - short);
+  // Rounded up, so that rounding to a byte cannot put the weight under.
+  return `#${scaled
     .map((each) =>
-      Math.floor(fromLight(each * by) * 255)
+      Math.min(255, Math.ceil(fromLight(each + toWhite * (1 - each)) * 255))
         .toString(16)
         .padStart(2, '0'),
     )

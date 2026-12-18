@@ -1,7 +1,8 @@
-// Holds the home page's deep space ground: clouds of colour and stars fixed
-// behind the page, and each row glowing in its own covers' colours. The words
-// that sit on it must still be read, so with everything but the ground hidden
-// (and the stars, which are dots and not a ground) the lightest pixel drawn,
+// Holds the home page's ground: clouds of pink and stars fixed behind the
+// pink page (hot pink since 2026-12-18, the words on it a dark ink), and each
+// row glowing in a light colour of its own covers. The words that sit on it
+// must still be read, so with everything but the ground hidden (and the
+// stars, which are light dots and not a ground) the darkest pixel drawn,
 // at a desk and a phone and at the top, middle and foot of the page, keeps a
 // row title 4.5:1 (it is large) and the accent and a page mark 3:1; and no
 // small word sits on the ground at all, the header and footer keeping the
@@ -10,14 +11,14 @@
 // attribute. The ground is drawn only where script has run, never on the 404
 // or privacy pages, and not at all under forced colours; it moves only with
 // the reader's own scroll, and not under reduced motion. Without this a
-// lighter cloud, a filter or a blend added for looks could put words under
+// darker cloud, a filter or a blend added for looks could put words under
 // the bar with every token still passing. Each test counts what it reached.
 import { expect, type Page } from '@playwright/test';
 import sharp from 'sharp';
-import { GLOW_MOST } from '../../src/catalogue/colour';
+import { GLOW_LEAST } from '../../src/catalogue/colour';
 import { test } from '../clock';
 
-const TEXT = '#fff4fb';
+const TEXT = '#1a0414';
 
 function light(channel: number): number {
   const c = channel / 255;
@@ -58,19 +59,19 @@ async function bare(page: Page): Promise<number> {
   });
 }
 
-/** The heaviest pixel of the window as drawn. */
-async function heaviest(page: Page): Promise<number> {
+/** The darkest pixel of the window as drawn, the dark ink's worst. */
+async function darkest(page: Page): Promise<number> {
   const { data } = await sharp(await page.screenshot())
     .removeAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
-  let most = 0;
+  let least = 1;
   for (let at = 0; at < data.length; at += 3)
-    most = Math.max(
-      most,
+    least = Math.min(
+      least,
       weight(data[at] ?? 0, data[at + 1] ?? 0, data[at + 2] ?? 0),
     );
-  return most;
+  return least;
 }
 
 test.describe('the deep space ground', () => {
@@ -95,7 +96,7 @@ test.describe('the deep space ground', () => {
       expect(row.said.length).toBeLessThanOrEqual(3);
       for (const colour of row.said) {
         expect(colour).toMatch(/^#[0-9a-f]{6}$/);
-        expect(hexWeight(colour)).toBeLessThanOrEqual(GLOW_MOST);
+        expect(hexWeight(colour)).toBeGreaterThanOrEqual(GLOW_LEAST);
       }
       expect(row.set.filter((colour) => colour !== '')).toEqual(row.said);
       expect(row.drawn).toContain('radial-gradient');
@@ -144,7 +145,7 @@ test.describe('the deep space ground', () => {
       });
       const [r, g, b] = (mark.match(/\d+/g) ?? []).map(Number);
       const markWeight = weight(r ?? 0, g ?? 0, b ?? 0);
-      expect(markWeight).toBeGreaterThan(0.2);
+      expect(markWeight).toBeLessThan(0.1);
       const most = await page.evaluate(
         () => document.documentElement.scrollHeight - window.innerHeight,
       );
@@ -153,13 +154,14 @@ test.describe('the deep space ground', () => {
         await page.evaluate((top) => {
           window.scrollTo({ top, behavior: 'instant' });
         }, most * share);
-        const ground = await heaviest(page);
-        // Something is drawn: the plain ground weighs about 0.006.
-        expect(ground, `at ${share}`).toBeGreaterThan(0.01);
-        const over = (ink: number): number => (ink + 0.05) / (ground + 0.05);
+        const ground = await darkest(page);
+        // Something is drawn: the plain pink weighs about 0.37, so a ground
+        // as dark as black would be a fault of the measure.
+        expect(ground, `at ${share}`).toBeGreaterThan(0.1);
+        const over = (ink: number): number => (ground + 0.05) / (ink + 0.05);
         expect(over(hexWeight(TEXT)), `title at ${share}`).toBeGreaterThan(4.5);
         expect(
-          over(hexWeight('#ff7ad0')),
+          over(hexWeight('#1a0414')),
           `accent at ${share}`,
         ).toBeGreaterThan(3);
         expect(over(markWeight), `mark at ${share}`).toBeGreaterThan(3);
@@ -228,8 +230,8 @@ test.describe('the deep space ground', () => {
       });
       expect(found.small).toEqual([]);
       expect(found.large).toBeGreaterThan(3);
-      expect(found.header).toBe('rgb(20, 4, 26)');
-      expect(found.footer).toBe('rgb(20, 4, 26)');
+      expect(found.header).toBe('rgb(255, 110, 199)');
+      expect(found.footer).toBe('rgb(255, 110, 199)');
     });
   }
 

@@ -10,8 +10,9 @@
  * Without this file the page is the browser's white default.
  */
 html {
-  /* One theme, dark: tells the browser to draw its own scrollbars to match. */
-  color-scheme: dark;
+  /* One theme, a light one, the hot pink page: tells the browser to draw its
+     own scrollbars and controls to match. */
+  color-scheme: light;
   background: var(--color-ground);
   color: var(--color-text);
   font-family: var(--font-body);
@@ -40,6 +41,25 @@ body {
   min-height: 100vh;
 }
 
+/* The stickers: dark parts on the pink page, each in the sticker colours put
+   in place of the page's five, so that whatever is inside is drawn as it was
+   on the dark page. The feature's panel and a card's faces hold their
+   controls, whose rings are then the pink on the dark; a row's arrow, the
+   hero's button and a row's link are each a control on the page, and their
+   own rings are the dark on the pink (below). */
+.words,
+.card[data-flips] .card-faces,
+.row-arrow,
+.hero-button,
+.jump a {
+  --color-ground: var(--color-sticker-ground);
+  --color-panel: var(--color-sticker-panel);
+  --color-text: var(--color-sticker-text);
+  --color-accent: var(--color-sticker-accent);
+  --color-on-accent: var(--color-sticker-ground);
+  color: var(--color-text);
+}
+
 /* The one focus ring, for every control. Never removed, only moved. */
 :focus-visible {
   outline: var(--size-ring) solid var(--color-accent);
@@ -48,6 +68,12 @@ body {
 
 a {
   color: inherit;
+}
+
+/* A sticker that is itself a control on the pink page is ringed in the dark,
+   which is what is 3:1 on the pink round it. */
+:is(.row-arrow, .hero-button, .jump a):focus-visible {
+  outline-color: var(--color-sticker-ground);
 }
 
 /* The skip link waits above the window and drops in when it has focus, so it
@@ -476,7 +502,7 @@ body:has(.row[data-arrows])::before {
 
 /* A field of halftone dots, laid over the clouds and under the stars, in the
    upper left and lower right and gone toward the middle, as a 90s print's.
-   A dot is the ground's own dark, so it can only make the ground darker. */
+   A dot is the darkest cloud's colour, held as the clouds are. */
 main:has(.row[data-arrows])::before {
   content: '';
   position: fixed;
@@ -484,7 +510,7 @@ main:has(.row[data-arrows])::before {
   z-index: -2;
   pointer-events: none;
   background: radial-gradient(
-      var(--color-ground) var(--share-halftone-dot),
+      var(--color-space-magenta) var(--share-halftone-dot),
       transparent calc(var(--share-halftone-dot) + 4%)
     )
     0 0 / var(--size-halftone) var(--size-halftone);
@@ -555,9 +581,9 @@ body:has(.row[data-arrows])::after {
   line-height: 1.1;
   text-transform: uppercase;
   letter-spacing: 0.01em;
-  /* The 90s title: the words set off a hard shadow of the accent. */
+  /* The 90s title: the dark words set off a hard white shadow. */
   text-shadow: var(--size-pop-shadow-title) var(--size-pop-shadow-title) 0
-    var(--color-accent);
+    var(--color-pop-white);
 }
 
 /* The marks of a row's pages, at the top right of its heading: one short bar a
@@ -1696,11 +1722,11 @@ body:has(.row[data-arrows])::after {
   margin: 0 0 var(--space-m);
 }
 
-/* The privacy page's and the 404's titles stand off the accent, as a row's
-   title does. */
+/* The privacy page's and the 404's titles stand off a white shadow, as a
+   row's title does. */
 .prose :is(h1, h2) {
   text-shadow: var(--size-pop-shadow-title) var(--size-pop-shadow-title) 0
-    var(--color-accent);
+    var(--color-pop-white);
 }
 
 .prose h2 {

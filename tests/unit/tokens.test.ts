@@ -18,10 +18,14 @@ const site = readFileSync(
 // From the plan's Layout section, "Tokens, from the mock you chose", made hot
 // pink on 2026-12-18 (plans/pink.md).
 const colours: Record<string, string> = {
-  '--color-ground': '#14041a',
-  '--color-panel': '#240826',
-  '--color-text': '#fff4fb',
-  '--color-accent': '#ff7ad0',
+  '--color-ground': '#ff6ec7',
+  '--color-panel': '#ff8fd6',
+  '--color-text': '#1a0414',
+  '--color-accent': '#1a0414',
+  '--color-sticker-ground': '#14041a',
+  '--color-sticker-panel': '#240826',
+  '--color-sticker-text': '#fff4fb',
+  '--color-sticker-accent': '#ff7ad0',
   '--color-picture-edge': '#5a2350',
   // The 90s pop colours (2026-12-18): decoration alone, never a word's.
   '--color-pop-cyan': '#3ef2ff',

@@ -78,3 +78,26 @@ the row titles' pink shadow.
 Seen headless in Chromium at 1440, 390 and 320. The tile and picture specs
 read past the rounded corners now (`darkestOfTile` in two bands; the picture
 compared inside its corners).
+
+## Round three: a pink page (2026-12-18)
+
+The owner: "It's not pink enough. The main theme is still black." Two mocks
+were made as overrides on the built page (`plans/pink-look/`): A, the page hot
+pink with dark words, and B, a deep magenta page with light words. The owner
+chose A.
+
+- [x] The page's five are pink: ground `#ff6ec7`, panel `#ff8fd6`, and the
+      text and accent a plum-black ink `#1a0414` (7.75:1 on the ground). The
+      page mark is a dark rose.
+- [x] The dark parts are stickers (`--color-sticker-*`, the old dark five),
+      put in place inside the feature's panel, a card's faces, a row's
+      arrows, the hero's button and the rows' links. A card's own ring and a
+      sticker control's ring are drawn on the pink, in the dark.
+- [x] The clouds are lighter (pink, magenta, a pale orchid, a lilac), the
+      halftone dots the darkest of them, and a row's glow is now light:
+      `GLOW_LEAST` (0.4) replaces `GLOW_MOST`, mixing toward white where a hue
+      cannot weigh that alone.
+- [x] Row and page titles stand off a white shadow; the wordmark is the ink
+      on its cyan shadow.
+- [x] The specs that read the dark page's colours read the stickers' now,
+      and the ground spec measures the darkest pixel under the dark ink.

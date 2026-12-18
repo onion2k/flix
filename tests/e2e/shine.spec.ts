@@ -606,8 +606,9 @@ test.describe('with script off', () => {
       expect(front.padding, id).toBe('0px');
       expect(front.before, id).toBe('none');
       expect(front.after, id).toBe('none');
-      // The label is the accent, as it was, and not the tile's ink.
-      expect(front.label, id).toBe('rgb(255, 122, 208)');
+      // The label is the page's accent, the dark ink on the pink page, as
+      // a card without script is on the page and not a sticker.
+      expect(front.label, id).toBe('rgb(26, 4, 20)');
       const values = await computed(card);
       expect(values['--tilt-x'], id).toBe('0deg');
       expect(values['--tilt-y'], id).toBe('0deg');

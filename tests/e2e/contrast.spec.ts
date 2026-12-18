@@ -185,7 +185,10 @@ for (const width of WIDTHS) {
             ratio: ratio(chevron.color, style.backgroundColor),
           });
         }
-        const ground = getComputedStyle(document.body).backgroundColor;
+        // The page's own ground is the root's (the body draws none).
+        const ground = getComputedStyle(
+          document.documentElement,
+        ).backgroundColor;
         for (const mark of row?.querySelectorAll<HTMLElement>(
           '.row-pages .page-mark',
         ) ?? []) {
@@ -410,7 +413,7 @@ test.describe('every finish’s words, on its tile, as drawn', () => {
     const reader = await newReader(page);
     const ink = await page.evaluate(() =>
       getComputedStyle(document.documentElement)
-        .getPropertyValue('--color-ground')
+        .getPropertyValue('--color-sticker-ground')
         .trim(),
     );
     expect(ink).toMatch(/^#[0-9a-f]{6}$/);
@@ -631,7 +634,7 @@ test.describe('the needs line on a touch screen’s front, on its tile', () => {
     const reader = await newReader(page);
     const ink = await page.evaluate(() =>
       getComputedStyle(document.documentElement)
-        .getPropertyValue('--color-ground')
+        .getPropertyValue('--color-sticker-ground')
         .trim(),
     );
     const inkLuminance = luminanceOf(
@@ -712,7 +715,7 @@ test.describe('the WebGPU line on a front, on its tile', () => {
     const reader = await newReader(page);
     const ink = await page.evaluate(() =>
       getComputedStyle(document.documentElement)
-        .getPropertyValue('--color-ground')
+        .getPropertyValue('--color-sticker-ground')
         .trim(),
     );
     const inkLuminance = luminanceOf(

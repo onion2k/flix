@@ -13,7 +13,7 @@
 // is under it, which no token can say, and is held by the drawn-colour spec.
 // It prints nothing but failures.
 import { describe, expect, it } from 'vitest';
-import { GLOW_MOST } from '../../src/catalogue/colour';
+import { GLOW_LEAST } from '../../src/catalogue/colour';
 import tokens from '../../src/styles/tokens.css?raw';
 
 /** The value a token is declared with, with var() followed to its end. */
@@ -53,33 +53,48 @@ const SPACE = [
 
 // [foreground token, background token, where the site draws it]
 const TEXT: [string, string, string][] = [
-  ['--color-text', '--color-ground', 'body text, titles, cards'],
-  ['--color-text', '--color-panel', 'the feature title and description'],
-  ['--color-text', '--color-panel', 'a card back’s title and description'],
-  ['--color-accent', '--color-ground', 'the mark, card labels'],
-  ['--color-accent', '--color-panel', 'the feature label'],
-  ['--color-accent', '--color-panel', 'a card back’s label'],
-  ['--color-on-accent', '--color-accent', 'the Play button, the skip link'],
+  ['--color-text', '--color-ground', 'body text, titles, the footer'],
+  ['--color-text', '--color-panel', 'words on the pale pink panel'],
+  [
+    '--color-accent',
+    '--color-ground',
+    'the mark, a card’s label without script',
+  ],
+  ['--color-on-accent', '--color-accent', 'the skip link'],
+  // The stickers, dark on the pink page (site.css puts these in place of the
+  // page's five inside them).
+  ['--color-sticker-text', '--color-sticker-ground', 'the feature’s words'],
+  [
+    '--color-sticker-text',
+    '--color-sticker-panel',
+    'a phone’s sheet, a row’s link',
+  ],
+  ['--color-sticker-accent', '--color-sticker-ground', 'the feature’s label'],
+  ['--color-sticker-accent', '--color-sticker-panel', 'a sheet’s label'],
+  [
+    '--color-sticker-ground',
+    '--color-sticker-accent',
+    'the feature’s Play button',
+  ],
 ];
 
 const EDGES: [string, string, string][] = [
   ['--color-accent', '--color-ground', 'the focus ring round a card or link'],
-  ['--color-accent', '--color-panel', 'the focus ring round the Play button'],
   [
-    '--color-accent',
-    '--color-panel',
-    'a card back’s Close button: edge, cross',
-  ],
-  ['--color-accent', '--color-ground', 'the Pause button edge'],
-  // The cards' Pause button has the ground behind it, over the moving picture.
-  [
-    '--color-accent',
+    '--color-sticker-ground',
     '--color-ground',
-    'the cards’ Pause button: edge, mark, ring',
+    'the ring round a sticker that is a control: an arrow, the hero’s button, a row’s link',
   ],
-  // An edge arrow sits on its own solid ground, so these are the pairs drawn.
-  ['--color-accent', '--color-ground', 'an edge arrow: its edge'],
-  ['--color-accent', '--color-ground', 'an edge arrow: its chevron'],
+  [
+    '--color-sticker-accent',
+    '--color-sticker-ground',
+    'a ring inside the feature’s panel; the Pause buttons; an arrow’s edge and chevron',
+  ],
+  [
+    '--color-sticker-accent',
+    '--color-sticker-panel',
+    'a sheet’s Close button: edge, cross; a row’s link’s edge',
+  ],
   [
     '--color-page-mark',
     '--color-ground',
@@ -179,10 +194,10 @@ describe('contrast from the tokens', () => {
     });
   }
 
-  it('a row’s glow at its heaviest keeps a title 4.5:1 and the marks 3:1', () => {
-    // A grey of GLOW_MOST's weight, the lightest a glow is allowed to be.
+  it('a row’s glow at its darkest keeps a title 4.5:1 and the marks 3:1', () => {
+    // A grey of GLOW_LEAST's weight, the darkest a glow is allowed to be.
     const byte = Math.ceil(
-      (1.055 * GLOW_MOST ** (1 / 2.4) - 0.055) * 255,
+      (1.055 * GLOW_LEAST ** (1 / 2.4) - 0.055) * 255,
     ).toString(16);
     const glow = `#${byte}${byte}${byte}`;
     expect(ratio(resolve('--color-text'), glow)).toBeGreaterThanOrEqual(4.5);
@@ -190,7 +205,7 @@ describe('contrast from the tokens', () => {
     expect(ratio(resolve('--color-accent'), glow)).toBeGreaterThanOrEqual(3);
   });
 
-  it('a cloud is too light for small words, which is why none sit on one', () => {
+  it('a cloud is too dark for small words, which is why none sit on one', () => {
     const least = Math.min(
       ...SPACE.map((cloud) => ratio(resolve('--color-text'), resolve(cloud))),
     );
@@ -198,14 +213,14 @@ describe('contrast from the tokens', () => {
   });
 
   for (const colour of TILE_COLOURS) {
-    it(`the ground’s ink on ${colour}, a colour of a card’s tile, is 7:1 or better`, () => {
-      const got = ratio(resolve('--color-ground'), resolve(colour));
+    it(`the sticker ground’s ink on ${colour}, a colour of a card’s tile, is 7:1 or better`, () => {
+      const got = ratio(resolve('--color-sticker-ground'), resolve(colour));
       expect(got, `${colour} is ${got.toFixed(2)}:1`).toBeGreaterThanOrEqual(7);
     });
   }
 
-  it('the ground’s ink on the cracked ice’s darkest shard is 7:1 or better', () => {
-    const got = ratio(resolve('--color-ground'), iceFloor());
+  it('the sticker ground’s ink on the cracked ice’s darkest shard is 7:1 or better', () => {
+    const got = ratio(resolve('--color-sticker-ground'), iceFloor());
     expect(got, `${iceFloor()} is ${got.toFixed(2)}:1`).toBeGreaterThanOrEqual(
       7,
     );
@@ -213,7 +228,7 @@ describe('contrast from the tokens', () => {
 
   // The Play link's edge, and the focus rings inside a back, are the ground's
   // ink and not the accent, which is 1.5:1 on a light tile.
-  it('the ground’s ink, the back’s edges and rings, is 3:1 or better on the darkest of each tile', () => {
+  it('the sticker ground’s ink, the back’s edges and rings, is 3:1 or better on the darkest of each tile', () => {
     const darkest = [
       '--color-foil-holo-base',
       '--color-foil-violet',
@@ -223,14 +238,17 @@ describe('contrast from the tokens', () => {
     ];
     for (const colour of [...darkest, iceFloor()]) {
       const value = colour.startsWith('#') ? colour : resolve(colour);
-      const got = ratio(resolve('--color-ground'), value);
+      const got = ratio(resolve('--color-sticker-ground'), value);
       expect(got, `${colour} is ${got.toFixed(2)}:1`).toBeGreaterThanOrEqual(3);
     }
   });
 
-  it('the accent is not an edge on a light tile, which is why the back has the ink', () => {
+  it('the sticker accent is not an edge on a light tile, which is why the back has the ink', () => {
     expect(
-      ratio(resolve('--color-accent'), resolve('--color-foil-holo-base')),
+      ratio(
+        resolve('--color-sticker-accent'),
+        resolve('--color-foil-holo-base'),
+      ),
     ).toBeLessThan(3);
   });
 
