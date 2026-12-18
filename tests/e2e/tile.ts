@@ -36,38 +36,51 @@ export function newReader(page: Page): Promise<Page> {
   return page.context().newPage();
 }
 
-/** The luminance of the darkest pixel of a PNG, as base64. */
-export async function darkestOf(reader: Page, png: Buffer): Promise<number> {
-  return reader.evaluate(async (shot) => {
-    const luminance = (r: number, g: number, b: number): number =>
-      [r, g, b].reduce((sum, channel, at) => {
-        const value = channel / 255;
-        return (
-          sum +
-          ([0.2126, 0.7152, 0.0722][at] ?? 0) *
-            (value <= 0.03928
-              ? value / 12.92
-              : ((value + 0.055) / 1.055) ** 2.4)
+/**
+ * The luminance of the darkest pixel of a PNG, or with `lightest` the
+ * lightest's.
+ */
+export async function darkestOf(
+  reader: Page,
+  png: Buffer,
+  lightest = false,
+): Promise<number> {
+  return reader.evaluate(
+    async ([shot, lightest]) => {
+      const luminance = (r: number, g: number, b: number): number =>
+        [r, g, b].reduce((sum, channel, at) => {
+          const value = channel / 255;
+          return (
+            sum +
+            ([0.2126, 0.7152, 0.0722][at] ?? 0) *
+              (value <= 0.03928
+                ? value / 12.92
+                : ((value + 0.055) / 1.055) ** 2.4)
+          );
+        }, 0);
+      const image = new Image();
+      image.src = `data:image/png;base64,${shot}`;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const context = canvas.getContext('2d');
+      if (context === null) throw new Error('no canvas');
+      context.drawImage(image, 0, 0);
+      const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+      let found = lightest ? -Infinity : Infinity;
+      for (let i = 0; i < data.length; i += 4) {
+        const each = luminance(
+          data[i] ?? 0,
+          data[i + 1] ?? 0,
+          data[i + 2] ?? 0,
         );
-      }, 0);
-    const image = new Image();
-    image.src = `data:image/png;base64,${shot}`;
-    await image.decode();
-    const canvas = document.createElement('canvas');
-    canvas.width = image.width;
-    canvas.height = image.height;
-    const context = canvas.getContext('2d');
-    if (context === null) throw new Error('no canvas');
-    context.drawImage(image, 0, 0);
-    const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
-    let darkest = Infinity;
-    for (let i = 0; i < data.length; i += 4)
-      darkest = Math.min(
-        darkest,
-        luminance(data[i] ?? 0, data[i + 1] ?? 0, data[i + 2] ?? 0),
-      );
-    return darkest;
-  }, png.toString('base64'));
+        found = lightest ? Math.max(found, each) : Math.min(found, each);
+      }
+      return found;
+    },
+    [png.toString('base64'), lightest] as const,
+  );
 }
 
 /**
@@ -80,6 +93,7 @@ export async function darkestUnderWords(
   reader: Page,
   words: Locator,
   inset = 2,
+  lightest = false,
 ): Promise<number> {
   const box = await words.boundingBox();
   if (box === null) throw new Error('the words are not drawn');
@@ -93,7 +107,7 @@ export async function darkestUnderWords(
     },
   });
   await words.evaluate((el) => (el.style.color = ''));
-  return darkestOf(reader, shot);
+  return darkestOf(reader, shot, lightest);
 }
 
 /**

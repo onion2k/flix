@@ -1,6 +1,9 @@
 # Hot pink, 90s
 
-State: round two built 2026-12-18 from the owner's notes on round one;
+State: its 90s details (the pop colours, the turning border, the chrome
+title, the stars and the halftone) were taken out on 2026-12-18 for a cleaner
+look, `plans/clean.md`; the pink, the stickers and the backs stand. Before
+that: round two built 2026-12-18 from the owner's notes on round one;
 round one built the same day, Claude, at the owner's ask ("a truly incredible
 looking gaming portal ... a hot pink theme with 90s vibes"). Not yet seen by
 the owner.

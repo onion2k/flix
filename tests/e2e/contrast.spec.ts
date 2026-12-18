@@ -616,9 +616,11 @@ test.describe('every finish’s words, on its tile, as drawn', () => {
 });
 
 // The needs line is drawn on a card's front only on a touch-only screen, so the
-// desk test above never sees it there. Here, on a touch phone, every front line
-// is read as the words above are: the ink, and 7:1 or better against the
-// darkest pixel of its tile under it, at rest and at full shine, the light at
+// desk test above never sees it there. It is a badge on the picture since
+// 2026-12-18: light words on the dark sticker ground. Here, on a touch phone,
+// every front badge's words are the sticker's light text, and 7:1 or better
+// against the lightest pixel under them (inset past the badge's rounded
+// corners, where the picture shows), at rest and at full shine, the light at
 // each of the seven places. Reduced motion, so that shine.ts sets nothing and
 // the test sets the shine itself.
 test.describe('the needs line on a touch screen’s front, on its tile', () => {
@@ -631,7 +633,7 @@ test.describe('the needs line on a touch screen’s front, on its tile', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
   });
 
-  test('every front needs line is the ink, 7:1 or better against the darkest of its tile, at rest and at full shine, the light anywhere', async ({
+  test('every front needs badge is light words, 7:1 or better against the lightest under them, at rest and at full shine, the light anywhere', async ({
     page,
   }) => {
     test.setTimeout(120_000);
@@ -647,7 +649,7 @@ test.describe('the needs line on a touch screen’s front, on its tile', () => {
     const reader = await newReader(page);
     const ink = await page.evaluate(() =>
       getComputedStyle(document.documentElement)
-        .getPropertyValue('--color-sticker-ground')
+        .getPropertyValue('--color-sticker-text')
         .trim(),
     );
     const inkLuminance = luminanceOf(
@@ -671,10 +673,10 @@ test.describe('the needs line on a touch screen’s front, on its tile', () => {
       const words = card.locator('.front .card-needs');
       await expect(words, id).toBeVisible();
       const colour = await words.evaluate((el) => getComputedStyle(el).color);
-      expect(luminanceOf(channelsOf(colour)), `${id} is the ink`).toBeCloseTo(
-        inkLuminance,
-        4,
-      );
+      expect(
+        luminanceOf(channelsOf(colour)),
+        `${id} is the sticker's light text`,
+      ).toBeCloseTo(inkLuminance, 4);
       for (const on of ['0.35', '1']) {
         for (const [x, y] of PLACES) {
           await card.evaluate(
@@ -687,7 +689,7 @@ test.describe('the needs line on a touch screen’s front, on its tile', () => {
           );
           const ratio = ratioOf(
             luminanceOf(channelsOf(colour)),
-            await darkestUnderWords(page, reader, words),
+            await darkestUnderWords(page, reader, words, 6, true),
           );
           expect(
             ratio,
@@ -703,9 +705,10 @@ test.describe('the needs line on a touch screen’s front, on its tile', () => {
 });
 
 // The line that says the browser cannot run a site (plans/webgpu.md) is drawn
-// on a card's front at every width and on every device, so it is read as the
-// needs line is: with no adapter stood in, at a desk, every front line is the
-// ink and 7:1 or better against the darkest pixel of its tile under it, at rest
+// on a card's front at every width and on every device, as a badge on the
+// picture, so it is read as the needs badge is: with no adapter stood in, at a
+// desk, every front badge's words are the sticker's light text and 7:1 or
+// better against the lightest pixel under them, at rest
 // and at full shine, the light at each of the seven places. Reduced motion, so
 // that shine.ts sets nothing and the test sets the shine itself.
 test.describe('the WebGPU line on a front, on its tile', () => {
@@ -715,7 +718,7 @@ test.describe('the WebGPU line on a front, on its tile', () => {
     await page.addInitScript(() => Reflect.set(window, '__gpu', 'null'));
   });
 
-  test('every front WebGPU line is the ink, 7:1 or better against the darkest of its tile, at rest and at full shine, the light anywhere', async ({
+  test('every front WebGPU badge is light words, 7:1 or better against the lightest under them, at rest and at full shine, the light anywhere', async ({
     page,
   }) => {
     test.setTimeout(120_000);
@@ -728,7 +731,7 @@ test.describe('the WebGPU line on a front, on its tile', () => {
     const reader = await newReader(page);
     const ink = await page.evaluate(() =>
       getComputedStyle(document.documentElement)
-        .getPropertyValue('--color-sticker-ground')
+        .getPropertyValue('--color-sticker-text')
         .trim(),
     );
     const inkLuminance = luminanceOf(
@@ -752,10 +755,10 @@ test.describe('the WebGPU line on a front, on its tile', () => {
       const words = card.locator('.front .card-webgpu');
       await expect(words, id).toBeVisible();
       const colour = await words.evaluate((el) => getComputedStyle(el).color);
-      expect(luminanceOf(channelsOf(colour)), `${id} is the ink`).toBeCloseTo(
-        inkLuminance,
-        4,
-      );
+      expect(
+        luminanceOf(channelsOf(colour)),
+        `${id} is the sticker's light text`,
+      ).toBeCloseTo(inkLuminance, 4);
       for (const on of ['0.35', '1']) {
         for (const [x, y] of PLACES) {
           await card.evaluate(
@@ -768,7 +771,7 @@ test.describe('the WebGPU line on a front, on its tile', () => {
           );
           const ratio = ratioOf(
             luminanceOf(channelsOf(colour)),
-            await darkestUnderWords(page, reader, words),
+            await darkestUnderWords(page, reader, words, 6, true),
           );
           expect(
             ratio,

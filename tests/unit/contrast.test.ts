@@ -53,29 +53,37 @@ const SPACE = [
 
 // [foreground token, background token, where the site draws it]
 const TEXT: [string, string, string][] = [
-  ['--color-text', '--color-ground', 'body text, titles, the footer'],
+  [
+    '--color-text',
+    '--color-ground',
+    'body text, titles, the footer, the feature’s words, the rows’ links',
+  ],
   ['--color-text', '--color-panel', 'words on the pale pink panel'],
   [
     '--color-accent',
     '--color-ground',
     'the mark, a card’s label without script',
   ],
-  ['--color-on-accent', '--color-accent', 'the skip link'],
+  [
+    '--color-on-accent',
+    '--color-accent',
+    'the skip link, the feature’s Play button',
+  ],
   // The stickers, dark on the pink page (site.css puts these in place of the
   // page's five inside them).
-  ['--color-sticker-text', '--color-sticker-ground', 'the feature’s words'],
+  [
+    '--color-sticker-text',
+    '--color-sticker-ground',
+    'the badge on a card’s front, the hero’s button',
+  ],
   [
     '--color-sticker-text',
     '--color-sticker-panel',
-    'a phone’s sheet, a row’s link',
+    'words on a sticker’s panel',
   ],
-  ['--color-sticker-accent', '--color-sticker-ground', 'the feature’s label'],
+  ['--color-sticker-accent', '--color-sticker-ground', 'a label on a sticker'],
   ['--color-sticker-accent', '--color-sticker-panel', 'a sheet’s label'],
-  [
-    '--color-sticker-ground',
-    '--color-sticker-accent',
-    'the feature’s Play button',
-  ],
+  ['--color-sticker-ground', '--color-sticker-accent', 'a button on a sticker'],
   // A card's back, a pink sticker on the dark card (2026-12-18).
   ['--color-back-ink', '--color-back', 'a back’s label, title and words'],
   ['--color-back', '--color-back-ink', 'a back’s Play link'],
@@ -83,11 +91,15 @@ const TEXT: [string, string, string][] = [
 
 const EDGES: [string, string, string][] = [
   ['--color-back-ink', '--color-back', 'a back’s Close button and its rings'],
-  ['--color-accent', '--color-ground', 'the focus ring round a card or link'],
+  [
+    '--color-accent',
+    '--color-ground',
+    'the focus ring round a card or link; the current row’s underline in the bar',
+  ],
   [
     '--color-sticker-ground',
     '--color-ground',
-    'the ring round a sticker that is a control: an arrow, the hero’s button, a row’s link',
+    'the ring round a sticker that is a control: an arrow, the hero’s button',
   ],
   [
     '--color-sticker-accent',
@@ -97,7 +109,7 @@ const EDGES: [string, string, string][] = [
   [
     '--color-sticker-accent',
     '--color-sticker-panel',
-    'a sheet’s Close button: edge, cross; a row’s link’s edge',
+    'a sheet’s Close button: edge, cross',
   ],
   [
     '--color-page-mark',
@@ -119,11 +131,6 @@ const LARGE: [string, string, string][] = SPACE.map((cloud) => [
   cloud,
   'a row title over a cloud',
 ]);
-// The feature's title, a dark chrome on the pink panel (2026-12-18).
-LARGE.push(
-  ['--color-chrome-deep', '--color-ground', 'the feature title’s violet band'],
-  ['--color-accent', '--color-ground', 'the feature title’s ink'],
-);
 
 // Every card is a light tile in its finish, with the ground's own dark for its
 // words on its front (its back is the page's pink and is among the pairs

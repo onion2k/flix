@@ -17,6 +17,13 @@ export type Requirement = (typeof REQUIRES)[number];
 export const WEBGPU_WORDS = "Won't run in this browser: it needs WebGPU.";
 
 /**
+ * The same, short, for the badge on a card's front, which sits on its
+ * picture (the owner, 2026-12-18); the back and the feature's panel say it
+ * whole.
+ */
+export const WEBGPU_BADGE = "Won't run in this browser";
+
+/**
  * How long the page waits for the browser to answer, in milliseconds. A slow
  * answer says nothing either way, so past this the verdict is unknown and the
  * page is left as it was.

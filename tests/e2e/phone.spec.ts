@@ -138,9 +138,9 @@ test.describe('a phone’s cards', () => {
           }).length,
         };
       });
-      // max(56vw, 7.75rem): the larger of a share of the window and a size
+      // max(60vw, 7.75rem): the larger of a share of the window and a size
       // that grows with the reader's text.
-      const wanted = Math.max(0.56 * 390, 7.75 * found.root);
+      const wanted = Math.max(0.6 * 390, 7.75 * found.root);
       expect(found.width, `text ${text}`).toBeCloseTo(wanted, 0);
       // 16 by 9, as the picture is (the owner, 2026-12-06: a square frame
       // cropped the covers' sides), whatever the row's words.

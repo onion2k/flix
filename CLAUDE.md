@@ -11,7 +11,8 @@ from commit `d955f12`, when only the scaffold existed; each part of
 `plans/first-site.md` moved it on as it landed, `plans/cards.md` moved
 it on, on 2026-11-23, `plans/foils.md` on 2026-11-24, and the painted
 covers, the late cards, the deep space ground and the whole 16 by 9 pictures
-on 2026-12-06, and the hot pink 90s look (`plans/pink.md`) on 2026-12-18. How work is done is the
+on 2026-12-06, and the hot pink look (`plans/pink.md`, then without its 90s
+details, `plans/clean.md`) on 2026-12-18. How work is done is the
 guardrails kit's: this project carries no copy of it, and is held to
 `~/projects/guardrails/GUARDRAILS.md` and, as a website, to
 `~/.claude/rules/websites.md`. The bar is WCAG 2.2 AAA, less 3.1.3 to
@@ -159,7 +160,15 @@ commit of its own that says what it is for.
   `Footer.astro` (drawn by `Base` on every page: Privacy, the licences,
   Source); `OutsideLink.astro` and `NewWindowIcon.astro` draw a link that
   leaves the site (words: `NEW_WINDOW`, `rows.ts`); `RowNav.astro` lists the rows by name under the feature, each a link to its
-  row's anchor (the page's one navigation landmark, named Rows);
+  row's anchor (the page's one navigation landmark, named Rows), as a slim
+  bar that stays at the top of the window (`position: sticky`; its links wrap
+  at a desk and are one line swiped along on a phone), the row the reader is
+  in marked `aria-current="location"` and underlined by `src/scripts/jump.ts`
+  from `currentRow` (`src/catalogue/jumping.ts`: none until the bar is stuck,
+  then the last row whose top, less its scroll margin, is at the bar's foot,
+  the last at the page's foot), which also brings that link, and one Tab
+  reaches, wholly into a phone's bar, and sets `--jump-height` so that the
+  page's `scroll-padding-top` keeps what is scrolled to below the bar;
   `index.astro`, `404.astro` and `privacy.astro` are the pages, `Feature`, `Row` and
   `Card` the parts, `robots.txt.ts` and `sitemap.xml.ts` the endpoints.
   `src/scripts/rows.ts` works each row's edge arrows (its Previous and Next,
@@ -205,14 +214,14 @@ commit of its own that says what it is for.
   card) and follows a link, opening a new window with `window.open` and
   going there in this one if the browser refuses. `src/scripts/asked.ts`
   reads, once, what the reader asked for (`lessMotion`, `savesData`), for
-  both loops. Nine scripts are imported by the one script block in
+  both loops. Eleven scripts are imported by the one script block in
   `index.astro`: `rows`, `pictures`, `ground`, `drag`, `moving`, `flip`,
-  `hero`, `playing` and `shine`. **The deep space ground** (the owner's,
+  `hero`, `playing`, `shine`, `webgpu` and `jump`. **The deep space ground** (the owner's,
   2026-12-06, from the mocks in `plans/ground-look/`): on the home page, once
   script has run (`body:has(.row[data-arrows])`), `site.css` draws behind
-  everything five clouds of colour (`--color-space-*`, `body::before`) and
-  stars (`public/stars.svg`, a tile made by `tools/stars.mjs`, drawn at two
-  sizes in `body::after`), both fixed to the window; and each row glows behind
+  everything five clouds of colour (`--color-space-*`, `body::before`), fixed
+  to the window (its stars and halftone dots went with the 90s look on
+  2026-12-18); and each row glows behind
   its cards (`.row::before`) in the colours of its first three covers, which
   `Row.astro` writes as `data-glow` (`pictureColour`, then `glowColour`) and
   `src/scripts/ground.ts` checks with `asColour` and sets as `--glow-1` to
@@ -223,8 +232,8 @@ commit of its own that says what it is for.
   3:1, which is brighter than small words allow (made bolder at the owner's
   asking the same day), so the header and the footer keep the plain ground
   on every page. It moves only with the reader's scroll
-  (`animation-timeline: scroll()`, the stars further than the clouds, inside
-  the no-preference block; the timeline is in a rule of its own because the
+  (`animation-timeline: scroll()`, inside the no-preference block; the
+  timeline is in a rule of its own, under a selector of its own, because the
   minifier folds it into the `animation` shorthand, which no browser then
   reads), so nothing moves while the reader is still. With script off, on the
   404 and privacy pages and under forced colours the ground is plain. **The card:** `li.card` (`data-entry`,
@@ -299,7 +308,13 @@ commit of its own that says what it is for.
   script off a card is as it was, no tile and no finish. **Nothing is laid
   over a picture or a loop** (the owner's choice, below): no layer span in
   the markup, no `.frame::before`. (A late frame's `::before` is its
-  preview, under the picture and never over it.) `data-best` is the label's and no longer
+  preview, under the picture and never over it.) The one exception, the
+  owner's on 2026-12-18: a front's needs or WebGPU words are a small badge on
+  the picture's top left (`p.card-needs[data-front]`, `p.card-webgpu`, set
+  `position: absolute` in the front, the sticker's light words on its dark,
+  `pointer-events: none`, short on the front, `WEBGPU_BADGE`, and whole on
+  the back), so that every front's words are its label and title and a row's
+  fronts are one height. `data-best` is the label's and no longer
   decides a look. Every tile has a glare (`.front::after`, a soft light where
   the pointer is; the tiles had sparkles too, and the owner had them taken
   out on 2026-11-24 as adding little, so nothing draws a tile's `::before`);
@@ -389,8 +404,8 @@ pointer a finger cannot stand in for: hover, right-click, a wheel, a drag a
 touch would scroll), or `[]` for one that plays by touch too. Every site with
 a `url` must say it. The back of its card, a phone's sheet and the feature's
 panel say the words on every device; on a touch-only screen (`any-pointer:
-coarse` and not `fine`) a card with needs says them on its front too, under
-its title (CSS alone), and each row is drawn with the cards that play by touch
+coarse` and not `fine`) a card with needs says them on its front too, as a
+badge on its picture (CSS alone), and each row is drawn with the cards that play by touch
 first, each group in the catalogue's order. That is done before the row is
 drawn by `src/scripts/touch-first-inline.js`, a classic script defining
 `flixTouchFirst()`, written once before the first row with its leading comment
@@ -409,8 +424,9 @@ fallback). Its card and feature section are marked `data-requires="webgpu"`,
 and no words are in the markup. `src/scripts/webgpu.ts` asks
 `navigator.gpu.requestAdapter()` once, after `load`, and sets
 `html[data-webgpu]` to the verdict; only where the browser lacks WebGPU does
-it add `p.card-webgpu` with the words to each marked card's front (after the
-title or a front needs line) and back, and to a marked feature's panel. With
+it add `p.card-webgpu` to each marked card's front (after the title or a
+front needs line, drawn as a badge on the picture with the short words,
+`WEBGPU_BADGE`) and, with the whole words, its back, and to a marked feature's panel. With
 an adapter, an answer slower than 3 s, or script off, nothing is said. Play is
 never taken away. The privacy page says the page asks this.
 
@@ -591,6 +607,9 @@ Every new thing is taken through each of these that it can reach.
   that fits. A long title, a long description.
 - A picture slow to arrive or missing: the words still stand.
 - The 404 page and the privacy page.
+- The rows' bar: stuck at the top at a desk and a phone, each row jumped to
+  below it and marked, none marked at the page's top, a link Tab reaches
+  wholly in a phone's bar, nothing Tab reaches under it, script off.
 
 ## Gates
 
@@ -628,7 +647,9 @@ Every new thing is taken through each of these that it can reach.
 | `tests/unit/today-inline.test.ts`   | the inline script equals the rule, many dates              |
 | `tests/unit/fitting.test.ts`        | needs words, fits touch, touchFirst stable, every row      |
 | `tests/unit/preview.test.ts`        | the preview sheet: order, size, each card's own copy       |
-| `tests/unit/webgpu.test.ts`         | the WebGPU verdict, every case; the words, the wait        |
+| `tests/unit/webgpu.test.ts`         | the WebGPU verdict, every case; the words, the badge's     |
+|                                     | short words, the wait                                      |
+| `tests/unit/jumping.test.ts`        | the row the bar names: none till stuck, the line, the foot |
 | `tests/unit/touch-first.test.ts`    | the touch-first script equals the rule; still on a         |
 |                                     | desk, with a mouse, without matchMedia; static text        |
 | `tests/unit/inline-script.test.ts`  | the policy's hash is the script file's, if listed          |
@@ -639,6 +660,9 @@ Every new thing is taken through each of these that it can reach.
 |                                     | the rows' links (one landmark, one link a row)             |
 | `tests/e2e/wordmark.spec.ts`        | the wordmark's arc from its pixels (ends 18% taller,       |
 |                                     | the foot one curve), script off; heard whole, its case     |
+| `tests/e2e/jump.spec.ts`            | the rows' bar: at the top, each row jumped to below it and |
+|                                     | the one marked, wholly in a phone's bar, none at the top;  |
+|                                     | script off lists all and marks none                        |
 | `tests/e2e/privacy.spec.ts`         | the privacy page: sections, links, 80-character line       |
 | `tests/e2e/rows.spec.ts`            | edge arrows, marks and words, ends; a phone's rows         |
 | `tests/e2e/arrows.spec.ts`          | at rest no card wholly in is under an arrow: presses       |
@@ -903,13 +927,20 @@ The nine points of the definition of done, as this project has them.
   to the page; nothing holds where it should go. A focused card at a desk's
   width is brought to its own start, which may move a row more than a
   reader expects; nothing pictures it.
+- **The rows' bar is seen in Chromium alone.** That it stays at the top
+  (`position: sticky`) and keeps what is jumped to or focused below it is
+  held in Chromium; a phone's address bar hiding on a scroll, and a screen
+  reader hearing `aria-current`, are not tried. A phone with a mouse and no
+  sideways wheel reaches the bar's later links by Tab or as the rows go by,
+  and not by the wheel.
 - **A phone's row shows one card and most of the next** (the owner asked,
   2026-12-06, that no cover be cropped and every picture be one height; the
-  card's width, 56vw, is Claude's choice to keep a whole 16 by 9 cover's
-  lettering readable, and the owner's to change at `--card-width-phone`).
-  Where a row's cards differ in their words, the shorter ones have plain tile
-  under their titles (up to about 50px on a touch phone, where a needs or
-  WebGPU line is on one card's front and not its neighbour's). A phone's
+  card's width, 60vw since 2026-12-18 and 56vw before, is Claude's choice to
+  keep a whole 16 by 9 cover's lettering readable, and the owner's to change
+  at `--card-width-phone`; the owner found a Pixel 7a's rows padded, so the
+  gap between a phone's cards and the room under a strip are smaller and its
+  titles 1.6rem). The mock tried 64vw, which leaves the next card under half
+  showing, and `rows.spec` holds half. A phone's
   later cards in a row are past the lead a late picture is given and are
   fetched as a swipe nears them; `waiting.spec.ts` and `preview.spec.ts` take
   the strip to its end and back for that. No real phone was tried.
@@ -980,9 +1011,7 @@ The nine points of the definition of done, as this project has them.
 
 - **The ground is seen in Chromium alone.** Its clouds are as bright as
   large text at 4.5:1 allows, not the 7:1 small text would need, which is
-  within the bar (AAA asks 4.5:1 of large text) but leaves less to spare. The stars are light dots that pass behind words and marks, and
-  what a star does to a word it sits beside is not measured (the ground spec
-  hides them). The drift needs scroll-driven animations (Chromium 115, Safari
+  within the bar (AAA asks 4.5:1 of large text) but leaves less to spare. The drift needs scroll-driven animations (Chromium 115, Safari
   26; Firefox leaves the ground still), and a row's glow and the ground both
   need `:has()`. On a phone whose address bar hides on a scroll the `vh` the
   layers are sized by may leave a sliver at an end; no real phone was tried.
@@ -1003,27 +1032,29 @@ What `/ooer-design:polish` or a reader may question, kept on purpose.
   scrolls down. The owner chose the sideways rows, which are what make the
   site, over the stack that met it. The page itself never scrolls sideways.
 
-- **One theme, hot pink, with dark stickers on it** (the owner, 2026-12-18:
-  "a hot pink theme with 90s vibes", then "the main theme is still black",
-  choosing mock A of `plans/pink-look/`; `plans/pink.md`). The page is hot
-  pink (`--color-ground`) with a dark plum ink for its words, accent and
-  rings. The feature's panel is the page's pink, as a card's back is, its
-  title a dark chrome (the ink and `--color-chrome-deep`, each 4.5:1 on the
-  pink) on a cyan shadow (the owner, 2026-12-18). A card's faces, a row's
-  arrows, the hero's button and the rows' links are stickers: `site.css` puts the
-  `--color-sticker-*` colours in place of the page's five inside them, so
-  they are drawn dark as the whole page was, and a card's tile takes the
-  sticker ground as its ink. A sticker that is a control on the page is
-  ringed in the dark. Four pop colours (`--color-pop-*`: cyan, yellow, white,
-  violet) are decoration alone: the feature panel's turning border, hard
-  offset shadows (white under a row's title, cyan under the feature's), the header's rule
-  and the footer's band. No word is in or on a pop colour. The home page's
-  clouds are lighter pinks and a violet under halftone dots of the darkest,
-  and each row glows light. Tried and taken out the same day: pennants and a
-  Memphis cluster in the header, a chrome wordmark, a striped bar before each
-  row title, a synthwave sun and grid floor, and a plum-black page. Before
-  that the look was a dark cinema listing (`plans/first-site-look/`), with a
-  deep space ground from 2026-12-06.
+- **One theme, a clean hot pink, with dark stickers on it** (the owner,
+  2026-12-18: "a hot pink theme with 90s vibes", then "the main theme is
+  still black", choosing mock A of `plans/pink-look/`, `plans/pink.md`; then,
+  after research into well designed sites, the 90s details dropped for a
+  cleaner look, with the boxed hero B, `plans/clean.md`). The page is hot pink
+  (`--color-ground`) with a dark plum ink for its words, accent and rings.
+  The feature's panel is the page's pink, as a card's back is, its title the
+  plain ink; at a desk it is a box with a hard ink edge (`--size-hero-edge`)
+  and a hard ink shadow (`--size-hero-shadow`), its Play button on a dark rose
+  shadow (`--color-button-shadow`), and on a phone it runs on from the
+  picture with neither. A card's faces, a row's arrows and the hero's button
+  are stickers: `site.css` puts the `--color-sticker-*` colours in place of
+  the page's five inside them, so they are drawn dark as the whole page was,
+  and a card's tile takes the sticker ground as its ink. A sticker that is a
+  control on the page is ringed in the dark. The rows' links are plain words
+  on the pink. The home page's clouds are lighter pinks and a violet, and each
+  row glows light. Tried and taken out the same day: pennants and a Memphis
+  cluster in the header, a chrome wordmark and a chrome hero title, a striped
+  bar before each row title, a synthwave sun and grid floor, a plum-black
+  page, and the 90s details (cyan, yellow, white and violet pop colours in
+  hard shadows, a turning rainbow border, a header rule and a footer band;
+  stars; halftone dots). Before that the look was a dark cinema listing
+  (`plans/first-site-look/`), with a deep space ground from 2026-12-06.
 - **The space colours and the glows are outside the look's five.** They are
   decoration behind the page and say nothing; the glows are each row's own
   covers', worked out at build, and are not tokens, as the waiting colours

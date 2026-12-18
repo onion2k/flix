@@ -1,6 +1,7 @@
 // Holds what a card says where the browser cannot run WebGPU (plans/webgpu.md):
 // on exactly the eight cards whose entries say `requires: [webgpu]`, one line,
-// the words of src/catalogue/webgpu.ts, on the card's front (every device), on
+// the words of src/catalogue/webgpu.ts, short on the card's front as a badge on
+// its picture (every device), whole on
 // its back after a flip, in a phone's sheet and in the feature's panel when the
 // day's feature is one of them. The page asks the browser once, after `load`,
 // and the answer is stood in here (tests/clock.ts says how: `window.__gpu` set
@@ -17,7 +18,11 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, type Page } from '@playwright/test';
 import { dayAt, noonOf, test, type GpuMode } from '../clock';
-import { WEBGPU_WORDS, WEBGPU_WAIT_MS } from '../../src/catalogue/webgpu';
+import {
+  WEBGPU_BADGE,
+  WEBGPU_WORDS,
+  WEBGPU_WAIT_MS,
+} from '../../src/catalogue/webgpu';
 import { candidatesOf, readRows } from './catalogue';
 import { inTree } from './tree';
 
@@ -90,9 +95,23 @@ test.describe('where the browser lacks WebGPU, at a desk', () => {
         if (requiresWebGPU(id)) {
           await expect(card, id).toHaveAttribute('data-requires', 'webgpu');
           await expect(line, id).toHaveCount(1);
-          await expect(line, id).toHaveText(WEBGPU_WORDS);
+          await expect(line, id).toHaveText(WEBGPU_BADGE);
           await card.scrollIntoViewIfNeeded();
           await expect(line, id).toBeVisible();
+          // A badge on the picture, wholly within its frame.
+          const badge = await line.boundingBox();
+          const frame = await card.locator('.frame').boundingBox();
+          expect(badge !== null && frame !== null, id).toBe(true);
+          if (badge !== null && frame !== null) {
+            expect(badge.x, id).toBeGreaterThanOrEqual(frame.x);
+            expect(badge.y, id).toBeGreaterThanOrEqual(frame.y);
+            expect(badge.x + badge.width, id).toBeLessThanOrEqual(
+              frame.x + frame.width,
+            );
+            expect(badge.y + badge.height, id).toBeLessThanOrEqual(
+              frame.y + frame.height,
+            );
+          }
           // Nothing but the front's own line is added to the back yet drawn.
           withLine += 1;
         } else {
@@ -127,7 +146,7 @@ test.describe('where the browser lacks WebGPU, at a desk', () => {
       await card.scrollIntoViewIfNeeded();
       // Before the flip the front is the face in the tree, and holds it once.
       const front = (await inTree(card.locator('.face.front'))).filter((each) =>
-        each.includes(WEBGPU_WORDS),
+        each.includes(WEBGPU_BADGE),
       );
       expect(front, `${id} front, in the tree`).toHaveLength(1);
       await card.locator('button.card-flip').click();
@@ -142,7 +161,7 @@ test.describe('where the browser lacks WebGPU, at a desk', () => {
       // The face turned away is inert: the front's line is out of the tree.
       expect(
         (await inTree(card.locator('.face.front'))).filter((each) =>
-          each.includes(WEBGPU_WORDS),
+          each.includes(WEBGPU_BADGE),
         ),
         `${id} front, turned away`,
       ).toHaveLength(0);

@@ -33,8 +33,10 @@ async function problems(page: Page): Promise<string[]> {
       found.push(`the page scrolls sideways: ${root.scrollWidth}`);
     }
     for (const el of document.querySelectorAll<HTMLElement>('body *')) {
-      // A strip that scrolls on purpose is read as its own window below.
-      const inStrip = el.closest('ul[tabindex]');
+      // A strip that scrolls on purpose is read as its own window below, and
+      // so is a phone's bar of the rows' links, which is one line swiped
+      // along as a row is (Tab and its script bring a link into it).
+      const inStrip = el.closest('ul[tabindex], nav.jump ul');
       const box = el.getBoundingClientRect();
       const style = getComputedStyle(el);
       const ownText = [...el.childNodes].some(

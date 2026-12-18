@@ -1,8 +1,9 @@
-// Holds the home page's ground: clouds of pink and stars fixed behind the
-// pink page (hot pink since 2026-12-18, the words on it a dark ink), and each
-// row glowing in a light colour of its own covers. The words that sit on it
-// must still be read, so with everything but the ground hidden (and the
-// stars, which are light dots and not a ground) the darkest pixel drawn,
+// Holds the home page's ground: soft clouds of pink fixed behind the pink page
+// (hot pink since 2026-12-18, the words on it a dark ink; its stars and
+// halftone dots went with the 90s look the same day, and nothing is drawn in
+// their layers), and each row glowing in a light colour of its own covers.
+// The words that sit on it must still be read, so with everything but the
+// ground hidden the darkest pixel drawn,
 // at a desk and a phone and at the top, middle and foot of the page, keeps a
 // row title 4.5:1 (it is large) and the accent and a page mark 3:1; and no
 // small word sits on the ground at all, the header and footer keeping the
@@ -35,10 +36,12 @@ function hexWeight(hex: string): number {
 }
 
 /** The pseudo-elements' content, as computed: 'none' where not drawn. */
+/** The clouds' layer, then the two the stars and the dots were drawn in. */
 async function layers(page: Page): Promise<string[]> {
   return page.evaluate(() => [
     getComputedStyle(document.body, '::before').content,
     getComputedStyle(document.body, '::after').content,
+    getComputedStyle(document.querySelector('main')!, '::before').content,
   ]);
 }
 
@@ -47,14 +50,13 @@ async function open(page: Page): Promise<void> {
   await page.locator('.row[data-arrows]').first().waitFor();
 }
 
-/** Leaves only the ground drawn: clouds and glows, no stars, no parts. */
+/** Leaves only the ground drawn: clouds and glows, no parts. */
 async function bare(page: Page): Promise<number> {
   return page.evaluate(() => {
     const parts = document.querySelectorAll<HTMLElement>(
       'body > header, body > footer, main > :not(.row), .row > *',
     );
     for (const part of parts) part.style.visibility = 'hidden';
-    document.body.style.setProperty('--share-stars', '0');
     return parts.length;
   });
 }
@@ -77,7 +79,7 @@ async function darkest(page: Page): Promise<number> {
 test.describe('the deep space ground', () => {
   test('is drawn on the home page once script has run', async ({ page }) => {
     await open(page);
-    expect(await layers(page)).toEqual(['""', '""']);
+    expect(await layers(page)).toEqual(['""', 'none', 'none']);
   });
 
   test('gives each row the colours the build wrote on it', async ({ page }) => {
@@ -239,14 +241,14 @@ test.describe('the deep space ground', () => {
     for (const address of ['/404.html', '/privacy/']) {
       await page.goto(address);
       await page.waitForLoadState('load');
-      expect(await layers(page), address).toEqual(['none', 'none']);
+      expect(await layers(page), address).toEqual(['none', 'none', 'none']);
     }
   });
 
   test('is not drawn under forced colours', async ({ page }) => {
     await page.emulateMedia({ forcedColors: 'active' });
     await open(page);
-    expect(await layers(page)).toEqual(['none', 'none']);
+    expect(await layers(page)).toEqual(['none', 'none', 'none']);
     expect(
       await page.evaluate(
         () =>
@@ -263,18 +265,15 @@ test.describe('the deep space ground', () => {
     const moving = await page.evaluate(() =>
       document.getAnimations().flatMap((animation) => {
         const name = (animation as CSSAnimation).animationName;
-        return name === 'space-drift' || name === 'stars-drift'
+        return name === 'space-drift'
           ? [`${name}:${animation.timeline?.constructor.name ?? 'none'}`]
           : [];
       }),
     );
-    expect(moving.sort()).toEqual([
-      'space-drift:ScrollTimeline',
-      'stars-drift:ScrollTimeline',
-    ]);
+    expect(moving).toEqual(['space-drift:ScrollTimeline']);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await open(page);
-    expect(await layers(page)).toEqual(['""', '""']);
+    expect(await layers(page)).toEqual(['""', 'none', 'none']);
     const still = await page.evaluate(
       () =>
         document
@@ -298,6 +297,6 @@ test.describe('the ground with script off', () => {
     // The row still says its colours; nothing reads them.
     const html = await page.content();
     expect(html).toContain('data-glow="#');
-    expect(await layers(page)).toEqual(['none', 'none']);
+    expect(await layers(page)).toEqual(['none', 'none', 'none']);
   });
 });

@@ -10,6 +10,7 @@ import { describe, expect, it } from 'vitest';
 import {
   REQUIRES,
   WEBGPU_WAIT_MS,
+  WEBGPU_BADGE,
   WEBGPU_WORDS,
   webgpuVerdict,
 } from '../../src/catalogue/webgpu';
@@ -24,6 +25,11 @@ describe('REQUIRES', () => {
 describe('the words', () => {
   it('say what will happen and why, said once', () => {
     expect(WEBGPU_WORDS).toBe("Won't run in this browser: it needs WebGPU.");
+  });
+
+  it('are short on a front’s badge, and the start of the whole line', () => {
+    expect(WEBGPU_BADGE).toBe("Won't run in this browser");
+    expect(WEBGPU_WORDS.startsWith(WEBGPU_BADGE)).toBe(true);
   });
 });
 

@@ -30,54 +30,53 @@
   --color-back: var(--color-ground);
   --color-back-ink: var(--color-text);
   --color-picture-edge: #5a2350;
-  /* The 90s pop colours: a hard offset shadow behind a title or a button, the
-     chrome of the wordmark, the header's rule and the footer's band. Decoration only: no word is
-     written in them or on them, and nothing is told by them alone. */
-  --color-pop-cyan: #3ef2ff;
-  --color-pop-yellow: #ffe94a;
-  --color-pop-white: #ffffff;
-  --color-pop-violet: #9b5cff;
-  /* The feature title's chrome on the pink panel (2026-12-18): the ink with a
-     deep violet band, both 4.5:1 on the pink (it is large). */
-  --color-chrome-deep: #3d1275;
   /* The marks of the pages a row is not on: lighter than the accent and
      thinner, and 3:1 on the ground and on the darkest of the space colours
      below, so that they are seen as marks (1.4.11). The words say the page
      as well. */
   --color-page-mark: #6a1258;
+  /* The hard shadow under the feature's Play button at a desk: a dark rose,
+     so that it is told from the button's own ink. Decoration only. */
+  --color-button-shadow: var(--color-page-mark);
   /* The home page's ground (the owner, 2026-12-06; hot pink since 2026-12-18):
-     clouds of pink over the pink page, a field of stars (public/stars.svg,
-     made by tools/stars.mjs), a field of halftone dots and each row's own
-     light glow. Only large words sit on it, the row titles: the header and
+     soft clouds of pink and lilac over the pink page and each row's own
+     light glow (the stars and the halftone dots of the 90s look went on
+     2026-12-18). Only large words sit on it, the row titles: the header and
      the footer keep the plain ground. Each cloud is light enough that the
      dark ink is 4.5:1 on it as large text, and the accent and a page mark
      3:1 (tests/unit/contrast.test.ts), and nothing is laid over them that
-     could make them darker: the halftone dots are the darkest cloud. */
+     could make them darker. */
   --color-space-pink: #ff5ab8;
   --color-space-magenta: #e84aa8;
   --color-space-orchid: #ffa8e0;
   --color-space-violet: #c99bff;
-  --size-halftone: 16px;
-  --share-halftone-dot: 30%;
-  --size-band: 0.75rem;
-  /* How far a title's or a button's hard 90s shadow sits off it. */
-  --size-pop-shadow: 0.25rem;
-  --size-pop-shadow-title: 0.06em;
-  --image-stars: url('/stars.svg');
-  --size-stars: 480px;
-  --size-stars-far: 300px;
-  --share-stars: 1;
   /* A cloud or a glow is its whole colour out to its core and gone by its
      fade, as shares of its reach (made bolder for the owner, 2026-12-06). */
   --share-space-core: 12%;
   --share-space-fade: 76%;
-  /* How far the clouds and the stars move over the whole of a scroll, as a
-     share of the window: the stars more, so that they are nearer. */
+  /* How far the clouds move over the whole of a scroll, as a share of the
+     window. */
   --size-space-drift: 6vh;
-  --size-stars-drift: 18vh;
   --space-glow-reach: 3.5rem;
   /* Text on the accent is the ground, said by name so that it cannot drift. */
   --color-on-accent: var(--color-ground);
+  /* The feature's box at a desk (hero B, the owner, 2026-12-18): a hard edge
+     and a hard shadow in the ink, and its Play button's shadow. */
+  --size-hero-edge: 4px;
+  --size-hero-shadow: 12px;
+  --size-button-shadow: 5px;
+  /* The rows' links: a slim bar that stays at the top of the window, its rule
+     a share of the ink, and the row the reader is in underlined. */
+  --share-jump-rule: 25%;
+  --size-jump-current: 3px;
+  /* A card's needs or WebGPU words on its front: a small badge laid on the
+     top left of its picture, so that every front in a row is one height. */
+  /* A one-line badge's height (its words at 1.25 lines and its padding),
+     which a second badge on the same card stands below. No card has two
+     today (no site that needs WebGPU needs more than touch); one whose first
+     badge wrapped would overlap. */
+  --size-badge: 1.45rem;
+  --size-badge-text: 0.75rem;
 
   /*
    * Faces. The two names on the right are the variables Astro writes for the
@@ -106,7 +105,7 @@
      a share of a capital's height: the depth of its arc (the owner's choice of
      2026-11-25, from mocks at 18% and 30%). */
   --share-mark-arc: 0.18;
-  --size-row-title-phone: 1.9rem;
+  --size-row-title-phone: 1.6rem;
   /* A card's title on a phone, smaller in step with the card, so that the
      title stays below the row's in weight and a long one keeps to two lines. */
   --size-card-title-phone: 1.05rem;
@@ -173,11 +172,12 @@
   /* A card, and how far a hover zooms a picture in its frame. */
   --card-width: clamp(17rem, 27vw, 25rem);
   /* A phone's card: one and most of the next to a row at the default text (at
-     390 wide, 218px), wide enough that its picture is whole at 16 by 9 and
+     390 wide, 234px; 218px until 2026-12-18, when the owner had a phone's
+     rows sit closer), wide enough that its picture is whole at 16 by 9 and
      its lettering read (the owner, 2026-12-06: a narrower card with a square
      picture cropped the covers' sides), and never narrower than the text unit
      below, so that a larger text never breaks a word. */
-  --card-width-phone: max(56vw, 7.75rem);
+  --card-width-phone: max(60vw, 7.75rem);
   /* The narrowest a phone card may be made to keep it clear of a row's arrows
      (rows.ts): no word of a label or a title breaks above it, measured as
      about 5.8rem at every text size (COINPUSHER the longest) before the tile
@@ -459,16 +459,6 @@
   syntax: '<length>';
   inherits: true;
   initial-value: 0px;
-}
-
-/*
- * Where the feature panel's border of pop colours starts its turn: nought at
- * rest, turned round by the scroll in the no-preference block (site.css).
- */
-@property --spin {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
 }
 
 @property --tilt-y {

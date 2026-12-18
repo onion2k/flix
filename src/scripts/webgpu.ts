@@ -25,6 +25,7 @@
 // the panel). The back of a card that is not flipped is inert, so a line added
 // to it is not in the accessibility tree until the card is turned.
 import {
+  WEBGPU_BADGE,
   WEBGPU_WAIT_MS,
   WEBGPU_WORDS,
   webgpuVerdict,
@@ -56,12 +57,16 @@ function ask(gpu: Gpu): Promise<WebGPUState> {
 }
 
 /** Puts the line after `anchor`, or after `fallback` where there is none. */
-function say(anchor: Element | null, fallback: Element | null): void {
+function say(
+  anchor: Element | null,
+  fallback: Element | null,
+  words: string = WEBGPU_WORDS,
+): void {
   const after = anchor ?? fallback;
   if (after === null) return;
   const line = document.createElement('p');
   line.className = 'card-webgpu';
-  line.textContent = WEBGPU_WORDS;
+  line.textContent = words;
   after.after(line);
 }
 
@@ -75,6 +80,7 @@ function draw(): void {
     say(
       front?.querySelector('.card-needs') ?? null,
       front?.querySelector('.card-title') ?? null,
+      WEBGPU_BADGE,
     );
     say(
       back?.querySelector('.card-needs') ?? null,

@@ -231,7 +231,7 @@ test.describe('a touch phone', () => {
     expect(none).toBeGreaterThan(0);
   });
 
-  test('a front line is the ink of the tile, as the title is', async ({
+  test('a front line is a badge: the sticker’s light words on its dark', async ({
     page,
   }) => {
     await ready(page);
@@ -239,16 +239,24 @@ test.describe('a touch phone', () => {
       const pairs = [...document.querySelectorAll('.card[data-flips]')].flatMap(
         (card) => {
           const line = card.querySelector('.front .card-needs');
-          const title = card.querySelector('.front .card-title');
-          return line === null || title === null
-            ? []
-            : [[getComputedStyle(line).color, getComputedStyle(title).color]];
+          if (line === null) return [];
+          const style = getComputedStyle(line);
+          const tokens = getComputedStyle(document.documentElement);
+          const rgb = (hex: string): string =>
+            `rgb(${[1, 3, 5].map((at) => parseInt(hex.trim().slice(at, at + 2), 16)).join(', ')})`;
+          return [
+            [style.color, rgb(tokens.getPropertyValue('--color-sticker-text'))],
+            [
+              style.backgroundColor,
+              rgb(tokens.getPropertyValue('--color-sticker-ground')),
+            ],
+          ];
         },
       );
       return pairs;
     });
     expect(found.length).toBeGreaterThan(0);
-    for (const [line, title] of found) expect(line).toBe(title);
+    for (const [drawn, token] of found) expect(drawn).toBe(token);
   });
 
   test('every row is touch-first, each group in the catalogue’s order', async ({

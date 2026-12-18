@@ -27,11 +27,6 @@ const colours: Record<string, string> = {
   '--color-sticker-text': '#fff4fb',
   '--color-sticker-accent': '#ff7ad0',
   '--color-picture-edge': '#5a2350',
-  // The 90s pop colours (2026-12-18): decoration alone, never a word's.
-  '--color-pop-cyan': '#3ef2ff',
-  '--color-pop-yellow': '#ffe94a',
-  '--color-pop-white': '#ffffff',
-  '--color-pop-violet': '#9b5cff',
 };
 
 // A declaration is the name at the start of a line, then a colon: a mention

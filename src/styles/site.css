@@ -44,14 +44,13 @@ body {
 /* The stickers: dark parts on the pink page, each in the sticker colours put
    in place of the page's five, so that whatever is inside is drawn as it was
    on the dark page. A card's faces hold their controls, whose rings are then
-   the pink on the dark; a row's arrow, the hero's button and a row's link are
-   each a control on the page, and their own rings are the dark on the pink
-   (below). The feature's panel is no sticker since 2026-12-18: it is the
-   page's pink with the page's ink, as a card's back is. */
+   the pink on the dark; a row's arrow and the hero's button are each a
+   control on the page, and their own rings are the dark on the pink (below).
+   The feature's panel and the rows' links are no stickers since 2026-12-18:
+   they are the page's pink with the page's ink, as a card's back is. */
 .card[data-flips] .card-faces,
 .row-arrow,
-.hero-button,
-.jump a {
+.hero-button {
   --color-ground: var(--color-sticker-ground);
   --color-panel: var(--color-sticker-panel);
   --color-text: var(--color-sticker-text);
@@ -72,7 +71,7 @@ a {
 
 /* A sticker that is itself a control on the pink page is ringed in the dark,
    which is what is 3:1 on the pink round it. */
-:is(.row-arrow, .hero-button, .jump a):focus-visible {
+:is(.row-arrow, .hero-button):focus-visible {
   outline-color: var(--color-sticker-ground);
 }
 
@@ -109,24 +108,9 @@ a {
     calc(var(--space-m) + var(--size-edge-hover));
 }
 
-/* A cyan rule along the header's foot, inside it so that nothing lies over
-   the hero's picture. (Pink pennants under it and a Memphis cluster beside the
-   wordmark were tried on 2026-12-18 and taken out at the owner's asking.) */
-.site-header::after {
-  content: '';
-  position: absolute;
-  pointer-events: none;
-}
-
-.site-header::after {
-  inset: auto 0 0;
-  height: var(--size-edge-hover);
-  background: var(--color-pop-cyan);
-}
-
-/* The wordmark is the accent, set off a hard cyan shadow. (A chrome gradient
-   in its letters was tried on 2026-12-18 and taken out at the owner's
-   asking.) */
+/* The wordmark is the accent, plain. (A chrome gradient in its letters, a
+   cyan shadow and a cyan rule under the header were tried on 2026-12-18 and
+   taken out at the owner's asking, with the rest of the 90s look.) */
 .mark {
   display: inline-flex;
   align-items: center;
@@ -140,10 +124,6 @@ a {
   letter-spacing: 0.01em;
   text-decoration: none;
   color: var(--color-accent);
-  filter: drop-shadow(
-    var(--size-pop-shadow-title) var(--size-pop-shadow-title) 0
-      var(--color-pop-cyan)
-  );
 }
 
 /* The word as it is heard, in its own case: the capitals are only drawn. */
@@ -309,40 +289,12 @@ p {
 
 .feature > .words {
   grid-area: 2 / 2;
-  /* A 90s sticker: a border of the pop colours, turning where motion is
-     allowed (--spin, registered in tokens.css), and a hard violet shadow. */
-  border: var(--size-edge-hover) solid var(--color-accent);
-  border-image: conic-gradient(
-      from var(--spin),
-      var(--color-accent),
-      var(--color-pop-yellow),
-      var(--color-pop-cyan),
-      var(--color-pop-violet),
-      var(--color-accent)
-    )
-    1;
-  box-shadow: calc(2 * var(--size-pop-shadow)) calc(2 * var(--size-pop-shadow))
-    0 var(--color-pop-violet);
-}
-
-/* The feature's title in a dark chrome on the pink panel: the ink, a deep
-   violet band and a hard horizon between them, each 4.5:1 on the pink, and its
-   shadow cyan, as the wordmark's is. */
-@supports (background-clip: text) {
-  .feature h2 {
-    background: linear-gradient(
-      var(--color-accent) 20%,
-      var(--color-chrome-deep) 54%,
-      var(--color-accent) 54%,
-      var(--color-chrome-deep) 96%
-    );
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(
-      var(--size-pop-shadow-title) var(--size-pop-shadow-title) 0
-        var(--color-pop-cyan)
-    );
-  }
+  /* A hard-edged box at a desk (hero B, the owner, 2026-12-18): an edge and a
+     shadow in the ink. A phone's panel runs on from the picture with neither
+     (below). */
+  border: var(--size-hero-edge) solid var(--color-accent);
+  box-shadow: var(--size-hero-shadow) var(--size-hero-shadow) 0
+    var(--color-accent);
 }
 
 .words p {
@@ -386,34 +338,42 @@ p {
   text-decoration: none;
 }
 
-/* The feature's Play button stands off its panel on a hard cyan shadow, and
-   is pressed down into it under a pointer. */
+/* The feature's Play button stands off its box on a hard dark rose shadow,
+   and is pressed down into it under a pointer. */
 .words .button {
-  box-shadow: var(--size-pop-shadow) var(--size-pop-shadow) 0
-    var(--color-pop-cyan);
+  box-shadow: var(--size-button-shadow) var(--size-button-shadow) 0
+    var(--color-button-shadow);
 }
 
 .words .button:hover {
-  translate: calc(var(--size-pop-shadow) / 2) calc(var(--size-pop-shadow) / 2);
-  box-shadow: calc(var(--size-pop-shadow) / 2) calc(var(--size-pop-shadow) / 2)
-    0 var(--color-pop-cyan);
+  translate: calc(var(--size-button-shadow) / 2)
+    calc(var(--size-button-shadow) / 2);
+  box-shadow: calc(var(--size-button-shadow) / 2)
+    calc(var(--size-button-shadow) / 2) 0 var(--color-button-shadow);
 }
 
-/* The rows by name, between the feature and the first row: each link a
-   sticker on its own panel, as the feature's panel is, so that its words are
-   on a flat colour and never on the space ground; pointed at, it turns pink
-   and presses into its shadow. They wrap, closer together on a phone. */
+/* The rows by name, between the feature and the first row: a slim bar of
+   plain words on the page's pink that stays at the top of the window as the
+   rows go by, the row the reader is in underlined (src/scripts/jump.ts marks
+   it aria-current). At a desk its links wrap, so that a mouse reaches every
+   one; on a phone it is one line, swiped along as a row is, and the script
+   brings the current link into it. A link is a 44px target. */
 .jump {
-  margin: 0 0 var(--space-xl);
-  padding: 0 var(--gutter);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 0 var(--space-l);
+  background: var(--color-ground);
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--color-text) var(--share-jump-rule), transparent);
 }
 
 .jump ul {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-m);
   margin: 0;
-  padding: 0 var(--size-pop-shadow) var(--size-pop-shadow) 0;
+  /* Each link's words start at the gutter, as the titles do. */
+  padding: 0 calc(var(--gutter) - var(--space-m));
+  flex-wrap: wrap;
   list-style: none;
 }
 
@@ -421,24 +381,35 @@ p {
   display: inline-flex;
   align-items: center;
   min-height: var(--size-target);
-  padding: 0 var(--space-l);
-  background: var(--color-panel);
-  color: var(--color-text);
-  border: var(--size-outline-button) solid var(--color-accent);
-  border-radius: var(--radius-picture);
-  box-shadow: var(--size-pop-shadow) var(--size-pop-shadow) 0
-    var(--color-pop-violet);
-  font-weight: 700;
+  padding: 0 var(--space-m);
+  border-bottom: var(--size-jump-current) solid transparent;
+  font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
 }
 
+/* A ring inside the bar, which would otherwise cut it off at its edges. */
+.jump a:focus-visible {
+  outline-offset: calc(var(--size-ring) * -1);
+}
+
 .jump a:hover {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  translate: calc(var(--size-pop-shadow) / 2) calc(var(--size-pop-shadow) / 2);
-  box-shadow: calc(var(--size-pop-shadow) / 2) calc(var(--size-pop-shadow) / 2)
-    0 var(--color-pop-violet);
+  border-bottom-color: var(--color-page-mark);
+}
+
+.jump a[aria-current] {
+  border-bottom-color: var(--color-accent);
+  font-weight: 800;
+}
+
+/* The bar stands over the top of the window, so whatever is scrolled to (a
+   row jumped to, a control Tab reaches) stops below it and is never hidden
+   under it (WCAG 2.4.11 and 2.4.12). */
+html:has(.jump) {
+  scroll-padding-top: var(
+    --jump-height,
+    calc(var(--size-target) + var(--size-jump-current))
+  );
 }
 
 /* A row jumped to stands a little below the window's top. */
@@ -454,12 +425,10 @@ p {
    data-arrows: with script off a card's label is written on the ground, in the
    accent, which the clouds are too light for). Two layers fixed to the window
    behind everything: five clouds of the four space colours, each whole at its
-   heart and fading to nothing,
-   and the stars, one tile drawn twice at two sizes. Nothing is blended or
-   filtered, so no pixel is lighter than the lightest cloud. They are still
-   here; the no-preference block moves them with the scroll. */
-body:has(.row[data-arrows])::before,
-body:has(.row[data-arrows])::after {
+   heart and fading to nothing. Nothing is blended or filtered, so no pixel is
+   darker than the darkest cloud. It is still here; the no-preference block
+   moves it with the scroll. */
+body:has(.row[data-arrows])::before {
   content: '';
   position: fixed;
   z-index: -2;
@@ -500,33 +469,6 @@ body:has(.row[data-arrows])::before {
       transparent var(--share-space-fade)
     ),
     radial-gradient(90% 70% at 50% 50%, var(--color-space-magenta), transparent);
-}
-
-/* A field of halftone dots, laid over the clouds and under the stars, in the
-   upper left and lower right and gone toward the middle, as a 90s print's.
-   A dot is the darkest cloud's colour, held as the clouds are. */
-main:has(.row[data-arrows])::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background: radial-gradient(
-      var(--color-space-magenta) var(--share-halftone-dot),
-      transparent calc(var(--share-halftone-dot) + 4%)
-    )
-    0 0 / var(--size-halftone) var(--size-halftone);
-  mask-image:
-    linear-gradient(135deg, black, transparent 40%),
-    linear-gradient(-45deg, black, transparent 40%);
-}
-
-body:has(.row[data-arrows])::after {
-  inset: 0 0 calc(-1 * var(--size-stars-drift));
-  background:
-    var(--image-stars) 0 0 / var(--size-stars),
-    var(--image-stars) 40% 30% / var(--size-stars-far);
-  opacity: var(--share-stars);
 }
 
 /* A row glows behind its cards in its own pictures' colours, which script sets
@@ -583,9 +525,6 @@ body:has(.row[data-arrows])::after {
   line-height: 1.1;
   text-transform: uppercase;
   letter-spacing: 0.01em;
-  /* The 90s title: the dark words set off a hard white shadow. */
-  text-shadow: var(--size-pop-shadow-title) var(--size-pop-shadow-title) 0
-    var(--color-pop-white);
 }
 
 /* The marks of a row's pages, at the top right of its heading: one short bar a
@@ -1023,13 +962,39 @@ body:has(.row[data-arrows])::after {
   border: var(--size-edge) solid var(--color-picture-edge);
 }
 
-.card[data-flips] .front > :is(.label, .card-title, .card-needs, .card-webgpu) {
+.card[data-flips] .front > :is(.label, .card-title) {
   padding-inline: var(--space-m);
 }
 
+/* What a site needs, or that this browser cannot run it, is a small badge on
+   the top left of a front's picture (the owner, 2026-12-18), so that the
+   words under the picture are the same on every card and every front in a
+   row is one height. It is a sticker, the light words on the dark, 18:1
+   whatever the picture is; a second badge stands under the first. The back
+   still says it in full. */
 .card[data-flips] .front > :is(.card-needs, .card-webgpu) {
-  margin-top: 0;
-  padding-bottom: var(--space-m);
+  position: absolute;
+  top: calc(var(--space-tile-inset) + var(--space-s));
+  left: calc(var(--space-tile-inset) + var(--space-s));
+  z-index: 2;
+  box-sizing: border-box;
+  max-width: calc(100% - 2 * (var(--space-tile-inset) + var(--space-s)));
+  /* A press on it is a press on the card, whose flip button is under it. */
+  pointer-events: none;
+  margin: 0;
+  padding: var(--space-xs) var(--space-s);
+  background: var(--color-sticker-ground);
+  color: var(--color-sticker-text);
+  border-radius: var(--radius);
+  font-size: var(--size-badge-text);
+  font-weight: 700;
+  /* Its display is left alone: a needs badge is drawn on a touch screen
+     alone (above). Where its words wrap, on a narrow card, it stays close. */
+  line-height: 1.25;
+}
+
+.card[data-flips] .front > .card-needs ~ .card-webgpu {
+  top: calc(var(--space-tile-inset) + 2 * var(--space-s) + var(--size-badge));
 }
 
 .card[data-flips] .front > .card-title {
@@ -1308,9 +1273,7 @@ body:has(.row[data-arrows])::after {
    enough for (7:1, as drawn: tests/e2e/contrast.spec.ts). The label cannot be
    the accent here, which is 1.5:1 on a light tile. The flip button's words are
    hidden and are the ink too, so that a measure of every text node holds. */
-.card[data-flips]
-  .front
-  > :is(.label, .card-title, .card-needs, .card-webgpu, .card-flip) {
+.card[data-flips] .front > :is(.label, .card-title, .card-flip) {
   color: var(--color-ground);
 }
 
@@ -1726,13 +1689,6 @@ body:has(.row[data-arrows])::after {
   margin: 0 0 var(--space-m);
 }
 
-/* The privacy page's and the 404's titles stand off a white shadow, as a
-   row's title does. */
-.prose :is(h1, h2) {
-  text-shadow: var(--size-pop-shadow-title) var(--size-pop-shadow-title) 0
-    var(--color-pop-white);
-}
-
 .prose h2 {
   margin: var(--space-xl) 0 var(--space-m);
   font-family: var(--font-display);
@@ -1763,16 +1719,7 @@ main {
   gap: var(--space-s) var(--space-xxl);
   margin: 0 var(--gutter);
   padding: var(--space-m) 0 var(--space-xl);
-  /* A 90s band of the pop colours along its top. */
-  border-top: var(--size-band) solid var(--color-accent);
-  border-image: repeating-linear-gradient(
-      90deg,
-      var(--color-accent) 0 var(--space-xl),
-      var(--color-pop-cyan) 0 calc(2 * var(--space-xl)),
-      var(--color-pop-yellow) 0 calc(3 * var(--space-xl)),
-      var(--color-pop-violet) 0 calc(4 * var(--space-xl))
-    )
-    1;
+  border-top: var(--size-edge) solid var(--color-picture-edge);
   /* The plain ground out to the window's edges, past the footer's margins. */
   background: var(--color-ground);
   box-shadow: 0 0 0 100vmax var(--color-ground);
@@ -1828,12 +1775,38 @@ main {
 }
 
 @media (max-width: 40rem) {
-  .jump ul {
-    gap: var(--space-s);
+  /* A phone's feature runs on from its picture: no edge, no shadow, and its
+     Play button no shadow either. */
+  .feature {
+    margin-bottom: 0;
   }
 
-  .jump a {
-    padding: 0 var(--space-m);
+  .feature > .words {
+    border: 0;
+    box-shadow: none;
+  }
+
+  .words .button,
+  .words .button:hover {
+    translate: none;
+    box-shadow: none;
+  }
+
+  .jump ul {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .jump ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* A phone's rows sit closer: a narrower gap between cards, less room under
+     a strip, a smaller title. */
+  .strip {
+    gap: var(--space-s);
+    padding-bottom: var(--space-l);
   }
 
   :root {
@@ -1873,15 +1846,8 @@ main {
     font-size: var(--size-card-title-phone);
   }
 
-  .card[data-flips]
-    .front
-    > :is(.label, .card-title, .card-needs, .card-webgpu) {
+  .card[data-flips] .front > :is(.label, .card-title) {
     padding-inline: var(--space-s);
-  }
-
-  .card[data-flips] .front > :is(.card-needs, .card-webgpu) {
-    padding-bottom: var(--space-s);
-    font-size: var(--size-card-label-phone);
   }
 
   .card[data-flips] .front > .card-title {
@@ -1986,11 +1952,18 @@ main {
 @media (forced-colors: active) {
   /* No deep space: the system's own ground, with nothing drawn over it. */
   body:has(.row[data-arrows])::before,
-  body:has(.row[data-arrows])::after,
-  main:has(.row[data-arrows])::before,
-  .site-header::after,
   .row::before {
     content: none;
+  }
+
+  /* The rows' links: no edge but the current row's, in the system's
+     highlight, so that it is still told by more than its weight. */
+  .jump a {
+    border-bottom-color: Canvas;
+  }
+
+  .jump a[aria-current] {
+    border-bottom-color: Highlight;
   }
 
   .frame::after,
@@ -2025,23 +1998,18 @@ main {
     scroll-behavior: smooth;
   }
 
-  /* The clouds and the stars move up as the page is scrolled down, the stars
-     further, so that they seem nearer: a scroll moves them and nothing else
-     does, so they are still when the reader is. A browser with no scroll
-     timeline leaves them still. */
+  /* The clouds move up as the page is scrolled down: a scroll moves them
+     and nothing else does, so they are still when the reader is. A browser
+     with no scroll timeline leaves them still. */
   @supports (animation-timeline: scroll()) {
     body:has(.row[data-arrows])::before {
       animation: space-drift linear both;
     }
 
-    body:has(.row[data-arrows])::after {
-      animation: stars-drift linear both;
-    }
-
-    /* In a rule of its own: written beside the shorthand, the minifier folds
-       the timeline into it, which no browser reads. */
-    body:has(.row[data-arrows])::before,
-    body:has(.row[data-arrows])::after {
+    /* In a rule of its own, with a selector of its own: written beside the
+       shorthand, or under the same selector, the minifier folds the timeline
+       into it, which no browser reads. */
+    html body:has(.row[data-arrows])::before {
       animation-timeline: scroll();
     }
   }
@@ -2056,8 +2024,8 @@ main {
     }
   }
 
-  /* A row's title slides in from the left, its skew straightening, as the
-     row comes into the window: a view timeline, so it is where it rests for
+  /* A row's title slides in from the left as the row comes into the
+     window: a view timeline, so it is where it rests for
      every row already in view and moves only with the scroll. */
   @supports (animation-timeline: view()) {
     .row h2 {
@@ -2073,38 +2041,17 @@ main {
   @keyframes title-in {
     from {
       translate: calc(-1 * var(--gutter)) 0;
-      transform: skewX(-12deg);
     }
   }
 
-  /* The feature panel's border of pop colours turns as the page is scrolled,
-     and is still when the reader is, as the ground is. */
-  @supports (animation-timeline: scroll()) {
-    .feature > .words {
-      animation: spin linear both;
-    }
-
-    .feature > .words {
-      animation-timeline: scroll();
-    }
-  }
-
-  @keyframes spin {
-    to {
-      --spin: 360deg;
-    }
-  }
-
-  :is(.words .button, .jump a) {
+  .words .button {
     transition:
       translate var(--duration-shine) ease-out,
       box-shadow var(--duration-shine) ease-out;
   }
 
-  @keyframes stars-drift {
-    to {
-      translate: 0 calc(-1 * var(--size-stars-drift));
-    }
+  .jump a {
+    transition: border-color var(--duration-shine) ease-out;
   }
 
   .frame img {
