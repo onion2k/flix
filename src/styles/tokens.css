@@ -16,7 +16,7 @@
   --color-accent: #ff7ad0;
   --color-picture-edge: #5a2350;
   /* The 90s pop colours: a hard offset shadow behind a title or a button, the
-     chrome of the wordmark, the zigzag bands. Decoration only: no word is
+     chrome of the wordmark, the header's rule and the footer's band. Decoration only: no word is
      written in them or on them, and nothing is told by them alone. */
   --color-pop-cyan: #3ef2ff;
   --color-pop-yellow: #ffe94a;
@@ -48,7 +48,7 @@
   --height-grid: 42vh;
   --angle-grid: 64deg;
   --depth-grid: 40vh;
-  --size-zigzag: 0.75rem;
+  --size-band: 0.75rem;
   /* How far a title's or a button's hard 90s shadow sits off it. */
   --size-pop-shadow: 0.25rem;
   --size-pop-shadow-title: 0.06em;

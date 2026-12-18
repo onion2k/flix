@@ -996,7 +996,8 @@ What `/ooer-design:polish` or a reader may question, kept on purpose.
   with 90s vibes"; `plans/pink.md`). The ground is plum-black, the accent a
   neon pink, and four pop colours (`--color-pop-*`: cyan, yellow, white,
   violet) are decoration alone: the wordmark's and feature title's chrome,
-  hard offset shadows, the header's pennants and Memphis cluster, the
+  hard offset shadows, the header's rule and Memphis cluster (pink pennants
+  under the rule were taken out at the owner's asking), the
   footer's band, a row bar's stripe. No word is in or on a pop colour. The
   home page's ground has a synthwave sun and grid floor in cloud colours.
   Before that the pictures were the colour, and the look the owner

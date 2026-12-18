@@ -16,9 +16,10 @@ the owner.
       to the letters with a hard horizon, set off a hard shadow. Their colour
       is still the accent and the text, which a browser without
       `background-clip: text` draws.
-- [x] The header ends in a band of pink pennants under a cyan rule, inside
-      it, so nothing lies over the hero; at a desk a Memphis cluster (a cyan
-      ring, pink dots, a yellow slashed bar) sits at its right.
+- [x] The header ends in a cyan rule, inside it, so nothing lies over the
+      hero; at a desk a Memphis cluster (a cyan ring, pink dots, a yellow
+      slashed bar) sits at its right. Pink pennants hung under the rule at
+      first, and the owner had them taken out the same day.
 - [x] The feature's panel is a sticker: a border of the pop colours that
       turns with the scroll (`@property --spin`, a scroll timeline), and a hard
       violet shadow. Its Play button stands on a cyan shadow and presses into

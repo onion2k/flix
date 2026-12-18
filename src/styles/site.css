@@ -80,12 +80,12 @@ a {
   align-items: center;
   background: var(--color-ground);
   padding: var(--space-l) var(--gutter)
-    calc(var(--space-m) + 2 * var(--size-zigzag));
+    calc(var(--space-m) + var(--size-edge-hover));
 }
 
-/* The 90s bands: a zigzag of pink pennants along the header's foot, inside
-   it so that nothing lies over the hero's picture, with a cyan rule above
-   them; and to the right of the wordmark a Memphis cluster of a cyan ring, a
+/* The 90s marks: a cyan rule along the header's foot, inside it so that
+   nothing lies over the hero's picture (the pink pennants that hung from it
+   were taken out at the owner's asking, 2026-12-18); and to the right of the wordmark a Memphis cluster of a cyan ring, a
    field of pink dots and a yellow slashed bar. Decoration on the plain ground,
    with no word on any of it. */
 .site-header::before,
@@ -97,19 +97,8 @@ a {
 
 .site-header::after {
   inset: auto 0 0;
-  height: calc(2 * var(--size-zigzag));
-  background:
-    linear-gradient(
-        var(--color-pop-cyan) 0 var(--size-edge-hover),
-        transparent 0
-      )
-      0 0 / 100% 100% no-repeat,
-    conic-gradient(
-        from -45deg at 50% 100%,
-        var(--color-accent) 90deg,
-        transparent 0
-      )
-      0 100% / calc(2 * var(--size-zigzag)) var(--size-zigzag) repeat-x;
+  height: var(--size-edge-hover);
+  background: var(--color-pop-cyan);
 }
 
 .site-header::before {
@@ -1776,7 +1765,7 @@ main {
   margin: 0 var(--gutter);
   padding: var(--space-m) 0 var(--space-xl);
   /* A 90s band of the pop colours along its top. */
-  border-top: var(--size-zigzag) solid var(--color-accent);
+  border-top: var(--size-band) solid var(--color-accent);
   border-image: repeating-linear-gradient(
       90deg,
       var(--color-accent) 0 var(--space-xl),
