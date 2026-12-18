@@ -33,21 +33,16 @@
      plain ground. Each cloud is dark enough that large text is 4.5:1 on it,
      and the accent and a page mark 3:1 (tests/unit/contrast.test.ts), and
      nothing is laid over them that could make them lighter. */
-  --color-space-blue: #2f22e6;
+  /* Since 2026-12-18 the clouds are hot pinks (the owner: "more of the hot
+     pink theme"): a hot pink, a magenta and an orchid, with one violet, each
+     as deep as the accent's 3:1 on it allows, under a field of dark halftone dots, a
+     90s print's. */
+  --color-space-pink: #9c0062;
+  --color-space-magenta: #a3007a;
+  --color-space-orchid: #8e0b8a;
   --color-space-violet: #5a18c4;
-  --color-space-magenta: #a10f73;
-  --color-space-cyan: #005a6c;
-  /* The synthwave sun low on the horizon and the grid floor running to it:
-     the sun from magenta at its crown to a burnt orange at its foot, cut by
-     bands of the ground; the grid's lines in the magenta. Each is a cloud
-     colour by the rule above (tests/unit/contrast.test.ts). */
-  --color-space-sun-foot: #8c2a14;
-  --size-sun: min(46vw, 34rem);
-  --size-grid-cell: 5rem;
-  --size-grid-line: 3px;
-  --height-grid: 42vh;
-  --angle-grid: 64deg;
-  --depth-grid: 40vh;
+  --size-halftone: 16px;
+  --share-halftone-dot: 30%;
   --size-band: 0.75rem;
   /* How far a title's or a button's hard 90s shadow sits off it. */
   --size-pop-shadow: 0.25rem;
@@ -120,9 +115,11 @@
   /* The icon on a link that opens a new window: a little under the capitals,
      taller than the x-height, so that it reads as a mark and not a dot. */
   --size-new-window-icon: 0.9em;
-  --size-bar-width: 0.5rem;
-  --size-bar-height: 1.6rem;
   --radius: 2px;
+  /* A card's corners, rounded as a trading card's are (the owner, 2026-12-18),
+     and its picture's, set in by the tile's inset, a little less. */
+  --radius-card: 14px;
+  --radius-picture: 8px;
 
   --space-xs: 0.25rem;
   --space-s: 0.5rem;
@@ -145,6 +142,8 @@
   --height-hero: 72vh;
   --height-hero-max: 42rem;
   --width-hero-panel: 38.5rem;
+  /* How far up from the band's foot the hero's picture fades out. */
+  --height-hero-fade: 9rem;
 
   /* A row's edge arrows (the row's Previous and Next): how wide one is, which
      is at least a target, and how large its chevron is; and its page marks:

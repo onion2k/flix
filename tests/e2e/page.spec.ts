@@ -359,11 +359,30 @@ for (const { name, path, home } of [
           controls: el.querySelectorAll('nav, ul, ol, button, a').length,
         }));
       expect(markup).toEqual({ children: ['mark'], controls: home ? 0 : 1 });
-      // Nothing on the page is a navigation landmark: the header's was the
-      // only one, and the footer is contentinfo.
-      await expect(
-        page.getByRole('navigation', { includeHidden: true }),
-      ).toHaveCount(0);
+      // The header holds no navigation: the one landmark is the home page's
+      // row of links to its rows (2026-12-18), in the main content, one link a
+      // row, each to its row's own anchor. The footer is contentinfo.
+      const navigation = page.getByRole('navigation', { includeHidden: true });
+      await expect(navigation).toHaveCount(home ? 1 : 0);
+      if (home) {
+        await expect(navigation).toHaveAccessibleName('Rows');
+        await expect(page.locator('main nav.jump')).toHaveCount(1);
+        const links = await navigation
+          .getByRole('link')
+          .evaluateAll((all) =>
+            all.map((a) => [a.getAttribute('href'), a.textContent?.trim()]),
+          );
+        const rows = await page
+          .locator('section.row')
+          .evaluateAll((all) =>
+            all.map((row) => [
+              `#${row.id}`,
+              row.querySelector('h2')?.textContent?.trim(),
+            ]),
+          );
+        expect(links.length).toBeGreaterThan(3);
+        expect(links).toEqual(rows);
+      }
     });
   }
 }

@@ -45,11 +45,10 @@ function ratio(foreground: string, background: string): number {
 }
 
 const SPACE = [
-  '--color-space-blue',
-  '--color-space-violet',
+  '--color-space-pink',
   '--color-space-magenta',
-  '--color-space-cyan',
-  '--color-space-sun-foot',
+  '--color-space-orchid',
+  '--color-space-violet',
 ];
 
 // [foreground token, background token, where the site draws it]
@@ -78,7 +77,6 @@ const EDGES: [string, string, string][] = [
     '--color-ground',
     'the cards’ Pause button: edge, mark, ring',
   ],
-  ['--color-accent', '--color-ground', 'the bar before a row title'],
   // An edge arrow sits on its own solid ground, so these are the pairs drawn.
   ['--color-accent', '--color-ground', 'an edge arrow: its edge'],
   ['--color-accent', '--color-ground', 'an edge arrow: its chevron'],
@@ -89,7 +87,7 @@ const EDGES: [string, string, string][] = [
   ],
   ...SPACE.flatMap((cloud): [string, string, string][] => [
     ['--color-page-mark', cloud, 'a page mark over a cloud'],
-    ['--color-accent', cloud, 'the bar, a ring, the current mark over a cloud'],
+    ['--color-accent', cloud, 'a ring, the current mark over a cloud'],
   ]),
 ];
 

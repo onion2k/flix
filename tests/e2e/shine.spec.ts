@@ -780,15 +780,24 @@ test.describe('nothing over the picture', () => {
         );
         // The picture's own pixels, behind nothing but the tile: all but the
         // two pixels round its edge, where a picture on a fractional place
-        // blends with whatever is behind it, the tile that moves.
+        // blends with whatever is behind it, the tile that moves; and, since
+        // the frame's corners are rounded (2026-12-18), a band that leaves out
+        // its top and foot as far as the corners' curve, past which the tile
+        // shows.
         const box = await frame.locator('img').first().boundingBox();
         if (box === null) throw new Error('the picture is not drawn');
+        const corner =
+          Math.ceil(
+            await frame.evaluate((el) =>
+              parseFloat(getComputedStyle(el).borderTopLeftRadius),
+            ),
+          ) + 2;
         return page.screenshot({
           clip: {
             x: box.x + 2,
-            y: box.y + 2,
+            y: box.y + corner,
             width: box.width - 4,
-            height: box.height - 4,
+            height: box.height - corner * 2,
           },
         });
       };

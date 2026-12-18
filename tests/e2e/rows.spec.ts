@@ -197,6 +197,9 @@ test.describe('at a desk', () => {
     const first = catalogue.rows[0];
     if (first === undefined) throw new Error('no rows were read');
     const arrow = next(page, first.id);
+    // In the window, since a point outside it hits nothing (the rows' links
+    // above the first row may push it below a desk's fold).
+    await arrow.scrollIntoViewIfNeeded();
     const box = await arrow.boundingBox();
     const hit = await page.evaluate(
       ({ x, y }) => {

@@ -11,6 +11,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Feature from '../components/Feature.astro';
 import Row from '../components/Row.astro';
+import RowNav from '../components/RowNav.astro';
 import { buildPage } from '../catalogue/rows';
 import { checkLoops } from '../build/loops';
 
@@ -48,6 +49,7 @@ if (page.notListed.length > 0) {
   card={{ picture: page.feature.picture, alt: page.feature.pictureAlt }}
 >
   <Feature cards={page.candidates} />
+  <RowNav rows={page.rows} />
   {page.rows.map((row, at) => (
     <Row row={row} at={at} />
   ))}

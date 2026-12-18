@@ -155,7 +155,9 @@ commit of its own that says what it is for.
   `text-box`, `sibling-index()` or `abs()` draws the word straight);
   `Footer.astro` (drawn by `Base` on every page: Privacy, the licences,
   Source); `OutsideLink.astro` and `NewWindowIcon.astro` draw a link that
-  leaves the site (words: `NEW_WINDOW`, `rows.ts`); `index.astro`, `404.astro` and `privacy.astro` are the pages, `Feature`, `Row` and
+  leaves the site (words: `NEW_WINDOW`, `rows.ts`); `RowNav.astro` lists the rows by name under the feature, each a link to its
+  row's anchor (the page's one navigation landmark, named Rows);
+  `index.astro`, `404.astro` and `privacy.astro` are the pages, `Feature`, `Row` and
   `Card` the parts, `robots.txt.ts` and `sitemap.xml.ts` the endpoints.
   `src/scripts/rows.ts` works each row's edge arrows (its Previous and Next,
   hidden from the tree where there is nothing that way), its page marks and
@@ -628,7 +630,8 @@ Every new thing is taken through each of these that it can reach.
 | `tests/unit/favicon.test.ts`        | the icon's colours equal the tokens'                    |
 | `tests/unit/weight-judging.test.ts` | counts, both ways, the four budgets, card loops         |
 | `tests/unit/headers-build.test.ts`  | the `_headers` step: union, hashes, what stops it       |
-| `tests/e2e/page.spec.ts`            | the model drawn, labels, head, 404, footer, header      |
+| `tests/e2e/page.spec.ts`            | the model drawn, labels, head, 404, footer, header,     |
+|                                     | the rows' links (one landmark, one link a row)          |
 | `tests/e2e/wordmark.spec.ts`        | the wordmark's arc from its pixels (ends 18% taller,    |
 |                                     | the foot one curve), script off; heard whole, its case  |
 | `tests/e2e/privacy.spec.ts`         | the privacy page: sections, links, 80-character line    |
@@ -995,11 +998,12 @@ What `/ooer-design:polish` or a reader may question, kept on purpose.
 - **One theme, dark, and hot pink** (the owner, 2026-12-18: "a hot pink theme
   with 90s vibes"; `plans/pink.md`). The ground is plum-black, the accent a
   neon pink, and four pop colours (`--color-pop-*`: cyan, yellow, white,
-  violet) are decoration alone: the wordmark's and feature title's chrome,
-  hard offset shadows, the header's rule and Memphis cluster (pink pennants
-  under the rule were taken out at the owner's asking), the
-  footer's band, a row bar's stripe. No word is in or on a pop colour. The
-  home page's ground has a synthwave sun and grid floor in cloud colours.
+  violet) are decoration alone: the feature title's chrome and turning
+  border, hard offset shadows, the header's rule and the footer's band. No
+  word is in or on a pop colour. The home page's clouds are hot pinks under
+  dark halftone dots. Tried and taken out at the owner's asking the same day:
+  pennants and a Memphis cluster in the header, a chrome wordmark, a striped
+  bar before each row title, a synthwave sun and grid floor.
   Before that the pictures were the colour, and the look the owner
   chose from the mocks (`plans/first-site-look/`) was a cinema listing. Since
   2026-12-06 the home page's ground is deep space and not the flat near-black
@@ -1016,6 +1020,9 @@ What `/ooer-design:polish` or a reader may question, kept on purpose.
 - **The waiting colours are not tokens.** They are each picture's own,
   worked out at build, carry no words and no meaning, and are mixed with
   the panel token by `--share-waiting` so they stay inside the dark look.
+- **Rounded cards** (the owner, 2026-12-18): `--radius-card` and
+  `--radius-picture`. Large rounded corners are a default the house rules
+  list as a tell; here they are a trading card's, which the cards are.
 - **No print styles.** Preflight asks for them, and the page is not one to
   print.
 - **Light cards in a dark page** (the owner, 2026-11-24). The page is dark

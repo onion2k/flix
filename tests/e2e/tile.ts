@@ -126,14 +126,44 @@ export async function tileShot(
   return shot;
 }
 
-/** The luminance of the darkest pixel of a face's tile. */
+/**
+ * The luminance of the darkest pixel of a face's tile. A tile's corners are
+ * rounded (2026-12-18), and past a corner's curve is the page and not the
+ * tile, so the tile is read as two bands that leave the corners out: one
+ * inset from the sides by the corner's radius, one from the top and foot.
+ */
 export async function darkestOfTile(
   page: Page,
   reader: Page,
   face: Locator,
   inset = 4,
 ): Promise<number> {
-  return darkestOf(reader, await tileShot(page, face, inset));
+  const radius = await face.evaluate((el) =>
+    parseFloat(getComputedStyle(el).borderTopLeftRadius),
+  );
+  const box = await face.boundingBox();
+  if (box === null) throw new Error('the face is not drawn');
+  const corner = Math.max(inset, Math.ceil(radius) + 1);
+  const band = async (x: number, y: number): Promise<number> => {
+    await face.evaluate((el) => {
+      for (const child of el.children)
+        (child as HTMLElement).style.visibility = 'hidden';
+    });
+    const shot = await page.screenshot({
+      clip: {
+        x: box.x + x,
+        y: box.y + y,
+        width: box.width - x * 2,
+        height: box.height - y * 2,
+      },
+    });
+    await face.evaluate((el) => {
+      for (const child of el.children)
+        (child as HTMLElement).style.visibility = '';
+    });
+    return darkestOf(reader, shot);
+  };
+  return Math.min(await band(corner, inset), await band(inset, corner));
 }
 
 /**

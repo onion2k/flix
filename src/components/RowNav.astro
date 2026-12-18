@@ -1,0 +1,25 @@
+---
+// The rows by name, as links to each row's own anchor, between the feature
+// and the first row (the owner's ask of 2026-12-18 for a better portal: a
+// gaming portal lets a reader jump to the kind of thing they came for). The
+// anchors are the addresses the page has always given out; this draws them.
+// Each link is a sticker on its own panel, so no small word sits on the
+// home page's space ground.
+import type { Page } from '../catalogue/rows';
+
+interface Props {
+  rows: readonly Pick<Page<unknown>['rows'][number], 'id' | 'title'>[];
+}
+
+const { rows } = Astro.props;
+---
+
+<nav class="jump" aria-label="Rows">
+  <ul>
+    {rows.map((row) => (
+      <li>
+        <a href={`#${row.id}`}>{row.title}</a>
+      </li>
+    ))}
+  </ul>
+</nav>

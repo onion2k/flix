@@ -83,12 +83,9 @@ a {
     calc(var(--space-m) + var(--size-edge-hover));
 }
 
-/* The 90s marks: a cyan rule along the header's foot, inside it so that
-   nothing lies over the hero's picture (the pink pennants that hung from it
-   were taken out at the owner's asking, 2026-12-18); and to the right of the wordmark a Memphis cluster of a cyan ring, a
-   field of pink dots and a yellow slashed bar. Decoration on the plain ground,
-   with no word on any of it. */
-.site-header::before,
+/* A cyan rule along the header's foot, inside it so that nothing lies over
+   the hero's picture. (Pink pennants under it and a Memphis cluster beside the
+   wordmark were tried on 2026-12-18 and taken out at the owner's asking.) */
 .site-header::after {
   content: '';
   position: absolute;
@@ -101,35 +98,9 @@ a {
   background: var(--color-pop-cyan);
 }
 
-.site-header::before {
-  top: var(--space-l);
-  right: var(--gutter);
-  box-sizing: border-box;
-  width: calc(6 * var(--size-target));
-  height: var(--size-target);
-  padding: 0 calc(2.25 * var(--size-target)) 0 calc(1.25 * var(--size-target));
-  background:
-    radial-gradient(
-        circle closest-side,
-        transparent 52%,
-        var(--color-pop-cyan) 56% 80%,
-        transparent 84%
-      )
-      0 0 / var(--size-target) var(--size-target) no-repeat border-box,
-    radial-gradient(var(--color-accent) 22%, transparent 26%) 0 0 /
-      var(--space-m) var(--space-m) content-box,
-    repeating-linear-gradient(
-        -45deg,
-        var(--color-pop-yellow) 0 var(--space-xs),
-        transparent 0 calc(2 * var(--space-xs))
-      )
-      100% 0 / calc(2 * var(--size-target)) 100% no-repeat border-box;
-}
-
-/* The wordmark is 90s chrome: each letter a yellow sky running down to the
-   pink, a hard horizon, and violet back up to pink below it, with a cyan
-   shadow set off it. Its colour is still the accent, which is what a browser
-   that cannot clip a background to text draws. */
+/* The wordmark is the accent, set off a hard cyan shadow. (A chrome gradient
+   in its letters was tried on 2026-12-18 and taken out at the owner's
+   asking.) */
 .mark {
   display: inline-flex;
   align-items: center;
@@ -147,20 +118,6 @@ a {
     var(--size-pop-shadow-title) var(--size-pop-shadow-title) 0
       var(--color-pop-cyan)
   );
-}
-
-@supports (background-clip: text) {
-  .mark-letters > span {
-    display: inline-block;
-    background: linear-gradient(
-      var(--color-pop-yellow) 12%,
-      var(--color-accent) 52%,
-      var(--color-pop-violet) 52%,
-      var(--color-accent) 92%
-    );
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
 }
 
 /* The word as it is heard, in its own case: the capitals are only drawn. */
@@ -269,8 +226,7 @@ p {
     auto var(--gutter);
   grid-template-rows: minmax(0, 1fr) auto var(--space-xxl);
   min-height: min(var(--height-hero), var(--height-hero-max));
-  margin: 0 0 var(--space-xxl);
-  background: var(--color-ground);
+  margin: 0 0 var(--space-xl);
 }
 
 .feature-frame {
@@ -278,6 +234,12 @@ p {
   z-index: 0;
   overflow: hidden;
   grid-area: 1 / 1 / -1 / -1;
+  /* The picture fades out at its foot into whatever is behind the band, the
+     home page's pink space, as a streaming service's hero art does. */
+  mask-image: linear-gradient(
+    black calc(100% - var(--height-hero-fade)),
+    transparent
+  );
   /* With a list of features the picture is brought in by script, and the frame
      keeps the room it will fill and waits in the panel's colour until then. */
   background: var(--color-panel);
@@ -409,6 +371,53 @@ p {
     0 var(--color-pop-cyan);
 }
 
+/* The rows by name, between the feature and the first row: each link a
+   sticker on its own panel, as the feature's panel is, so that its words are
+   on a flat colour and never on the space ground; pointed at, it turns pink
+   and presses into its shadow. They wrap, closer together on a phone. */
+.jump {
+  margin: 0 0 var(--space-xl);
+  padding: 0 var(--gutter);
+}
+
+.jump ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+  margin: 0;
+  padding: 0 var(--size-pop-shadow) var(--size-pop-shadow) 0;
+  list-style: none;
+}
+
+.jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-target);
+  padding: 0 var(--space-l);
+  background: var(--color-panel);
+  color: var(--color-text);
+  border: var(--size-outline-button) solid var(--color-accent);
+  border-radius: var(--radius-picture);
+  box-shadow: var(--size-pop-shadow) var(--size-pop-shadow) 0
+    var(--color-pop-violet);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.jump a:hover {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  translate: calc(var(--size-pop-shadow) / 2) calc(var(--size-pop-shadow) / 2);
+  box-shadow: calc(var(--size-pop-shadow) / 2) calc(var(--size-pop-shadow) / 2)
+    0 var(--color-pop-violet);
+}
+
+/* A row jumped to stands a little below the window's top. */
+.row {
+  scroll-margin-top: var(--space-l);
+}
+
 .row {
   margin-bottom: var(--space-s);
 }
@@ -433,35 +442,55 @@ body:has(.row[data-arrows])::before {
   inset: calc(-1 * var(--size-space-drift)) 0;
   background:
     radial-gradient(
-      50% 42% at 12% 22%,
-      var(--color-space-blue),
-      var(--color-space-blue) var(--share-space-core),
+      55% 45% at 10% 20%,
+      var(--color-space-pink),
+      var(--color-space-pink) var(--share-space-core),
       transparent var(--share-space-fade)
     ),
     radial-gradient(
-      46% 40% at 86% 14%,
-      var(--color-space-violet),
-      var(--color-space-violet) var(--share-space-core),
-      transparent var(--share-space-fade)
-    ),
-    radial-gradient(
-      50% 38% at 74% 86%,
+      50% 42% at 88% 12%,
       var(--color-space-magenta),
       var(--color-space-magenta) var(--share-space-core),
       transparent var(--share-space-fade)
     ),
     radial-gradient(
-      42% 38% at 18% 88%,
-      var(--color-space-cyan),
-      var(--color-space-cyan) var(--share-space-core),
+      55% 42% at 78% 84%,
+      var(--color-space-pink),
+      var(--color-space-pink) var(--share-space-core),
       transparent var(--share-space-fade)
     ),
     radial-gradient(
-      30% 24% at 54% 52%,
+      46% 40% at 16% 86%,
+      var(--color-space-orchid),
+      var(--color-space-orchid) var(--share-space-core),
+      transparent var(--share-space-fade)
+    ),
+    radial-gradient(
+      34% 28% at 52% 50%,
       var(--color-space-violet),
       var(--color-space-violet) var(--share-space-core),
       transparent var(--share-space-fade)
-    );
+    ),
+    radial-gradient(90% 70% at 50% 50%, var(--color-space-magenta), transparent);
+}
+
+/* A field of halftone dots, laid over the clouds and under the stars, in the
+   upper left and lower right and gone toward the middle, as a 90s print's.
+   A dot is the ground's own dark, so it can only make the ground darker. */
+main:has(.row[data-arrows])::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: radial-gradient(
+      var(--color-ground) var(--share-halftone-dot),
+      transparent calc(var(--share-halftone-dot) + 4%)
+    )
+    0 0 / var(--size-halftone) var(--size-halftone);
+  mask-image:
+    linear-gradient(135deg, black, transparent 40%),
+    linear-gradient(-45deg, black, transparent 40%);
 }
 
 body:has(.row[data-arrows])::after {
@@ -470,64 +499,6 @@ body:has(.row[data-arrows])::after {
     var(--image-stars) 0 0 / var(--size-stars),
     var(--image-stars) 40% 30% / var(--size-stars-far);
   opacity: var(--share-stars);
-}
-
-/* The synthwave horizon, over the clouds and under the stars: a striped sun
-   low at the right, and a floor of grid lines running back to it, the floor
-   the ground's own colour so that the sun sets behind it. Both are cloud
-   colours and lay no light over anything (held as the clouds are). */
-main:has(.row[data-arrows])::before,
-main:has(.row[data-arrows])::after {
-  content: '';
-  position: fixed;
-  z-index: -2;
-  pointer-events: none;
-}
-
-main:has(.row[data-arrows])::before {
-  right: 8vw;
-  bottom: calc(var(--height-grid) - var(--size-sun) * 0.42);
-  width: var(--size-sun);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: linear-gradient(
-    var(--color-space-magenta) 30%,
-    var(--color-space-sun-foot) 80%
-  );
-  mask-image: linear-gradient(
-    black 46%,
-    transparent 46% 49%,
-    black 49% 55%,
-    transparent 55% 59%,
-    black 59% 64%,
-    transparent 64% 69%,
-    black 69% 73%,
-    transparent 73% 79%,
-    black 79%
-  );
-}
-
-main:has(.row[data-arrows])::after {
-  left: -60vw;
-  right: -60vw;
-  bottom: 0;
-  height: calc(2.4 * var(--height-grid));
-  transform-origin: 50% 100%;
-  transform: perspective(var(--depth-grid)) rotateX(var(--angle-grid));
-  background:
-    linear-gradient(
-        90deg,
-        var(--color-space-magenta) var(--size-grid-line),
-        transparent 0
-      )
-      50% 100% / var(--size-grid-cell) var(--size-grid-cell),
-    linear-gradient(
-        var(--color-space-magenta) var(--size-grid-line),
-        transparent 0
-      )
-      50% 100% / var(--size-grid-cell) var(--size-grid-cell),
-    var(--color-ground);
-  mask-image: linear-gradient(transparent, black 18%);
 }
 
 /* A row glows behind its cards in its own pictures' colours, which script sets
@@ -587,22 +558,6 @@ main:has(.row[data-arrows])::after {
   /* The 90s title: the words set off a hard shadow of the accent. */
   text-shadow: var(--size-pop-shadow-title) var(--size-pop-shadow-title) 0
     var(--color-accent);
-}
-
-/* The short bar before a row's title. A border and not a background, so that
-   it is still drawn where backgrounds are taken away. */
-.row h2::before {
-  content: '';
-  flex: none;
-  height: var(--size-bar-height);
-  /* A 90s stripe in the bar's own width: a third of it the accent, as a
-     border, and two thirds cyan and yellow, shadows that forced colours take
-     away and leave the border. */
-  border-left: calc(var(--size-bar-width) / 3) solid var(--color-accent);
-  margin-right: calc(var(--size-bar-width) * 2 / 3);
-  box-shadow:
-    calc(var(--size-bar-width) / 3) 0 0 var(--color-pop-cyan),
-    calc(var(--size-bar-width) * 2 / 3) 0 0 var(--color-pop-yellow);
 }
 
 /* The marks of a row's pages, at the top right of its heading: one short bar a
@@ -665,7 +620,7 @@ main:has(.row[data-arrows])::after {
   background: var(--color-ground);
   color: var(--color-accent);
   border: var(--size-outline-button) solid var(--color-accent);
-  border-radius: 0;
+  border-radius: var(--radius-picture);
   cursor: pointer;
 }
 
@@ -1658,6 +1613,20 @@ main:has(.row[data-arrows])::after {
   isolation: isolate;
 }
 
+/* Rounded corners, as a trading card's: the card (which its focus ring
+   follows), each face and what is laid in a face, and the picture in its
+   frame, whose edge and loop are clipped to it. */
+.card,
+.card .face,
+.card .face::after {
+  border-radius: var(--radius-card);
+}
+
+.frame,
+.frame::after {
+  border-radius: var(--radius-picture);
+}
+
 /* The tilt turns the two faces together, so that it composes with the flip's
    turn of each face inside them: a flipped best card still tilts, and its back
    is not mirrored. */
@@ -1829,8 +1798,12 @@ main {
 }
 
 @media (max-width: 40rem) {
-  .site-header::before {
-    content: none;
+  .jump ul {
+    gap: var(--space-s);
+  }
+
+  .jump a {
+    padding: 0 var(--space-m);
   }
 
   :root {
@@ -1926,6 +1899,7 @@ main {
   .card[data-flips][data-flipped] .back {
     position: fixed;
     inset: auto 0 0;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
     z-index: 4;
     display: flex;
     max-height: var(--height-sheet);
@@ -1989,8 +1963,6 @@ main {
   body:has(.row[data-arrows])::before,
   body:has(.row[data-arrows])::after,
   main:has(.row[data-arrows])::before,
-  main:has(.row[data-arrows])::after,
-  .site-header::before,
   .site-header::after,
   .row::before {
     content: none;
@@ -2059,26 +2031,6 @@ main {
     }
   }
 
-  /* The grid floor runs toward the reader as the page is scrolled down. */
-  @supports (animation-timeline: scroll()) {
-    main:has(.row[data-arrows])::after {
-      animation: grid-run linear both;
-    }
-
-    main:has(.row[data-arrows])::after {
-      animation-timeline: scroll();
-    }
-  }
-
-  @keyframes grid-run {
-    to {
-      background-position:
-        50% calc(100% + 12 * var(--size-grid-cell)),
-        50% calc(100% + 12 * var(--size-grid-cell)),
-        0 0;
-    }
-  }
-
   /* A row's title slides in from the left, its skew straightening, as the
      row comes into the window: a view timeline, so it is where it rests for
      every row already in view and moves only with the scroll. */
@@ -2118,7 +2070,7 @@ main {
     }
   }
 
-  .words .button {
+  :is(.words .button, .jump a) {
     transition:
       translate var(--duration-shine) ease-out,
       box-shadow var(--duration-shine) ease-out;

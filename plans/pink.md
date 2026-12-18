@@ -1,6 +1,7 @@
 # Hot pink, 90s
 
-State: built 2026-12-18, Claude, at the owner's ask ("a truly incredible
+State: round two built 2026-12-18 from the owner's notes on round one;
+round one built the same day, Claude, at the owner's ask ("a truly incredible
 looking gaming portal ... a hot pink theme with 90s vibes"). Not yet seen by
 the owner.
 
@@ -49,3 +50,31 @@ the owner.
 Chromium alone, headless. The chrome text, the conic border and the view
 timeline are not seen in Safari or Firefox; Firefox has no scroll timelines,
 so its grid, border and titles are still.
+
+## Round two, from the owner's notes (2026-12-18)
+
+Kept, as liked: the feature panel's chrome title, turning border and shadow;
+the row titles' pink shadow.
+
+- [x] Taken out: the Memphis cluster in the header ("doesn't add anything"),
+      the wordmark's chrome gradient (now the plain accent on its cyan
+      shadow), the bar before each row title, and the synthwave sun and grid
+      ("a bit 80s").
+- [x] The clouds are hot pinks: `--color-space-pink`, `-magenta`, `-orchid`
+      and one `-violet`, under a wash of magenta, each as deep as the accent's
+      3:1 on it allows; and a field of dark halftone dots over them at the
+      upper left and lower right, which can only darken the ground.
+- [x] Every card's corners are rounded (`--radius-card`, 14px; the picture
+      `--radius-picture`, 8px; a phone's sheet at its top), as a trading
+      card's, which the owner wondered about. Kept on purpose, although
+      large rounded corners are a default the house rules list: here they
+      say "trading card".
+- [x] From looking at game portals and streaming services: the hero's picture
+      fades at its foot into the page (`--height-hero-fade`), and the rows
+      are listed by name under the hero, each a link to its row's own anchor
+      (`RowNav.astro`, a navigation landmark named Rows), as stickers on their
+      own panel so that no small word sits on the space ground. They wrap.
+
+Seen headless in Chromium at 1440, 390 and 320. The tile and picture specs
+read past the rounded corners now (`darkestOfTile` in two bands; the picture
+compared inside its corners).
