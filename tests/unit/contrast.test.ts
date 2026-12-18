@@ -119,10 +119,15 @@ const LARGE: [string, string, string][] = SPACE.map((cloud) => [
   cloud,
   'a row title over a cloud',
 ]);
+// The feature's title, a dark chrome on the pink panel (2026-12-18).
+LARGE.push(
+  ['--color-chrome-deep', '--color-ground', 'the feature title’s violet band'],
+  ['--color-accent', '--color-ground', 'the feature title’s ink'],
+);
 
 // Every card is a light tile in its finish, with the ground's own dark for its
-// words (a card's front, and its back at a desk; a phone's back is the dark
-// sheet and is among the pairs above). The tile moves with the light, so what
+// words on its front (its back is the page's pink and is among the pairs
+// above). The tile moves with the light, so what
 // is listed is each colour the tile is made of, the darkest it can come to,
 // and the page as drawn is held by tests/e2e/contrast.spec.ts. The cracked
 // ice's darkest is its overlay of the base over a black shard, worked out

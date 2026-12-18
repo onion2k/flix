@@ -1001,14 +1001,16 @@ What `/ooer-design:polish` or a reader may question, kept on purpose.
   "a hot pink theme with 90s vibes", then "the main theme is still black",
   choosing mock A of `plans/pink-look/`; `plans/pink.md`). The page is hot
   pink (`--color-ground`) with a dark plum ink for its words, accent and
-  rings. The feature's panel, a card's faces, a row's arrows, the hero's
-  button and the rows' links are stickers: `site.css` puts the
+  rings. The feature's panel is the page's pink, as a card's back is, its
+  title a dark chrome (the ink and `--color-chrome-deep`, each 4.5:1 on the
+  pink) on a cyan shadow (the owner, 2026-12-18). A card's faces, a row's
+  arrows, the hero's button and the rows' links are stickers: `site.css` puts the
   `--color-sticker-*` colours in place of the page's five inside them, so
   they are drawn dark as the whole page was, and a card's tile takes the
   sticker ground as its ink. A sticker that is a control on the page is
   ringed in the dark. Four pop colours (`--color-pop-*`: cyan, yellow, white,
-  violet) are decoration alone: the feature title's chrome and turning
-  border, hard offset shadows (white under a row's title), the header's rule
+  violet) are decoration alone: the feature panel's turning border, hard
+  offset shadows (white under a row's title, cyan under the feature's), the header's rule
   and the footer's band. No word is in or on a pop colour. The home page's
   clouds are lighter pinks and a violet under halftone dots of the darkest,
   and each row glows light. Tried and taken out the same day: pennants and a

@@ -104,3 +104,6 @@ chose A.
 - [x] A card's back is the page's pink with its ink, at a desk and in a
       phone's sheet (the owner: "make the cards' backs pink too"); the Play
       link is the ink with pink words, and a back has no finish or glare.
+- [x] The feature's panel is the page's pink with its ink, no sticker; its
+      title a dark chrome, the ink and a deep violet band (`#3d1275`, 5.4:1 on
+      the pink), on a cyan shadow (the owner: "make the hero card pink too").

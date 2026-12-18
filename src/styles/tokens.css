@@ -37,6 +37,9 @@
   --color-pop-yellow: #ffe94a;
   --color-pop-white: #ffffff;
   --color-pop-violet: #9b5cff;
+  /* The feature title's chrome on the pink panel (2026-12-18): the ink with a
+     deep violet band, both 4.5:1 on the pink (it is large). */
+  --color-chrome-deep: #3d1275;
   /* The marks of the pages a row is not on: lighter than the accent and
      thinner, and 3:1 on the ground and on the darkest of the space colours
      below, so that they are seen as marks (1.4.11). The words say the page

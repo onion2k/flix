@@ -184,7 +184,7 @@ for (let place = 0; place < COUNT; place += 1) {
             const probe = document.createElement('i');
             probe.style.color = getComputedStyle(
               document.documentElement,
-            ).getPropertyValue('--color-sticker-ground');
+            ).getPropertyValue('--color-ground'); // the page's pink, since 2026-12-18
             document.body.append(probe);
             const colour = getComputedStyle(probe).color;
             probe.remove();

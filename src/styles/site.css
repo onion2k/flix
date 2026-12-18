@@ -43,11 +43,11 @@ body {
 
 /* The stickers: dark parts on the pink page, each in the sticker colours put
    in place of the page's five, so that whatever is inside is drawn as it was
-   on the dark page. The feature's panel and a card's faces hold their
-   controls, whose rings are then the pink on the dark; a row's arrow, the
-   hero's button and a row's link are each a control on the page, and their
-   own rings are the dark on the pink (below). */
-.words,
+   on the dark page. A card's faces hold their controls, whose rings are then
+   the pink on the dark; a row's arrow, the hero's button and a row's link are
+   each a control on the page, and their own rings are the dark on the pink
+   (below). The feature's panel is no sticker since 2026-12-18: it is the
+   page's pink with the page's ink, as a card's back is. */
 .card[data-flips] .card-faces,
 .row-arrow,
 .hero-button,
@@ -325,20 +325,22 @@ p {
     0 var(--color-pop-violet);
 }
 
-/* The feature's title in the wordmark's chrome, its shadow cyan. */
+/* The feature's title in a dark chrome on the pink panel: the ink, a deep
+   violet band and a hard horizon between them, each 4.5:1 on the pink, and its
+   shadow cyan, as the wordmark's is. */
 @supports (background-clip: text) {
   .feature h2 {
     background: linear-gradient(
-      var(--color-pop-white) 20%,
+      var(--color-accent) 20%,
+      var(--color-chrome-deep) 54%,
       var(--color-accent) 54%,
-      var(--color-pop-yellow) 54%,
-      var(--color-pop-white) 96%
+      var(--color-chrome-deep) 96%
     );
     background-clip: text;
     -webkit-text-fill-color: transparent;
     filter: drop-shadow(
       var(--size-pop-shadow-title) var(--size-pop-shadow-title) 0
-        var(--color-space-magenta)
+        var(--color-pop-cyan)
     );
   }
 }
