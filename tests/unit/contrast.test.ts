@@ -151,10 +151,10 @@ const TILE_COLOURS = [
   '--color-foil-galaxy-lilac',
   '--color-foil-ice-base',
   '--color-foil-reverse-base',
-  '--color-foil-reverse-silver-light',
-  '--color-foil-reverse-silver-dark',
-  '--color-foil-reverse-silver-pale',
-  '--color-foil-reverse-silver-mid',
+  '--color-foil-reverse-pearl-light',
+  '--color-foil-reverse-pearl-dark',
+  '--color-foil-reverse-pearl-pale',
+  '--color-foil-reverse-pearl-mid',
 ] as const;
 
 /** The ice tile's darkest: its base over black at the overlay's share. */
@@ -243,7 +243,7 @@ describe('contrast from the tokens', () => {
       '--color-foil-violet',
       '--color-foil-gold-deep',
       '--color-foil-galaxy-base',
-      '--color-foil-reverse-silver-dark',
+      '--color-foil-reverse-pearl-dark',
     ];
     for (const colour of [...darkest, iceFloor()]) {
       const value = colour.startsWith('#') ? colour : resolve(colour);

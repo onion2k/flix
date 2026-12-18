@@ -1505,7 +1505,7 @@ body:has(.row[data-arrows])::after {
     );
 }
 
-/* Cracked ice: silver shards, the base laid over the site's file of them. */
+/* Cracked ice: lilac frost shards, the base laid over the site's file of them. */
 .card[data-finish='ice'] {
   --foil-base: var(--color-foil-ice-base);
   --foil-ice-grey: calc(
@@ -1562,7 +1562,7 @@ body:has(.row[data-arrows])::after {
   opacity: calc(var(--share-foil-ice-lit) * var(--foil-on));
 }
 
-/* Reverse holo, the common finish: silver with a softer rainbow and bars. */
+/* Reverse holo, the common finish: pink pearl with a softer rainbow and bars. */
 .card[data-finish='reverse'] {
   --foil-base: var(--color-foil-reverse-base);
   --foil-run: calc(var(--shine-x) * var(--size-foil-reverse-run));
@@ -1600,13 +1600,13 @@ body:has(.row[data-arrows])::after {
         calc(var(--foil-run) + var(--size-foil-reverse-stop)),
       color-mix(
           in srgb,
-          var(--color-foil-reverse-mint) var(--share-foil-reverse-hue-soft),
+          var(--color-foil-reverse-blush) var(--share-foil-reverse-hue-soft),
           transparent
         )
         calc(var(--foil-run) + var(--size-foil-reverse-stop) * 2),
       color-mix(
           in srgb,
-          var(--color-foil-reverse-sky) var(--share-foil-reverse-hue-strong),
+          var(--color-foil-reverse-lilac) var(--share-foil-reverse-hue-strong),
           transparent
         )
         calc(var(--foil-run) + var(--size-foil-reverse-stop) * 3),
@@ -1622,12 +1622,12 @@ body:has(.row[data-arrows])::after {
     linear-gradient(
       calc(
         var(--angle-foil-reverse-silver) + var(--shine-y) *
-          var(--angle-foil-reverse-silver-turn)
+          var(--angle-foil-reverse-pearl-turn)
       ),
-      var(--color-foil-reverse-silver-light),
-      var(--color-foil-reverse-silver-dark) var(--share-foil-reverse-silver-mid),
-      var(--color-foil-reverse-silver-pale) var(--share-foil-reverse-silver-far),
-      var(--color-foil-reverse-silver-mid)
+      var(--color-foil-reverse-pearl-light),
+      var(--color-foil-reverse-pearl-dark) var(--share-foil-reverse-pearl-mid),
+      var(--color-foil-reverse-pearl-pale) var(--share-foil-reverse-pearl-far),
+      var(--color-foil-reverse-pearl-mid)
     );
   --foil-tile-place:
     calc(var(--shine-x) * var(--size-foil-reverse-bars-run)) 0, 0 0, 0 0;

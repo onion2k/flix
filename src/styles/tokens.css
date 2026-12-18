@@ -354,7 +354,7 @@
   --share-foil-nebula-3-run-y: 25%;
 
   /*
-   * Cracked ice: silver shards, the site's own file of triangles in sixteen
+   * Cracked ice: lilac frost shards (silver-blue until 2026-12-18), the site's own file of triangles in sixteen
    * greys (public/foil-ice.svg, made by tools/foil-ice.mjs) under an overlay
    * of the base at the share below, run a little against the light. The
    * overlay is how light the darkest shard can be: at 80% of the base over
@@ -365,7 +365,7 @@
    * turns) and laid on with a screen, which only lightens: so a lit shard is
    * never darker than the tile under it, and the words stay 7:1.
    */
-  --color-foil-ice-base: #c4cfdb;
+  --color-foil-ice-base: #d4c8ec;
   --image-foil-ice: url('/foil-ice.svg');
   --share-foil-ice-overlay: 80%;
   --size-foil-ice: 300px;
@@ -380,19 +380,20 @@
   --share-foil-ice-lit: 0.9;
 
   /*
-   * Reverse holo, the common finish: silver with a softer rainbow of five
-   * hues laid over it at a share of each, and light bars; the silver itself
-   * is four greys at an angle the light tilts.
+   * Reverse holo, the common finish: a pink pearl with a softer rainbow of
+   * five hues laid over it at a share of each, and light bars; the pearl
+   * itself is four pinks at an angle the light tilts. It was silver until
+   * 2026-12-18, when the owner had the cool greys warmed to the pink page.
    */
-  --color-foil-reverse-base: #c9ced6;
-  --color-foil-reverse-silver-light: #d9dee5;
-  --color-foil-reverse-silver-dark: #aeb6c1;
-  --color-foil-reverse-silver-pale: #dfe3e9;
-  --color-foil-reverse-silver-mid: #b4bcc7;
+  --color-foil-reverse-base: #e2c6da;
+  --color-foil-reverse-pearl-light: #eed6e6;
+  --color-foil-reverse-pearl-dark: #cfa9c4;
+  --color-foil-reverse-pearl-pale: #f2dcea;
+  --color-foil-reverse-pearl-mid: #d4b0ca;
   --color-foil-reverse-rose: #ffbed6;
   --color-foil-reverse-amber: #ffe8aa;
-  --color-foil-reverse-mint: #bef6d8;
-  --color-foil-reverse-sky: #b0defa;
+  --color-foil-reverse-blush: #ffc6e6;
+  --color-foil-reverse-lilac: #e2c8ff;
   --color-foil-reverse-violet: #d6c8fc;
   --share-foil-reverse-hue-strong: 55%;
   --share-foil-reverse-hue-soft: 45%;
@@ -407,9 +408,9 @@
   --size-foil-reverse-stop: 80px;
   --size-foil-reverse-run: -480px;
   --angle-foil-reverse-silver: 160deg;
-  --angle-foil-reverse-silver-turn: 30deg;
-  --share-foil-reverse-silver-mid: 45%;
-  --share-foil-reverse-silver-far: 60%;
+  --angle-foil-reverse-pearl-turn: 30deg;
+  --share-foil-reverse-pearl-mid: 45%;
+  --share-foil-reverse-pearl-far: 60%;
 }
 
 /*

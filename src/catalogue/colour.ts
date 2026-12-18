@@ -95,8 +95,32 @@ const fromLight = (light: number): number =>
 const GLOW_PURER = 0.8;
 
 /**
+ * The arc of hues a row may glow in, in turns: from the page's cyan (184°)
+ * round through blue and violet to just short of its pink (323°: a hue made
+ * purer in linear light moves a few degrees toward red, so 318° glows at most
+ * about 329°), so that every glow is of
+ * the page's own family (the owner, 2026-12-18). A hue outside it is taken to
+ * the nearer end: an orange or a red to the pink, a green to the cyan.
+ */
+export const GLOW_HUE_FROM = 185 / 360;
+export const GLOW_HUE_TO = 318 / 360;
+
+/** A hue, in turns, taken into the glow's arc at its nearer end. */
+export function intoGlowArc(hue: number): number {
+  if (hue >= GLOW_HUE_FROM && hue <= GLOW_HUE_TO) return hue;
+  const round = (a: number, b: number): number => {
+    const apart = Math.abs(a - b) % 1;
+    return Math.min(apart, 1 - apart);
+  };
+  return round(hue, GLOW_HUE_FROM) < round(hue, GLOW_HUE_TO)
+    ? GLOW_HUE_FROM
+    : GLOW_HUE_TO;
+}
+
+/**
  * The colour a row glows in behind its cards, from one of its pictures'
- * waiting colours: the same hue made purer (most of what its three channels
+ * waiting colours: its hue taken into the glow's arc (`intoGlowArc`), made
+ * purer (most of what its three channels
  * share is taken away, as light), then given light, each channel alike, until
  * it weighs GLOW_LEAST, and where a channel is full before that (a deep blue
  * has little weight to give) the rest is made up by mixing it toward white.
@@ -105,9 +129,19 @@ const GLOW_PURER = 0.8;
  */
 export function glowColour(colour: string): string {
   if (asColour(colour) === null) throw new Error(`${colour} is not a colour`);
-  const light = [1, 3, 5].map((at) =>
-    toLight(parseInt(colour.slice(at, at + 2), 16) / 255),
+  const [r, g, b] = [1, 3, 5].map(
+    (at) => parseInt(colour.slice(at, at + 2), 16) / 255,
   ) as [number, number, number];
+  const [hue, saturation] = hueAndSaturation(r, g, b);
+  const inArc =
+    saturation === 0
+      ? [r, g, b]
+      : fromHsl(
+          intoGlowArc(hue),
+          saturation,
+          (Math.max(r, g, b) + Math.min(r, g, b)) / 2,
+        );
+  const light = inArc.map((each) => toLight(each)) as [number, number, number];
   const shared = Math.min(...light) * GLOW_PURER;
   const pure = light.map((each) => each - shared) as [number, number, number];
   const weigh = (c: readonly number[]): number =>

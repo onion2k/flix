@@ -11,6 +11,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   GLOW_LEAST,
+  GLOW_HUE_FROM,
+  GLOW_HUE_TO,
+  intoGlowArc,
   WAITING_LIGHTNESS,
   asColour,
   glowColour,
@@ -223,13 +226,62 @@ describe('glowColour', () => {
     expect(tried).toBe(18 ** 3);
   });
 
-  it('keeps the hue: the heaviest channel stays the heaviest', () => {
-    const got = glowColour('#22aa66');
+  it('keeps a hue inside the arc: a blue stays blue, its heaviest channel blue', () => {
+    const got = glowColour('#2244cc');
     const [r, g, b] = [1, 3, 5].map((at) =>
       parseInt(got.slice(at, at + 2), 16),
     );
-    expect(g).toBeGreaterThan(b ?? 0);
-    expect(b).toBeGreaterThan(r ?? 0);
+    expect(b).toBeGreaterThan(g ?? 0);
+    expect(g).toBeGreaterThan(r ?? 0);
+  });
+
+  it('takes a hue outside the arc to its nearer end: orange and red to pink, green to cyan', () => {
+    expect(intoGlowArc(30 / 360)).toBe(GLOW_HUE_TO);
+    expect(intoGlowArc(0)).toBe(GLOW_HUE_TO);
+    expect(intoGlowArc(350 / 360)).toBe(GLOW_HUE_TO);
+    expect(intoGlowArc(120 / 360)).toBe(GLOW_HUE_FROM);
+    expect(intoGlowArc(250 / 360)).toBe(250 / 360);
+    // A green glows cyan: green and blue level-ish, both over red.
+    const [r, g, b] = [1, 3, 5].map((at) =>
+      parseInt(glowColour('#22aa66').slice(at, at + 2), 16),
+    );
+    expect(Math.min(g ?? 0, b ?? 0)).toBeGreaterThan(r ?? 0);
+    // An orange glows pink: red heaviest, blue over green.
+    const [r2, g2, b2] = [1, 3, 5].map((at) =>
+      parseInt(glowColour('#d9772b').slice(at, at + 2), 16),
+    );
+    expect(r2).toBeGreaterThan(b2 ?? 0);
+    expect(b2).toBeGreaterThan(g2 ?? 0);
+  });
+
+  it('glows inside the arc for every coloured colour of a coarse sweep', () => {
+    let tried = 0;
+    for (let r = 0; r < 256; r += 51)
+      for (let g = 0; g < 256; g += 51)
+        for (let b = 0; b < 256; b += 51) {
+          if (r === g && g === b) continue;
+          const hex = `#${[r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('')}`;
+          const got = glowColour(hex);
+          const [gr, gg, gb] = [1, 3, 5].map(
+            (at) => parseInt(got.slice(at, at + 2), 16) / 255,
+          );
+          const most = Math.max(gr ?? 0, gg ?? 0, gb ?? 0);
+          const least = Math.min(gr ?? 0, gg ?? 0, gb ?? 0);
+          if (most - least < 0.02) continue;
+          const spread = most - least;
+          let sixths: number;
+          if (most === gr) sixths = (((gg ?? 0) - (gb ?? 0)) / spread + 6) % 6;
+          else if (most === gg) sixths = ((gb ?? 0) - (gr ?? 0)) / spread + 2;
+          else sixths = ((gr ?? 0) - (gg ?? 0)) / spread + 4;
+          const degrees = sixths * 60;
+          // Made purer and lighter in linear light, a hue moves a few degrees
+          // as sRGB reads it, so an end may be passed by up to 10°; the
+          // arc stops at 318° so that the pinks land by the page's own 323°.
+          expect(degrees, `${hex} glows ${got}`).toBeGreaterThanOrEqual(175);
+          expect(degrees, `${hex} glows ${got}`).toBeLessThanOrEqual(335);
+          tried += 1;
+        }
+    expect(tried).toBeGreaterThan(150);
   });
 
   it('stops on text that is not a colour', () => {

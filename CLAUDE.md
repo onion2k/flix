@@ -76,7 +76,9 @@ commit of its own that says what it is for.
   stop. `dragging.ts` says, from a mouse's press and where it is now, whether that is a drag and where the strip is then scrolled. `colour.ts` says whether text is a colour the page may
   use (`#` and six lower-case hex digits, nothing else), and works out the
   colour a picture waits in from the pixels of a small copy of it, and the
-  colour a row glows in from that (`glowColour`: the same hue made purer and
+  colour a row glows in from that (`glowColour`: its hue taken into the arc
+  from the page's cyan to its pink, `GLOW_HUE_FROM` to `GLOW_HUE_TO`, 185° to
+  318°, at the nearer end if outside (`intoGlowArc`), made purer and
   given light to `GLOW_LEAST`, 0.4 of relative luminance, mixed toward white
   where its hue alone cannot weigh that, so the dark row title is 4.5:1 over
   it).
@@ -592,110 +594,111 @@ Every new thing is taken through each of these that it can reach.
 
 ## Gates
 
-| Gate                                | What it holds today                                       |
-| ----------------------------------- | --------------------------------------------------------- |
-| `npm run secrets`                   | nothing staged looks like a key                           |
-| `prettier --check .`                | one formatter decides every file it should                |
-| `npm run types`                     | no type error in `.astro` or `.ts`                        |
-| `npm run lint`                      | type-aware mistakes in `.ts`                              |
-| `tests/unit/tokens.test.ts`         | the five colours and every finish's, each said once,      |
-|                                     | and every foil token read by site.css                     |
-| `tests/unit/contrast.test.ts`       | listed pairs: text 7:1, edges and rings 3:1; the ink on   |
-|                                     | every colour of every tile, the ice's floor; the text,    |
-|                                     | a title, accent and page mark on every cloud and glow     |
-| `tests/unit/schema.test.ts`         | an entry and the rows file refused by path or name        |
-| `tests/unit/rows.test.ts`           | the page's model, best, finishes, the words, refusals     |
-| `tests/unit/catalogue-file.test.ts` | the real catalogue.json and its site files                |
-| `tests/unit/structure.test.ts`      | `src/catalogue` imports only `astro/zod`; no              |
-|                                     | global random anywhere in `src/`                          |
-| `tests/unit/colour.test.ts`         | the colour check: one spelling, nothing else passes;      |
-|                                     | a glow never lighter than `GLOW_LEAST`, purer than it was |
-| `tests/unit/paging.test.ts`         | the paging rule, a pixel of tolerance; `whollyIn`;        |
-|                                     | `trim`, every rest of every width 341 to 2600             |
-| `tests/unit/flipping.test.ts`       | every press from every state: flipped, focus              |
-| `tests/unit/playing.test.ts`        | which card plays or shines, mouse or none, hero's half    |
-| `tests/unit/shine.test.ts`          | the sheen's place and the tilt, clamped; at rest          |
-| `tests/unit/hero.test.ts`           | the start rule, every case; both buttons' words           |
-| `tests/unit/loop-address.test.ts`   | a loop's built address; a missing file, by entry          |
-| `tests/unit/moving.test.ts`         | where a move lands, the pad's direction, the repeat       |
-| `tests/unit/dragging.test.ts`       | the drag rule: threshold, direction, both ends            |
-| `tests/unit/today.test.ts`          | the day's index: day 0, steps, wraps, UTC, refusals       |
-| `tests/unit/fixture-used.test.ts`   | no spec takes `test` from `@playwright/test`              |
-| `tests/unit/prefixes.test.ts`       | every `user-select` beside its `-webkit-` twin            |
-| `tests/unit/today-inline.test.ts`   | the inline script equals the rule, many dates             |
-| `tests/unit/fitting.test.ts`        | needs words, fits touch, touchFirst stable, every row     |
-| `tests/unit/preview.test.ts`        | the preview sheet: order, size, each card's own copy      |
-| `tests/unit/webgpu.test.ts`         | the WebGPU verdict, every case; the words, the wait       |
-| `tests/unit/touch-first.test.ts`    | the touch-first script equals the rule; still on a        |
-|                                     | desk, with a mouse, without matchMedia; static text       |
-| `tests/unit/inline-script.test.ts`  | the policy's hash is the script file's, if listed         |
-| `tests/unit/favicon.test.ts`        | the icon's colours equal the tokens'                      |
-| `tests/unit/weight-judging.test.ts` | counts, both ways, the four budgets, card loops           |
-| `tests/unit/headers-build.test.ts`  | the `_headers` step: union, hashes, what stops it         |
-| `tests/e2e/page.spec.ts`            | the model drawn, labels, head, 404, footer, header,       |
-|                                     | the rows' links (one landmark, one link a row)            |
-| `tests/e2e/wordmark.spec.ts`        | the wordmark's arc from its pixels (ends 18% taller,      |
-|                                     | the foot one curve), script off; heard whole, its case    |
-| `tests/e2e/privacy.spec.ts`         | the privacy page: sections, links, 80-character line      |
-| `tests/e2e/rows.spec.ts`            | edge arrows, marks and words, ends; a phone's rows        |
-| `tests/e2e/arrows.spec.ts`          | at rest no card wholly in is under an arrow: presses      |
-|                                     | to each end and back, 341 to 2290 and in the bands,       |
-|                                     | the very start too, both motions; swipe                   |
-| `tests/e2e/drag.spec.ts`            | a mouse drag, nothing flipped; touch left alone           |
-| `tests/e2e/late.spec.ts`            | late cards: only those near showing fetched, down the     |
-|                                     | page and along a row; scroll, a strip moved, address,     |
-|                                     | Tab, print, no observer; no address in markup             |
-| `tests/e2e/keyboard.spec.ts`        | real Tab: order, ring, uncovered; 44px; arrows, Pause     |
-| `tests/e2e/moving.spec.ts`          | arrows through live controls; a stood-in pad, stepped     |
-| `tests/e2e/contrast.spec.ts`        | drawn text 7:1 (large 4.5:1), Tab rings and Pause 3:1;    |
-|                                     | every finish's words, front and back, on its tile as      |
-|                                     | drawn (darkest pixel), light anywhere, rest and full;     |
-|                                     | the Play edge and rings in a back 3:1                     |
-| `tests/e2e/motion.spec.ts`          | all motion in no-preference; loop and shine still         |
-| `tests/e2e/axe.spec.ts`             | axe, WCAG 2.0-2.2, best practice; flipped, playing        |
-| `tests/e2e/policy.spec.ts`          | the meta policy's script-src has no unsafe-*              |
-| `tests/e2e/header-policy.spec.ts`   | `_headers`: all hashes in; pages run under it, and        |
-|                                     | the hero and a card loop play under Permissions-Policy    |
-| `tests/e2e/today.spec.ts`           | the day's feature: four places, one picture fetched,      |
-|                                     | no module, UTC, script off, arrows, clean console         |
-| `tests/e2e/reflow.spec.ts`          | each side of every layout step, 320 to 1440, spaced;      |
-|                                     | at 320 and 339 a row scrolls and the page does not        |
-| `tests/e2e/phone.spec.ts`           | a phone: never stacks at any width or text size, whole    |
-|                                     | 16 by 9 pictures, the sheet, no touch arrows              |
-| `tests/e2e/nojs.spec.ts`            | whole with script off: a card one link, no flip           |
-| `tests/e2e/preview.spec.ts`         | blur-up: each waiting frame its own picture's copy, one   |
-|                                     | sheet asked for; none plain, failed or with script off;   |
-|                                     | its frame's size, as the picture is, on a phone           |
-| `tests/e2e/ground.spec.ts`          | the deep space ground: drawn with script on the home      |
-|                                     | page only, each row's glow as written, a bad one unset;   |
-|                                     | titles 4.5:1, accent and mark 3:1 over its lightest       |
-|                                     | pixel; only large words on it, header and footer plain;   |
-|                                     | none forced or script off; moves by scroll alone          |
-| `tests/e2e/waiting.spec.ts`         | waiting frames: colour, arrival, ease, bad colour         |
-| `tests/e2e/flip.spec.ts`            | the flip and back, one at a time, tree, one size          |
-| `tests/e2e/playing.spec.ts`         | the pointed card plays, stepped; Pause; when not          |
-| `tests/e2e/shine.spec.ts`           | each finish's tile, rest and mouse, forced colours;       |
-|                                     | nothing over a picture (its pixels the same); the         |
-|                                     | sheen and tilt under a mouse; touch: one card in focus;   |
-|                                     | the ice's lit shards; no sparkle layer or file; a         |
-|                                     | phone's sheet pink; the ice texture sent once; one        |
-|                                     | border                                                    |
-| `tests/e2e/hero.spec.ts`            | the moving hero, each feature day: load, Pause, off       |
-| `tests/e2e/lights.spec.ts`          | a hovered or focused card dims its row's pictures, no     |
-|                                     | tile; a tap does not                                      |
-| `tests/e2e/origin.spec.ts`          | own origin only, clean console, a loop; nothing stored    |
-| `tests/e2e/windows.spec.ts`         | outside links: target, rel, name, icon; one new page      |
-| `tests/e2e/webgpu.spec.ts`          | no WebGPU: the line on exactly the eight, front, back,    |
-|                                     | sheet, the panel by day; none with an adapter, a slow     |
-|                                     | answer (stepped) or script off; asked once, after load    |
-| `tests/e2e/needs.spec.ts`           | needs words on backs, sheet, panel; touch: front lines,   |
-|                                     | touch-first order, also with the module blocked; desk,    |
-|                                     | a phone with a mouse and script off keep the order        |
-| `tests/look/look.spec.ts`           | twenty-five pictures of the built site, as written        |
-| `tests/gates/weight.spec.ts`        | requests and bytes by kind, 1440 (three days), 390;       |
-|                                     | hero and card loops apart, each to its own budget         |
-| `scripts/links.mjs`                 | no card's address is gone (network; not in check)         |
-| `scripts/headers.mjs`               | a live address sends the whole policy (not in check)      |
+| Gate                                | What it holds today                                        |
+| ----------------------------------- | ---------------------------------------------------------- |
+| `npm run secrets`                   | nothing staged looks like a key                            |
+| `prettier --check .`                | one formatter decides every file it should                 |
+| `npm run types`                     | no type error in `.astro` or `.ts`                         |
+| `npm run lint`                      | type-aware mistakes in `.ts`                               |
+| `tests/unit/tokens.test.ts`         | the five colours and every finish's, each said once,       |
+|                                     | and every foil token read by site.css                      |
+| `tests/unit/contrast.test.ts`       | listed pairs: text 7:1, edges and rings 3:1; the ink on    |
+|                                     | every colour of every tile, the ice's floor; the text,     |
+|                                     | a title, accent and page mark on every cloud and glow      |
+| `tests/unit/schema.test.ts`         | an entry and the rows file refused by path or name         |
+| `tests/unit/rows.test.ts`           | the page's model, best, finishes, the words, refusals      |
+| `tests/unit/catalogue-file.test.ts` | the real catalogue.json and its site files                 |
+| `tests/unit/structure.test.ts`      | `src/catalogue` imports only `astro/zod`; no               |
+|                                     | global random anywhere in `src/`                           |
+| `tests/unit/colour.test.ts`         | the colour check: one spelling, nothing else passes;       |
+|                                     | a glow never lighter than `GLOW_LEAST`, purer than it was, |
+|                                     | its hue in the arc from cyan to pink                       |
+| `tests/unit/paging.test.ts`         | the paging rule, a pixel of tolerance; `whollyIn`;         |
+|                                     | `trim`, every rest of every width 341 to 2600              |
+| `tests/unit/flipping.test.ts`       | every press from every state: flipped, focus               |
+| `tests/unit/playing.test.ts`        | which card plays or shines, mouse or none, hero's half     |
+| `tests/unit/shine.test.ts`          | the sheen's place and the tilt, clamped; at rest           |
+| `tests/unit/hero.test.ts`           | the start rule, every case; both buttons' words            |
+| `tests/unit/loop-address.test.ts`   | a loop's built address; a missing file, by entry           |
+| `tests/unit/moving.test.ts`         | where a move lands, the pad's direction, the repeat        |
+| `tests/unit/dragging.test.ts`       | the drag rule: threshold, direction, both ends             |
+| `tests/unit/today.test.ts`          | the day's index: day 0, steps, wraps, UTC, refusals        |
+| `tests/unit/fixture-used.test.ts`   | no spec takes `test` from `@playwright/test`               |
+| `tests/unit/prefixes.test.ts`       | every `user-select` beside its `-webkit-` twin             |
+| `tests/unit/today-inline.test.ts`   | the inline script equals the rule, many dates              |
+| `tests/unit/fitting.test.ts`        | needs words, fits touch, touchFirst stable, every row      |
+| `tests/unit/preview.test.ts`        | the preview sheet: order, size, each card's own copy       |
+| `tests/unit/webgpu.test.ts`         | the WebGPU verdict, every case; the words, the wait        |
+| `tests/unit/touch-first.test.ts`    | the touch-first script equals the rule; still on a         |
+|                                     | desk, with a mouse, without matchMedia; static text        |
+| `tests/unit/inline-script.test.ts`  | the policy's hash is the script file's, if listed          |
+| `tests/unit/favicon.test.ts`        | the icon's colours equal the tokens'                       |
+| `tests/unit/weight-judging.test.ts` | counts, both ways, the four budgets, card loops            |
+| `tests/unit/headers-build.test.ts`  | the `_headers` step: union, hashes, what stops it          |
+| `tests/e2e/page.spec.ts`            | the model drawn, labels, head, 404, footer, header,        |
+|                                     | the rows' links (one landmark, one link a row)             |
+| `tests/e2e/wordmark.spec.ts`        | the wordmark's arc from its pixels (ends 18% taller,       |
+|                                     | the foot one curve), script off; heard whole, its case     |
+| `tests/e2e/privacy.spec.ts`         | the privacy page: sections, links, 80-character line       |
+| `tests/e2e/rows.spec.ts`            | edge arrows, marks and words, ends; a phone's rows         |
+| `tests/e2e/arrows.spec.ts`          | at rest no card wholly in is under an arrow: presses       |
+|                                     | to each end and back, 341 to 2290 and in the bands,        |
+|                                     | the very start too, both motions; swipe                    |
+| `tests/e2e/drag.spec.ts`            | a mouse drag, nothing flipped; touch left alone            |
+| `tests/e2e/late.spec.ts`            | late cards: only those near showing fetched, down the      |
+|                                     | page and along a row; scroll, a strip moved, address,      |
+|                                     | Tab, print, no observer; no address in markup              |
+| `tests/e2e/keyboard.spec.ts`        | real Tab: order, ring, uncovered; 44px; arrows, Pause      |
+| `tests/e2e/moving.spec.ts`          | arrows through live controls; a stood-in pad, stepped      |
+| `tests/e2e/contrast.spec.ts`        | drawn text 7:1 (large 4.5:1), Tab rings and Pause 3:1;     |
+|                                     | every finish's words, front and back, on its tile as       |
+|                                     | drawn (darkest pixel), light anywhere, rest and full;      |
+|                                     | the Play edge and rings in a back 3:1                      |
+| `tests/e2e/motion.spec.ts`          | all motion in no-preference; loop and shine still          |
+| `tests/e2e/axe.spec.ts`             | axe, WCAG 2.0-2.2, best practice; flipped, playing         |
+| `tests/e2e/policy.spec.ts`          | the meta policy's script-src has no unsafe-*               |
+| `tests/e2e/header-policy.spec.ts`   | `_headers`: all hashes in; pages run under it, and         |
+|                                     | the hero and a card loop play under Permissions-Policy     |
+| `tests/e2e/today.spec.ts`           | the day's feature: four places, one picture fetched,       |
+|                                     | no module, UTC, script off, arrows, clean console          |
+| `tests/e2e/reflow.spec.ts`          | each side of every layout step, 320 to 1440, spaced;       |
+|                                     | at 320 and 339 a row scrolls and the page does not         |
+| `tests/e2e/phone.spec.ts`           | a phone: never stacks at any width or text size, whole     |
+|                                     | 16 by 9 pictures, the sheet, no touch arrows               |
+| `tests/e2e/nojs.spec.ts`            | whole with script off: a card one link, no flip            |
+| `tests/e2e/preview.spec.ts`         | blur-up: each waiting frame its own picture's copy, one    |
+|                                     | sheet asked for; none plain, failed or with script off;    |
+|                                     | its frame's size, as the picture is, on a phone            |
+| `tests/e2e/ground.spec.ts`          | the deep space ground: drawn with script on the home       |
+|                                     | page only, each row's glow as written, a bad one unset;    |
+|                                     | titles 4.5:1, accent and mark 3:1 over its lightest        |
+|                                     | pixel; only large words on it, header and footer plain;    |
+|                                     | none forced or script off; moves by scroll alone           |
+| `tests/e2e/waiting.spec.ts`         | waiting frames: colour, arrival, ease, bad colour          |
+| `tests/e2e/flip.spec.ts`            | the flip and back, one at a time, tree, one size           |
+| `tests/e2e/playing.spec.ts`         | the pointed card plays, stepped; Pause; when not           |
+| `tests/e2e/shine.spec.ts`           | each finish's tile, rest and mouse, forced colours;        |
+|                                     | nothing over a picture (its pixels the same); the          |
+|                                     | sheen and tilt under a mouse; touch: one card in focus;    |
+|                                     | the ice's lit shards; no sparkle layer or file; a          |
+|                                     | phone's sheet pink; the ice texture sent once; one         |
+|                                     | border                                                     |
+| `tests/e2e/hero.spec.ts`            | the moving hero, each feature day: load, Pause, off        |
+| `tests/e2e/lights.spec.ts`          | a hovered or focused card dims its row's pictures, no      |
+|                                     | tile; a tap does not                                       |
+| `tests/e2e/origin.spec.ts`          | own origin only, clean console, a loop; nothing stored     |
+| `tests/e2e/windows.spec.ts`         | outside links: target, rel, name, icon; one new page       |
+| `tests/e2e/webgpu.spec.ts`          | no WebGPU: the line on exactly the eight, front, back,     |
+|                                     | sheet, the panel by day; none with an adapter, a slow      |
+|                                     | answer (stepped) or script off; asked once, after load     |
+| `tests/e2e/needs.spec.ts`           | needs words on backs, sheet, panel; touch: front lines,    |
+|                                     | touch-first order, also with the module blocked; desk,     |
+|                                     | a phone with a mouse and script off keep the order         |
+| `tests/look/look.spec.ts`           | twenty-five pictures of the built site, as written         |
+| `tests/gates/weight.spec.ts`        | requests and bytes by kind, 1440 (three days), 390;        |
+|                                     | hero and card loops apart, each to its own budget          |
+| `scripts/links.mjs`                 | no card's address is gone (network; not in check)          |
+| `scripts/headers.mjs`               | a live address sends the whole policy (not in check)       |
 
 Where the figures are kept, never here. The look's baselines are the
 pictures in `tests/look/baselines/` and its tolerance and the wobble
@@ -879,7 +882,10 @@ The nine points of the definition of done, as this project has them.
   7.2:1, the least, and a mix of colours in the tile that is darker than a
   token (a new layer) would be seen only by this measure. The ice is paler
   than the owner's mock (base `#c4cfdb` under an 80% overlay, not `#a9b5c3`
-  under 72%), which the ink at 7:1 on a black shard needed. A phone's sheet
+  under 72%), which the ink at 7:1 on a black shard needed; it is a lilac of
+  the same weight since 2026-12-18 (`#d4c8ec`), when the owner had the cool
+  greys of the ice and the reverse warmed to the pink page (the reverse is a
+  pink pearl, its rainbow's mint and sky a blush and a lilac). A phone's sheet
   is pink and its colours are held by the one spec above, not by a picture.
   A card flipped while it is the one in focus is untested.
 - **The cards were seen in Chromium alone.** A real phone, a real touch

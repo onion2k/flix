@@ -1039,8 +1039,8 @@ test.describe('every finish is a tile of its own', () => {
     holo: 'rgb(207, 213, 222)',
     gold: 'rgb(216, 171, 66)',
     galaxy: 'rgb(170, 166, 226)',
-    ice: 'rgb(196, 207, 219)',
-    reverse: 'rgb(201, 206, 214)',
+    ice: 'rgb(212, 200, 236)',
+    reverse: 'rgb(226, 198, 218)',
   };
 
   interface Drawn {
@@ -1132,7 +1132,7 @@ test.describe('every finish is a tile of its own', () => {
         case 'reverse':
           expect(count(/repeating-linear-gradient/g), name).toBe(2);
           expect(count(/(?<!repeating-)linear-gradient/g), name).toBe(1);
-          expect(card.image, name).toContain('rgb(174, 182, 193)');
+          expect(card.image, name).toContain('rgb(207, 169, 196)');
           break;
         default:
           throw new Error(`${name} has no known finish`);

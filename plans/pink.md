@@ -107,3 +107,9 @@ chose A.
 - [x] The feature's panel is the page's pink with its ink, no sticker; its
       title a dark chrome, the ink and a deep violet band (`#3d1275`, 5.4:1 on
       the pink), on a cyan shadow (the owner: "make the hero card pink too").
+- [x] After a review of the palette: the reverse finish is a pink pearl (its
+      greys pinks, its mint and sky a blush and a lilac) and the ice a lilac
+      frost, each of the weight it had, where they were cool silver-blue on
+      the pink; and a row's glow keeps its hue only inside the arc from the
+      cyan to the pink (185° to 318°), an orange or red going to the pink and
+      a green to the cyan (`intoGlowArc`).
