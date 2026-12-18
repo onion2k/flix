@@ -3,14 +3,16 @@
 // aria-current="location", which the stylesheet draws and a screen reader
 // says. It reads the rows' places at most once a frame, on scroll and resize,
 // and moves the bar along to the link where the bar is one line too narrow to
-// show every one (a phone's), without moving the page. It also says the bar's
-// height, for the page's scroll padding. With script off the bar
+// show every one (a phone's), without moving the page. The links are in the
+// header, which is what stays at the top, so its place is the bar's, and it
+// also says the header's height, for the page's scroll padding. With script off the bar
 // still lists and links every row; none is underlined.
 
 import { currentRow } from '../catalogue/jumping';
 
 const bar = document.querySelector<HTMLElement>('nav.jump');
 const list = bar?.querySelector<HTMLElement>('ul') ?? null;
+const header = bar?.closest<HTMLElement>('.site-header') ?? bar;
 const links = [...(bar?.querySelectorAll<HTMLAnchorElement>('a') ?? [])];
 const rows = links.map((link) =>
   document.getElementById(decodeURIComponent(link.hash.slice(1))),
@@ -21,8 +23,8 @@ let asked = false;
 
 function mark(): void {
   asked = false;
-  if (bar === null) return;
-  const place = bar.getBoundingClientRect();
+  if (header === null) return;
+  const place = header.getBoundingClientRect();
   // A row jumped to stops its scroll margin below the bar, so the margin is
   // counted as the row's own.
   const tops = rows.map((row) =>
@@ -69,15 +71,15 @@ function ask(): void {
   requestAnimationFrame(mark);
 }
 
-if (bar !== null && links.length > 0) {
+if (bar !== null && header !== null && links.length > 0) {
   // What is scrolled to stops below the bar, however many lines its links
   // wrap to; without script the stylesheet's one line stands in.
   new ResizeObserver(() => {
     document.documentElement.style.setProperty(
       '--jump-height',
-      `${String(bar.offsetHeight)}px`,
+      `${String(header.offsetHeight)}px`,
     );
-  }).observe(bar);
+  }).observe(header);
   bar.addEventListener('focusin', (event) => {
     if (event.target instanceof HTMLAnchorElement) bringIn(event.target);
   });

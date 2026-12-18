@@ -92,7 +92,7 @@ describe('buildPage', () => {
     expect(buildPage(entries, config).feature.id).toBe('beta');
   });
 
-  it('gives a card with an address its link, its name and "Play now"', () => {
+  it('gives a card with an address its link, its name and its kind alone as its label', () => {
     const card = buildPage(entries, config).rows[0]?.cards[1];
     expect(card).toEqual({
       id: 'alpha',
@@ -101,7 +101,7 @@ describe('buildPage', () => {
       description: 'About alpha.',
       picture: { src: '/alpha.png' },
       pictureAlt: 'A picture of alpha.',
-      label: 'Game · Play now',
+      label: 'Game',
       best: false,
       finish: 'reverse',
       aboutName: 'About Title of alpha',
@@ -238,9 +238,9 @@ describe('buildPage', () => {
       best: ['bench'],
       rows: [{ id: 'tools', title: 'Tools', sites: ['use', 'bench'] }],
     });
-    expect(page.feature.label).toBe('Tool · Play now');
+    expect(page.feature.label).toBe('Tool');
     expect(page.rows[0]?.cards.map((card) => card.label)).toEqual([
-      'Tool · Play now',
+      'Tool',
       'Tool · Top pick',
     ]);
     const unpicked = buildPage(tools, {
@@ -498,7 +498,7 @@ describe('buildPage, with a list of the best', () => {
     );
     expect(byId.get('alpha')?.label).toBe('Game · Top pick');
     expect(byId.get('delta')?.label).toBe('Toy · Top pick');
-    expect(byId.get('beta')?.label).toBe('Game · Play now');
+    expect(byId.get('beta')?.label).toBe('Game');
     expect(byId.get('gamma')?.label).toBe('Game · In the workshop');
   });
 
@@ -510,7 +510,7 @@ describe('buildPage, with a list of the best', () => {
     });
     for (const card of page.candidates) {
       expect(card.best, card.id).toBe(false);
-      expect(card.label, card.id).toBe('Game · Play now');
+      expect(card.label, card.id).toBe('Game');
     }
     expect(page.rows[0]?.cards.map((card) => card.best)).toEqual([true, true]);
   });

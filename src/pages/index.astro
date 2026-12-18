@@ -48,8 +48,8 @@ if (page.notListed.length > 0) {
   home
   card={{ picture: page.feature.picture, alt: page.feature.pictureAlt }}
 >
+  <RowNav slot="nav" rows={page.rows} />
   <Feature cards={page.candidates} />
-  <RowNav rows={page.rows} />
   {page.rows.map((row, at) => (
     <Row row={row} at={at} />
   ))}

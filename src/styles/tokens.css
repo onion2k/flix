@@ -39,17 +39,17 @@
      so that it is told from the button's own ink. Decoration only. */
   --color-button-shadow: var(--color-page-mark);
   /* The home page's ground (the owner, 2026-12-06; hot pink since 2026-12-18):
-     soft clouds of pink and lilac over the pink page and each row's own
-     light glow (the stars and the halftone dots of the 90s look went on
-     2026-12-18). Only large words sit on it, the row titles: the header and
+     one even pink that lifts a little in the middle of the window, and each
+     row's own light glow, faint (the clouds of pink, magenta, orchid and
+     violet, the stars and the halftone dots went on 2026-12-18, for a calmer
+     page). Only large words sit on it, the row titles: the header and
      the footer keep the plain ground. Each cloud is light enough that the
      dark ink is 4.5:1 on it as large text, and the accent and a page mark
      3:1 (tests/unit/contrast.test.ts), and nothing is laid over them that
      could make them darker. */
-  --color-space-pink: #ff5ab8;
-  --color-space-magenta: #e84aa8;
-  --color-space-orchid: #ffa8e0;
-  --color-space-violet: #c99bff;
+  --color-space-lift: #ff7acb;
+  /* How much of a row's glow shows over the pink. */
+  --share-row-glow: 35%;
   /* A cloud or a glow is its whole colour out to its core and gone by its
      fade, as shares of its reach (made bolder for the owner, 2026-12-06). */
   --share-space-core: 12%;
@@ -91,7 +91,9 @@
   --size-feature-title: 4.5rem;
   --size-feature-title-phone: 3rem;
   --size-row-title: 2.25rem;
-  --size-card-title: 1.75rem;
+  --size-card-title: 1.6rem;
+  /* A front's label, quieter than its title (the owner, 2026-12-18). */
+  --size-card-label: 0.875rem;
   /* A section of the privacy page: between a card's title and a row's. */
   --size-section-title: 2rem;
   /* The longest line of prose, about 75 characters, under WCAG 1.4.8's 80. */
@@ -99,8 +101,10 @@
   --gutter: 3rem;
   --gutter-phone: 1rem;
 
-  --size-mark: 2.5rem;
-  --size-mark-phone: 2rem;
+  --size-mark: 1.9rem;
+  --size-mark-phone: 1.5rem;
+  /* The site's name at the start of the footer. */
+  --size-footer-mark: 1.4rem;
   /* How much taller the wordmark's end letters stand than its middle ones, as
      a share of a capital's height: the depth of its arc (the owner's choice of
      2026-11-25, from mocks at 18% and 30%). */
@@ -157,8 +161,8 @@
   --height-hero: 72vh;
   --height-hero-max: 42rem;
   --width-hero-panel: 38.5rem;
-  /* How far up from the band's foot the hero's picture fades out. */
-  --height-hero-fade: 9rem;
+  /* How far the hero's panel hangs below its picture's foot, at a desk. */
+  --size-hero-hang: 3rem;
 
   /* A row's edge arrows (the row's Previous and Next): how wide one is, which
      is at least a target, and how large its chevron is; and its page marks:

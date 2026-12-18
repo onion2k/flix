@@ -48,15 +48,16 @@ export function readRows(): RowsFile {
   };
 }
 
-/** The nine label lines the model can make: three kinds, three states. */
+/** The nine label lines the model can make: three kinds, each alone (one to
+ *  play), in the workshop or a top pick. */
 export const LABELS = [
-  'Game · Play now',
+  'Game',
   'Game · In the workshop',
   'Game · Top pick',
-  'Toy · Play now',
+  'Toy',
   'Toy · In the workshop',
   'Toy · Top pick',
-  'Tool · Play now',
+  'Tool',
   'Tool · In the workshop',
   'Tool · Top pick',
 ];

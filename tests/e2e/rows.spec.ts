@@ -623,7 +623,7 @@ test.describe('where a row has three stops or more', () => {
     await ready(page);
   });
 
-  test('the arrows cover the cards’ pictures, as tall as them and aligned, at the window’s edges', async ({
+  test('the arrows are round, centred on the cards’ pictures, at the window’s edges', async ({
     page,
   }) => {
     const first = catalogue.rows[0];
@@ -644,9 +644,17 @@ test.describe('where a row has three stops or more', () => {
     for (const which of [previous, next]) {
       const box = await which(page, first.id).boundingBox();
       expect(box).not.toBeNull();
-      expect(box?.y ?? 0).toBeCloseTo(picture?.y ?? -1, 0);
-      expect(box?.height ?? 0).toBeCloseTo(picture?.height ?? -1, 0);
+      expect((box?.y ?? 0) + (box?.height ?? 0) / 2).toBeCloseTo(
+        (picture?.y ?? -1) + (picture?.height ?? 0) / 2,
+        0,
+      );
+      expect(box?.height ?? 0).toBeCloseTo(box?.width ?? -1, 0);
       expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+      expect(
+        await which(page, first.id).evaluate(
+          (el) => getComputedStyle(el).borderRadius,
+        ),
+      ).toBe('50%');
     }
     const before = await previous(page, first.id).boundingBox();
     const after = await next(page, first.id).boundingBox();

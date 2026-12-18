@@ -44,12 +44,7 @@ function ratio(foreground: string, background: string): number {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
-const SPACE = [
-  '--color-space-pink',
-  '--color-space-magenta',
-  '--color-space-orchid',
-  '--color-space-violet',
-];
+const SPACE = ['--color-space-lift'];
 
 // [foreground token, background token, where the site draws it]
 const TEXT: [string, string, string][] = [
@@ -117,6 +112,9 @@ const EDGES: [string, string, string][] = [
     'a page mark that is not the current',
   ],
   ...SPACE.flatMap((cloud): [string, string, string][] => [
+    // Since the clouds went (2026-12-18) the ground is light enough for small
+    // words as well, though only the row titles sit on it.
+    ['--color-text', cloud, 'words over the home page’s ground'],
     ['--color-page-mark', cloud, 'a page mark over a cloud'],
     ['--color-accent', cloud, 'a ring, the current mark over a cloud'],
   ]),
@@ -219,13 +217,6 @@ describe('contrast from the tokens', () => {
     expect(ratio(resolve('--color-text'), glow)).toBeGreaterThanOrEqual(4.5);
     expect(ratio(resolve('--color-page-mark'), glow)).toBeGreaterThanOrEqual(3);
     expect(ratio(resolve('--color-accent'), glow)).toBeGreaterThanOrEqual(3);
-  });
-
-  it('a cloud is too dark for small words, which is why none sit on one', () => {
-    const least = Math.min(
-      ...SPACE.map((cloud) => ratio(resolve('--color-text'), resolve(cloud))),
-    );
-    expect(least).toBeLessThan(7);
   });
 
   for (const colour of TILE_COLOURS) {

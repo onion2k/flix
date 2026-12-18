@@ -12,7 +12,7 @@ from commit `d955f12`, when only the scaffold existed; each part of
 it on, on 2026-11-23, `plans/foils.md` on 2026-11-24, and the painted
 covers, the late cards, the deep space ground and the whole 16 by 9 pictures
 on 2026-12-06, and the hot pink look (`plans/pink.md`, then without its 90s
-details, `plans/clean.md`) on 2026-12-18. How work is done is the
+details, `plans/clean.md`, then polished, `plans/polish.md`) on 2026-12-18. How work is done is the
 guardrails kit's: this project carries no copy of it, and is held to
 `~/projects/guardrails/GUARDRAILS.md` and, as a website, to
 `~/.claude/rules/websites.md`. The bar is WCAG 2.2 AAA, less 3.1.3 to
@@ -127,7 +127,9 @@ commit of its own that says what it is for.
   or two), one in no row and a best one (it is holo already). A card's words are said
   there: `aboutName` ("About <title>"), `closeName` ("Close <title>"),
   `linkText`/`linkName`, and a best card's label "<Kind> · Top pick"
-  (`BEST_WORDS`) where another's says Play now or In the workshop. Nothing
+  (`BEST_WORDS`) where an unlinked one's says "<Kind> · In the workshop" and
+  any other's its kind alone (the owner, 2026-12-18: "Play now" on nearly
+  every card was noise). Nothing
   in `src/` calls the language's global random: the page has no chance.
 - `src/build/` is build-time code that is not the thing: `picture-colour.ts`
   makes that small copy with `sharp` (Node, so not in `src/catalogue/`)
@@ -149,7 +151,9 @@ commit of its own that says what it is for.
   Astro where each is and which of the catalogue's schemas it must meet.
 - `src/layouts/`, `src/pages/`, `src/components/` and `src/scripts/` are
   **the page**. They draw what the catalogue returns and work nothing
-  out. `Base.astro` is the head, skip link and header (the wordmark alone);
+  out. `Base.astro` is the head, skip link and header, one slim bar that
+  stays at the top of the window on every page (`position: sticky`, a
+  hairline under it): the wordmark, and what a page gives in its `nav` slot;
   `Wordmark.astro` is the word in it, on an arc (the owner's, 2026-11-25,
   after Netflix's mark): its eight letters drawn one by one and hidden from
   the tree, beside the word whole and in its own case for a screen reader;
@@ -157,18 +161,19 @@ commit of its own that says what it is for.
   (`sibling-index()`) so the ends stand `--share-mark-arc` (18%) taller, and
   cuts the foot to an ellipse, inside an `@supports` (a browser without
   `text-box`, `sibling-index()` or `abs()` draws the word straight);
-  `Footer.astro` (drawn by `Base` on every page: Privacy, the licences,
-  Source); `OutsideLink.astro` and `NewWindowIcon.astro` draw a link that
-  leaves the site (words: `NEW_WINDOW`, `rows.ts`); `RowNav.astro` lists the rows by name under the feature, each a link to its
-  row's anchor (the page's one navigation landmark, named Rows), as a slim
-  bar that stays at the top of the window (`position: sticky`; its links wrap
-  at a desk and are one line swiped along on a phone), the row the reader is
+  `Footer.astro` (drawn by `Base` on every page: the site's name in the
+  wordmark's face, `p.footer-mark`, then Privacy, the licences, Source); `OutsideLink.astro` and `NewWindowIcon.astro` draw a link that
+  leaves the site (words: `NEW_WINDOW`, `rows.ts`); `RowNav.astro` lists the rows by name in the header's `nav` slot, beside the
+  wordmark, each a link to its row's anchor (the page's one navigation
+  landmark, named Rows), one line at every width, swiped along where the links
+  do not all fit (wrapped, they made the header three lines tall at 700px), the row the reader is
   in marked `aria-current="location"` and underlined by `src/scripts/jump.ts`
-  from `currentRow` (`src/catalogue/jumping.ts`: none until the bar is stuck,
-  then the last row whose top, less its scroll margin, is at the bar's foot,
-  the last at the page's foot), which also brings that link, and one Tab
-  reaches, wholly into a phone's bar, and sets `--jump-height` so that the
-  page's `scroll-padding-top` keeps what is scrolled to below the bar;
+  from `currentRow` (`src/catalogue/jumping.ts`: none until the header is
+  stuck, then the last row whose top, less its scroll margin, is at the
+  header's foot, the last at the page's foot), which also brings that link,
+  and one Tab reaches, wholly into the bar, and sets `--jump-height` to the
+  header's height so that the page's `scroll-padding-top` keeps what is
+  scrolled to below it (a page without the bar has the stylesheet's one line);
   `index.astro`, `404.astro` and `privacy.astro` are the pages, `Feature`, `Row` and
   `Card` the parts, `robots.txt.ts` and `sitemap.xml.ts` the endpoints.
   `src/scripts/rows.ts` works each row's edge arrows (its Previous and Next,
@@ -180,9 +185,10 @@ commit of its own that says what it is for.
   `--card-trim` on the row from `trim` whenever the strip's size changes
   (`.card`'s width and the arrows' fallback height read it), and marks the row
   `data-arrows` once it has, which is what hides the strip's scrollbar and
-  what specs wait on to know script has run. The arrows take the top and
-  height of the row's first picture by anchor positioning (`--row-frame`),
-  16 by 9 where a browser cannot. **A strip rests on a card's start**
+  what specs wait on to know script has run. The arrows are round buttons
+  (since 2026-12-18; slabs as tall as the pictures before), as wide as an
+  arrow is drawn, centred on the row's first picture by anchor positioning
+  (`--row-frame`), on a 16 by 9 where a browser cannot. **A strip rests on a card's start**
   however it is moved, with motion or without: `.strip` in `site.css` snaps
   `mandatory`, and its scroll padding is the gutter or an arrow's width
   (`--size-arrow-width`, never less than `--size-target`), whichever is
@@ -219,19 +225,20 @@ commit of its own that says what it is for.
   `hero`, `playing`, `shine`, `webgpu` and `jump`. **The deep space ground** (the owner's,
   2026-12-06, from the mocks in `plans/ground-look/`): on the home page, once
   script has run (`body:has(.row[data-arrows])`), `site.css` draws behind
-  everything five clouds of colour (`--color-space-*`, `body::before`), fixed
-  to the window (its stars and halftone dots went with the 90s look on
-  2026-12-18); and each row glows behind
+  everything one even pink that lifts a little in the middle
+  (`--color-space-lift`, `body::before`), fixed to the window (its five clouds
+  went for a calmer page, and its stars and halftone dots with the 90s look,
+  all on 2026-12-18); and each row glows faintly (`--share-row-glow`) behind
   its cards (`.row::before`) in the colours of its first three covers, which
   `Row.astro` writes as `data-glow` (`pictureColour`, then `glowColour`) and
   `src/scripts/ground.ts` checks with `asColour` and sets as `--glow-1` to
-  `--glow-3` through the CSSOM. Nothing is added, blended or filtered: clouds
-  and glows are laid one over another, so no pixel of the ground is lighter
-  than the lightest cloud. **Only large words sit on it,** the row titles:
-  every cloud and glow keeps large text 4.5:1 and the accent and a page mark
-  3:1, which is brighter than small words allow (made bolder at the owner's
-  asking the same day), so the header and the footer keep the plain ground
-  on every page. It moves only with the reader's scroll
+  `--glow-3` through the CSSOM. Nothing is added, blended or filtered: the
+  glows are laid over the pink, so no pixel of the ground is darker than the
+  pink. **Only large words sit on it,** the row titles: every colour of it
+  keeps large text 4.5:1 and the accent and a page mark 3:1, and since the
+  clouds went the pink and its lift are 7:1 for small words too
+  (`contrast.test.ts`), though none sit there; the header and the footer
+  keep the plain ground on every page. It moves only with the reader's scroll
   (`animation-timeline: scroll()`, inside the no-preference block; the
   timeline is in a rule of its own, under a selector of its own, because the
   minifier folds it into the `animation` shorthand, which no browser then
@@ -356,7 +363,10 @@ hover)` query, so a tap leaves nothing stuck) and, where nothing hovers, on
   `--height-hero-max`) with its picture filling it (`sizes` is `100vw`,
   quality 40, said once in `Feature.astro`), its words on a solid panel at the
   lower left and the Pause button at the lower right (`FeatureWords.astro`),
-  on one grid; below 64rem the picture is above the panel. Once the window's
+  on one grid; the picture ends on a crisp edge at the panel's foot, and from
+  64rem the panel hangs below it by `--size-hero-hang` (the owner,
+  2026-12-18: the fade into the pink read as haze); below 64rem the picture
+  is above the panel. Once the window's
   `load` event has come, `hero.ts` makes one `<video>` (muted, looping,
   `playsinline`, the still its poster) from the day's section's
   `data-hero-loop` and plays it; a hidden candidate's is never read. Pause
@@ -930,9 +940,10 @@ The nine points of the definition of done, as this project has them.
 - **The rows' bar is seen in Chromium alone.** That it stays at the top
   (`position: sticky`) and keeps what is jumped to or focused below it is
   held in Chromium; a phone's address bar hiding on a scroll, and a screen
-  reader hearing `aria-current`, are not tried. A phone with a mouse and no
-  sideways wheel reaches the bar's later links by Tab or as the rows go by,
-  and not by the wheel.
+  reader hearing `aria-current`, are not tried. Where the bar's links do not
+  all fit (below about 1100px), a mouse with no sideways wheel reaches the
+  later ones by Tab or as the rows go by, and not by the wheel or a drag
+  (`drag.ts` drags the strips alone).
 - **A phone's row shows one card and most of the next** (the owner asked,
   2026-12-06, that no cover be cropped and every picture be one height; the
   card's width, 60vw since 2026-12-18 and 56vw before, is Claude's choice to
@@ -1047,8 +1058,10 @@ What `/ooer-design:polish` or a reader may question, kept on purpose.
   the page's five inside them, so they are drawn dark as the whole page was,
   and a card's tile takes the sticker ground as its ink. A sticker that is a
   control on the page is ringed in the dark. The rows' links are plain words
-  on the pink. The home page's clouds are lighter pinks and a violet, and each
-  row glows light. Tried and taken out the same day: pennants and a Memphis
+  in the header beside the wordmark. The home page's ground is one even pink,
+  and each row glows faintly. Polished the same day (`plans/polish.md`): one
+  sticky header, a crisp hero edge, no clouds, quieter card labels, round
+  arrows, the name in the footer. Tried and taken out the same day: pennants and a Memphis
   cluster in the header, a chrome wordmark and a chrome hero title, a striped
   bar before each row title, a synthwave sun and grid floor, a plum-black
   page, and the 90s details (cyan, yellow, white and violet pop colours in

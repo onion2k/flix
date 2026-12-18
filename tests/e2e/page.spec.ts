@@ -215,7 +215,7 @@ test('each card says one of the nine labels, and is a link only where it can be 
     const links = card.getByRole('link');
     // A top pick's label says it shines in place of whether it can be played,
     // and every top pick of the catalogue can be.
-    if (label.endsWith('Play now') || label.endsWith('Top pick')) {
+    if (!label.endsWith('In the workshop')) {
       playable += 1;
       await expect(links).toHaveCount(1);
       await expect(links).toHaveAccessibleName(
@@ -336,7 +336,7 @@ for (const { name, path, home } of [
   { name: 'the privacy page', path: '/privacy/', home: false },
 ]) {
   for (const width of [1440, 390]) {
-    test(`${name} at ${width}px has a header that is the wordmark alone`, async ({
+    test(`${name} at ${width}px has a header of the wordmark, and on the home page the rows' links`, async ({
       page,
     }) => {
       await page.setViewportSize({ width, height: 900 });
@@ -345,28 +345,28 @@ for (const { name, path, home } of [
       await expect(header).toHaveCount(1);
       // The word is drawn letter by letter and heard whole (wordmark.spec.ts).
       await expect(header.locator('.mark')).toHaveAccessibleName('ooerflix');
-      await expect(header.getByRole('navigation')).toHaveCount(0);
-      await expect(header.getByRole('list')).toHaveCount(0);
+      await expect(header.getByRole('navigation')).toHaveCount(home ? 1 : 0);
       await expect(
         header.getByRole('button', { includeHidden: true }),
       ).toHaveCount(0);
-      // The wordmark is the one link, and only off the home page.
-      await expect(header.getByRole('link')).toHaveCount(home ? 0 : 1);
+      // The wordmark is a link only off the home page; the rest are the rows'.
+      await expect(header.locator('a.mark')).toHaveCount(home ? 0 : 1);
       const markup = await page
         .locator('header.site-header')
         .evaluate((el) => ({
           children: [...el.children].map((child) => child.className),
-          controls: el.querySelectorAll('nav, ul, ol, button, a').length,
         }));
-      expect(markup).toEqual({ children: ['mark'], controls: home ? 0 : 1 });
-      // The header holds no navigation: the one landmark is the home page's
-      // row of links to its rows (2026-12-18), in the main content, one link a
-      // row, each to its row's own anchor. The footer is contentinfo.
+      expect(markup).toEqual({
+        children: home ? ['mark', 'jump'] : ['mark'],
+      });
+      // The one navigation landmark is the home page's links to its rows
+      // (2026-12-18), in the header beside the wordmark, one link a row, each
+      // to its row's own anchor. The footer is contentinfo.
       const navigation = page.getByRole('navigation', { includeHidden: true });
       await expect(navigation).toHaveCount(home ? 1 : 0);
       if (home) {
         await expect(navigation).toHaveAccessibleName('Rows');
-        await expect(page.locator('main nav.jump')).toHaveCount(1);
+        await expect(page.locator('header nav.jump')).toHaveCount(1);
         const links = await navigation
           .getByRole('link')
           .evaluateAll((all) =>
@@ -410,8 +410,10 @@ for (const { name, path } of [
         exact: true,
       }),
     ).toHaveAttribute('href', 'https://github.com/onion2k/flix');
+    // The site's name comes first, in words.
+    await expect(footer.locator('p.footer-mark')).toHaveText('ooerflix');
     // The words are one line, and each licence in it is a link that says so.
-    const line = footer.locator('p');
+    const line = footer.locator('p:not(.footer-mark)');
     await expect(line).toHaveCount(1);
     // Each licence's name ends with the words a link that leaves says.
     await expect(line).toHaveText(

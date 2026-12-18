@@ -229,7 +229,7 @@ for (const width of WIDTHS) {
           expect(now?.ringSeen, `${stop.name} has a ring that shows`).toBe(
             true,
           );
-          expect(now?.covered).toBe(false);
+          expect(now?.covered, `${stop.name} is not covered`).toBe(false);
           if (/^(Previous|Next) in /.test(stop.name)) arrows += 1;
           if (/^About /.test(stop.name)) flips += 1;
           if (CARD_PAUSE.test(stop.name)) pauses += 1;

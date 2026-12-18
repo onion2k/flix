@@ -1,8 +1,9 @@
 ---
 // The document every page is drawn in: the head (title, description, address,
 // social card, icon, the self-hosted fonts and the two stylesheets), the skip
-// link, the header (the wordmark alone, the owner's choice: the rows are
-// reached by scrolling, and each keeps its id as an address), the main that
+// link, the header (the wordmark, and on the home page the rows' links, given
+// in the slot named nav: one bar that stays at the top of the window, the
+// owner's of 2026-12-18), the main that
 // the page's content goes in, and the footer every page ends in. Without it
 // each page would repeat the head, and one that forgot the viewport tag, the
 // canonical link or the skip link would be the odd one out. Every absolute address is made here from Astro's `site`,
@@ -99,6 +100,7 @@ const cardImage = card
           <Wordmark />
         </a>
       )}
+      <slot name="nav" />
     </header>
     <main id="main">
       <slot />

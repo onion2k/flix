@@ -44,11 +44,12 @@ for (const viewport of [
         await expect(page).toHaveURL(new RegExp(`#${row.id}$`));
         await expect(link).toHaveAttribute('aria-current', 'location');
         expect(await marked(page)).toEqual([row.title]);
-        const barBox = await bar.boundingBox();
+        const barBox = await page.locator('header.site-header').boundingBox();
         const title = await page
           .locator(`section.row#${row.id} h2`)
           .boundingBox();
-        // The bar is at the window's top, and the row's title below it.
+        // The header that holds the bar is at the window's top, and the row's
+        // title below it.
         expect(barBox?.y).toBeCloseTo(0, 0);
         expect(title?.y ?? -1).toBeGreaterThanOrEqual(
           (barBox?.y ?? 0) + (barBox?.height ?? 0) - 1,

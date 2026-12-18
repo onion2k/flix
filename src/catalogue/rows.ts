@@ -120,10 +120,12 @@ const KIND_WORDS: Record<Kind, string> = {
 };
 
 /**
- * What the label of a best card says after its kind, where another's says
- * whether it can be played: the words that say it shines, so that the foil is
- * not the only thing that does (colour and sheen never say a thing alone). A
- * draft, said here and nowhere else, for the owner to edit.
+ * What the label of a best card says after its kind: the words that say it
+ * shines, so that the foil is not the only thing that does (colour and sheen
+ * never say a thing alone). A card that cannot be played yet says "In the
+ * workshop" there, and one that can says its kind alone (the owner,
+ * 2026-12-18: "Play now" on nearly every card was noise, and its Play link
+ * says it). Drafts, said here and nowhere else, for the owner to edit.
  */
 const BEST_WORDS = 'Top pick';
 
@@ -140,7 +142,7 @@ function cardOf<Picture>(
       `${entryFile(entry.id)}: the site "${entry.id}" has a url and says no "needs", and a card must say what its site needs before a visitor is sent there (an empty list, needs: [], says it needs nothing).`,
     );
   }
-  const state = best ? BEST_WORDS : playable ? 'Play now' : 'In the workshop';
+  const state = best ? BEST_WORDS : playable ? undefined : 'In the workshop';
   const card: Card<Picture> = {
     id: entry.id,
     title: entry.title,
@@ -148,7 +150,10 @@ function cardOf<Picture>(
     description: entry.description,
     picture: entry.picture,
     pictureAlt: entry.pictureAlt,
-    label: `${KIND_WORDS[entry.kind]} · ${state}`,
+    label:
+      state === undefined
+        ? KIND_WORDS[entry.kind]
+        : `${KIND_WORDS[entry.kind]} · ${state}`,
     best,
     finish: best ? 'holo' : finish,
     // The words of the two buttons that flip a card, said here and nowhere

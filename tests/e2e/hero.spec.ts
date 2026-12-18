@@ -174,9 +174,20 @@ for (let place = 0; place < COUNT; place += 1) {
         expect((panelBox?.y ?? 0) + (panelBox?.height ?? 0)).toBeGreaterThan(
           (box?.y ?? 0) + (box?.height ?? 0) * 0.8,
         );
-        expect(
-          (panelBox?.y ?? 0) + (panelBox?.height ?? 0),
-        ).toBeLessThanOrEqual((box?.y ?? 0) + (box?.height ?? 0));
+        // It hangs below the picture's crisp foot by the hang, and no further.
+        const hang = await page.evaluate(
+          () =>
+            parseFloat(
+              getComputedStyle(document.documentElement).getPropertyValue(
+                '--size-hero-hang',
+              ),
+            ) * parseFloat(getComputedStyle(document.documentElement).fontSize),
+        );
+        expect(hang).toBeGreaterThan(0);
+        expect((panelBox?.y ?? 0) + (panelBox?.height ?? 0)).toBeCloseTo(
+          (box?.y ?? 0) + (box?.height ?? 0) + hang,
+          0,
+        );
         expect(
           await panel.evaluate((el) => getComputedStyle(el).backgroundColor),
         ).toBe(

@@ -1,0 +1,147 @@
+/* MOCK: polish. Fewer, quieter, more exact parts. */
+
+/* 1. One bar at a desk: the wordmark and the rows' links, sticky together. */
+@media (width > 40rem) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    padding: 0 var(--gutter);
+    height: 64px;
+    gap: 40px;
+    border-bottom: 1px solid rgb(26 4 20 / 0.14);
+  }
+  .mark {
+    font-size: 1.9rem;
+  }
+  .site-header nav.jump-clone ul {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .site-header nav.jump-clone a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    color: #1a0414;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 999px;
+  }
+  .site-header nav.jump-clone a {
+    border-radius: 0;
+    border-bottom: 3px solid transparent;
+    padding-top: 3px;
+  }
+  .site-header nav.jump-clone a:hover {
+    border-bottom-color: rgb(26 4 20 / 0.3);
+  }
+  .site-header nav.jump-clone li:nth-child(2) a {
+    border-bottom-color: #1a0414;
+    font-weight: 800;
+  }
+  main nav.jump {
+    display: none !important;
+  }
+}
+
+/* 2. The hero: a crisp edge, no fade into haze; the panel hangs over it. */
+@media (width <= 40rem) {
+  .site-header nav.jump-clone {
+    display: none;
+  }
+  .feature-frame {
+    mask-image: none !important;
+  }
+}
+@media (width > 40rem) {
+  .feature-frame {
+    mask-image: none !important;
+    grid-area: 1 / 1 / 3 / -1 !important;
+  }
+  .feature {
+    margin-bottom: 104px !important;
+  }
+  .feature > .words {
+    translate: 0 48px;
+  }
+  .hero-button {
+    margin-bottom: 24px;
+  }
+}
+
+/* 3. A calm ground: one even pink, the rows' glows faint. */
+body:has(.row[data-arrows])::before {
+  background: linear-gradient(180deg, #ff6ec7, #ff79cb 40%, #ff6ec7) !important;
+}
+.row::before {
+  opacity: 0.35;
+}
+
+/* 4. Rows: a steadier rhythm, the title and its marks on one line. */
+.row {
+  margin-bottom: 8px;
+}
+.row h2 {
+  font-size: 2.1rem;
+}
+.page-mark {
+  border-radius: 99px;
+}
+
+/* 5. Cards: the label quiet, the title the one loud thing. */
+.card[data-flips] .front > .label {
+  font-weight: 600 !important;
+  font-size: 0.85rem;
+  opacity: 0.85;
+  margin-bottom: 2px;
+}
+.card[data-flips] .front > .card-title {
+  font-size: 1.6rem;
+}
+.card[data-flips] .front > :is(.label) {
+  padding-top: 6px;
+}
+
+/* 6. Arrows: a round button centred on the pictures, not a slab. */
+.row-arrow {
+  background: transparent !important;
+  border: 0 !important;
+  width: 72px !important;
+}
+.row-arrow svg {
+  box-sizing: border-box;
+  width: 52px !important;
+  height: 52px !important;
+  padding: 15px;
+  background: #1a0414;
+  color: #ff6ec7;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #fff4fb,
+    0 6px 16px rgb(26 4 20 / 0.35);
+}
+
+/* 7. The footer: the mark and the links on one line, quiet. */
+.site-footer {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  border-top: 1px solid rgb(26 4 20 / 0.14) !important;
+}
+.site-footer::before {
+  content: 'OOERFLIX';
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.4rem;
+}
+
+@media (width > 40rem) {
+  .feature {
+    grid-template-rows: minmax(0, 1fr) auto 0 !important;
+  }
+}
