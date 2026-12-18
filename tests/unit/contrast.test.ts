@@ -76,9 +76,13 @@ const TEXT: [string, string, string][] = [
     '--color-sticker-accent',
     'the feature’s Play button',
   ],
+  // A card's back, a pink sticker on the dark card (2026-12-18).
+  ['--color-back-ink', '--color-back', 'a back’s label, title and words'],
+  ['--color-back', '--color-back-ink', 'a back’s Play link'],
 ];
 
 const EDGES: [string, string, string][] = [
+  ['--color-back-ink', '--color-back', 'a back’s Close button and its rings'],
   ['--color-accent', '--color-ground', 'the focus ring round a card or link'],
   [
     '--color-sticker-ground',

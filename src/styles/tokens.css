@@ -24,6 +24,11 @@
   --color-sticker-panel: #240826;
   --color-sticker-text: #fff4fb;
   --color-sticker-accent: #ff7ad0;
+  /* A card's back is the page's pink with its ink (the owner, 2026-12-18): a
+     pink sticker on the dark card, at a desk and in a phone's sheet. Said as
+     the page's, so that they cannot drift from it. */
+  --color-back: var(--color-ground);
+  --color-back-ink: var(--color-text);
   --color-picture-edge: #5a2350;
   /* The 90s pop colours: a hard offset shadow behind a title or a button, the
      chrome of the wordmark, the header's rule and the footer's band. Decoration only: no word is

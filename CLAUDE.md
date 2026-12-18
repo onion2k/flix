@@ -289,10 +289,11 @@ commit of its own that says what it is for.
   colour under its layers (`--foil-tile`, with its size and place, set per
   finish in `site.css` from `tokens.css`), a dark edge, the picture set into
   it by `--space-tile-inset` (7px) with a thin ring, and the label and title
-  in `--color-ground`, the ink (the accent cannot be on a light tile). At a
-  desk (`width > 40rem`) the back is the same tile with the same ink, its Play
-  link given the ink for its edge and a ring inside it the ink; a phone's back
-  is the sheet and stays the dark panel, with no tile or glare. With
+  in `--color-ground`, the ink (the accent cannot be on a light tile). The
+  back is no tile: it is the page's hot pink (`--color-back`) with the page's
+  ink (`--color-back-ink`), at a desk and in a phone's sheet alike (the owner,
+  2026-12-18), its Play link the ink with pink words and a ring inside it the
+  ink, with no finish or glare. With
   script off a card is as it was, no tile and no finish. **Nothing is laid
   over a picture or a loop** (the owner's choice, below): no layer span in
   the markup, no `.frame::before`. (A late frame's `::before` is its
@@ -548,7 +549,7 @@ Every new thing is taken through each of these that it can reach.
   sheen and tilt), touch (one card in focus whole by its place, the
   rest at rest, none while the hero's half shows, no tilt, a tap lifts
   nothing), reduced motion (still), script off (no tile), forced colours
-  (none), a phone's sheet (dark); nothing over a picture, and a picture's
+  (none), a phone's sheet (pink); nothing over a picture, and a picture's
   pixels the same at rest and at full shine; every word of a tile, front and
   back, 7:1 at rest and at full shine with the light anywhere, the Play edge
   and the rings in a back 3:1; the house lights dim no tile.
@@ -677,7 +678,7 @@ Every new thing is taken through each of these that it can reach.
 |                                     | nothing over a picture (its pixels the same); the         |
 |                                     | sheen and tilt under a mouse; touch: one card in focus;   |
 |                                     | the ice's lit shards; no sparkle layer or file; a         |
-|                                     | phone's sheet dark; the ice texture sent once; one        |
+|                                     | phone's sheet pink; the ice texture sent once; one        |
 |                                     | border                                                    |
 | `tests/e2e/hero.spec.ts`            | the moving hero, each feature day: load, Pause, off       |
 | `tests/e2e/lights.spec.ts`          | a hovered or focused card dims its row's pictures, no     |
@@ -879,7 +880,7 @@ The nine points of the definition of done, as this project has them.
   token (a new layer) would be seen only by this measure. The ice is paler
   than the owner's mock (base `#c4cfdb` under an 80% overlay, not `#a9b5c3`
   under 72%), which the ink at 7:1 on a black shard needed. A phone's sheet
-  is dark and its colours are held by the one spec above, not by a picture.
+  is pink and its colours are held by the one spec above, not by a picture.
   A card flipped while it is the one in focus is untested.
 - **The cards were seen in Chromium alone.** A real phone, a real touch
   flip, Safari's and Firefox's video and autoplay, anchor positioning (the
@@ -1031,12 +1032,12 @@ What `/ooer-design:polish` or a reader may question, kept on purpose.
   list as a tell; here they are a trading card's, which the cards are.
 - **No print styles.** Preflight asks for them, and the page is not one to
   print.
-- **Light cards in a dark page** (the owner, 2026-11-24). The page is dark
-  and every card is a light tile in its finish with dark words, so that the
-  finishes pop and the picture and its loop are left alone, with nothing laid
-  over them. It is a deliberate break from the one dark theme below, held to
-  the same bar: every word on a tile is 7:1 and a back's edges and rings 3:1,
-  as drawn. A phone's sheet stays dark.
+- **Light tiles with pink backs** (the owner, 2026-11-24, and the backs
+  2026-12-18). Every card's front is a light tile in its finish with dark
+  words, so that the finishes pop and the picture and its loop are left alone,
+  with nothing laid over them; its back, at a desk and in a phone's sheet, is
+  the page's hot pink with the page's ink. Held to the same bar: every word on
+  a tile or a back is 7:1 and a back's edges and rings 3:1, as drawn.
 - **The foil has more colours than the look's five** (`--color-foil-*`), on
   every card. They are decoration and say nothing by themselves: a finish
   changes no word, and "Top pick" says it in words, replacing Play now in a

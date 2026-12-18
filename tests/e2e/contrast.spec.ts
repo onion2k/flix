@@ -420,6 +420,16 @@ test.describe('every finish’s words, on its tile, as drawn', () => {
     const inkLuminance = luminanceOf(
       [1, 3, 5].map((at) => parseInt(ink.slice(at, at + 2), 16)),
     );
+    // A back is the page's pink with the page's ink (2026-12-18), not a tile.
+    const backInk = await page.evaluate(() =>
+      getComputedStyle(document.documentElement)
+        .getPropertyValue('--color-back-ink')
+        .trim(),
+    );
+    expect(backInk).toMatch(/^#[0-9a-f]{6}$/);
+    const backInkLuminance = luminanceOf(
+      [1, 3, 5].map((at) => parseInt(backInk.slice(at, at + 2), 16)),
+    );
     const worst: Record<string, number> = {};
     const note = (key: string, ratio: number) => {
       worst[key] = Math.min(worst[key] ?? Infinity, ratio);
@@ -490,11 +500,14 @@ test.describe('every finish’s words, on its tile, as drawn', () => {
             const colour = await words.evaluate(
               (el) => getComputedStyle(el).color,
             );
-            // The words are the ink, the ground token, and not another dark.
+            // The words are the face's ink, a token, and not another dark.
             expect(
               luminanceOf(channelsOf(colour)),
               `${id} ${face} ${part} is the ink`,
-            ).toBeCloseTo(inkLuminance, 4);
+            ).toBeCloseTo(
+              face === '.front' ? inkLuminance : backInkLuminance,
+              4,
+            );
             const ratio = ratioOf(
               luminanceOf(channelsOf(colour)),
               await darkestUnderWords(page, reader, words),
@@ -512,7 +525,7 @@ test.describe('every finish’s words, on its tile, as drawn', () => {
         await state.settle();
         await readWords('.front', ['.label', '.card-title'], state.name);
       }
-      // Turned over (a press on the card): the back is the same tile.
+      // Turned over (a press on the card): the back is the page's pink.
       await pointAt();
       await card.locator('button.card-flip').click();
       await expect(card).toHaveAttribute('data-flipped', '');
@@ -561,7 +574,7 @@ test.describe('every finish’s words, on its tile, as drawn', () => {
         expect(
           luminanceOf(channelsOf(edge)),
           `${id} Play edge is the ink`,
-        ).toBeCloseTo(inkLuminance, 4);
+        ).toBeCloseTo(backInkLuminance, 4);
         for (const [x, y] of PLACES) {
           await light(x, y);
           const darkest = await darkestOfTile(page, reader, back);

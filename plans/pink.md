@@ -101,3 +101,6 @@ chose A.
       on its cyan shadow.
 - [x] The specs that read the dark page's colours read the stickers' now,
       and the ground spec measures the darkest pixel under the dark ink.
+- [x] A card's back is the page's pink with its ink, at a desk and in a
+      phone's sheet (the owner: "make the cards' backs pink too"); the Play
+      link is the ink with pink words, and a back has no finish or glare.

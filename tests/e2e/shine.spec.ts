@@ -1403,7 +1403,7 @@ test.describe('a phone’s sheet', () => {
     viewport: { width: 390, height: 844 },
   });
 
-  test('is the dark panel with light words, whatever the finish of its card', async ({
+  test('is the page’s pink with its dark words, whatever the finish of its card', async ({
     page,
   }) => {
     await ready(page);
@@ -1434,17 +1434,17 @@ test.describe('a phone’s sheet', () => {
           ink: style.color,
           label: getComputedStyle(el.querySelector('.label') as Element).color,
           before: getComputedStyle(el, '::before').content,
-          after: getComputedStyle(el, '::after').display,
+          after: getComputedStyle(el, '::after').content,
           link: getComputedStyle(el.querySelector('a.card-link') as Element)
             .borderTopColor,
         };
       });
       expect(sheet, id).toEqual({
         position: 'fixed',
-        ground: 'rgb(36, 8, 38)',
+        ground: 'rgb(255, 110, 199)',
         image: 'none',
-        ink: 'rgb(255, 244, 251)',
-        label: 'rgb(255, 122, 208)',
+        ink: 'rgb(26, 4, 20)',
+        label: 'rgb(26, 4, 20)',
         before: 'none',
         after: 'none',
         link: 'rgba(0, 0, 0, 0)',

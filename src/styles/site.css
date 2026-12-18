@@ -1052,9 +1052,18 @@ body:has(.row[data-arrows])::after {
   height: 100%;
 }
 
-/* The back: the panel colour with the picture's edge, its words at 7:1 on it,
-   and its Play link and Close button at its foot, level along a row. */
+/* The back: the page's pink, with the picture's edge, its words in the ink at
+   7:1 on it, and its Play link and Close button at its foot, level along a
+   row. Inside it the page's own colours are put back (a pink sticker on the
+   dark card): the panel is the pink, the words, the accent and the ink the
+   page's ink, and words on the accent the pink. */
 .card[data-flips] .back {
+  --color-panel: var(--color-back);
+  --color-text: var(--color-back-ink);
+  --color-accent: var(--color-back-ink);
+  --color-on-accent: var(--color-back);
+  --color-ground: var(--color-back-ink);
+  color: var(--color-text);
   display: flex;
   flex-direction: column;
   padding: var(--space-l);
@@ -1309,8 +1318,7 @@ body:has(.row[data-arrows])::after {
 
 /* The glare: a soft light where the pointer is, behind the picture and the
    words, on the front and (where it is a face of the card) the back. */
-.card[data-finish][data-flips] .front::after,
-.card[data-finish][data-flips] .back::after {
+.card[data-finish][data-flips] .front::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -1338,18 +1346,13 @@ body:has(.row[data-arrows])::after {
   mix-blend-mode: soft-light;
 }
 
-/* At a desk the back is a face of the card, and the same tile, with the same
-   dark words. Its Play link is amber with dark words and, on a light tile,
-   gets the ink for its edge (3:1 on the darkest of any tile), as the Close
-   button does, and a ring inside the back is the ink and not the accent.
-   A phone's back is a sheet fixed to the foot of the window and stays the
-   dark panel with its light words, which is below 40rem. */
+/* At a desk the back is a face of the card, the page's pink in its tile's dark
+   edge, its label as heavy as the front's. Its Play link is the ink with pink
+   words, its Close button the ink's outline, and a ring inside it the ink.
+   A phone's back is a sheet fixed to the foot of the window, the same pink,
+   which is below 40rem. */
 @media (width > 40rem) {
   .card[data-finish][data-flips] .back {
-    background-color: var(--foil-base);
-    background-image: var(--foil-tile);
-    background-size: var(--foil-tile-size);
-    background-position: var(--foil-tile-place);
     border-color: color-mix(
       in srgb,
       var(--color-ground) var(--share-tile-edge),
@@ -1526,8 +1529,7 @@ body:has(.row[data-arrows])::after {
    same on the whole tile, differenced with the shard file so that the few
    shards of nearly that grey go black, then inverted, given a hard contrast
    and tinted, and laid on with a screen. Moving the light changes which. */
-.card[data-finish='ice'][data-flips] .front::after,
-.card[data-finish='ice'][data-flips] .back::after {
+.card[data-finish='ice'][data-flips] .front::after {
   background-image:
     linear-gradient(
       color-mix(
@@ -1910,11 +1912,6 @@ main {
   }
 
   .card[data-flips] .back {
-    display: none;
-  }
-
-  /* The sheet is the dark panel, with no tile's light under its words. */
-  .card[data-finish][data-flips] .back::after {
     display: none;
   }
 
