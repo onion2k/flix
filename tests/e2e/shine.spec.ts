@@ -607,7 +607,7 @@ test.describe('with script off', () => {
       expect(front.before, id).toBe('none');
       expect(front.after, id).toBe('none');
       // The label is the accent, as it was, and not the tile's ink.
-      expect(front.label, id).toBe('rgb(255, 184, 28)');
+      expect(front.label, id).toBe('rgb(255, 122, 208)');
       const values = await computed(card);
       expect(values['--tilt-x'], id).toBe('0deg');
       expect(values['--tilt-y'], id).toBe('0deg');
@@ -1004,15 +1004,15 @@ test('every card has the same border and no edge of its own, the same inset, and
     // A dark edge, the ground's ink at a share of itself, and not the picture's
     // green of the page's other edges.
     expect(front.border, front.id).toMatch(
-      /^1px solid color\(srgb 0\.0470588 0\.0745098 0\.0666667 \/ 0\.35\)/,
+      /^1px solid color\(srgb 0\.0784314 0\.0156863 0\.101961 \/ 0\.35\)/,
     );
     expect(front.inset, front.id).toBe('7px 7px 7px 0px');
     expect(front.ring, front.id).toBe(first?.ring);
     expect(front.ring, front.id).toMatch(
-      /^color\(srgb 0\.0470588 0\.0745098 0\.0666667 \/ 0\.45\)/,
+      /^color\(srgb 0\.0784314 0\.0156863 0\.101961 \/ 0\.45\)/,
     );
     expect(front.edge, front.id).toBe('none');
-    expect(front.ink, front.id).toEqual(['rgb(12, 19, 17)', 'rgb(12, 19, 17)']);
+    expect(front.ink, front.id).toEqual(['rgb(20, 4, 26)', 'rgb(20, 4, 26)']);
     expect(front.padding, front.id).toEqual(first?.padding);
     expect(parseFloat(front.padding[0] ?? '0'), front.id).toBeGreaterThan(0);
     expect(front.foot, front.id).toBeGreaterThan(0);
@@ -1431,10 +1431,10 @@ test.describe('a phone’s sheet', () => {
       });
       expect(sheet, id).toEqual({
         position: 'fixed',
-        ground: 'rgb(24, 37, 31)',
+        ground: 'rgb(36, 8, 38)',
         image: 'none',
-        ink: 'rgb(244, 241, 232)',
-        label: 'rgb(255, 184, 28)',
+        ink: 'rgb(255, 244, 251)',
+        label: 'rgb(255, 122, 208)',
         before: 'none',
         after: 'none',
         link: 'rgba(0, 0, 0, 0)',

@@ -47,8 +47,9 @@ function ratio(foreground: string, background: string): number {
 const SPACE = [
   '--color-space-blue',
   '--color-space-violet',
-  '--color-space-rose',
-  '--color-space-teal',
+  '--color-space-magenta',
+  '--color-space-cyan',
+  '--color-space-sun-foot',
 ];
 
 // [foreground token, background token, where the site draws it]

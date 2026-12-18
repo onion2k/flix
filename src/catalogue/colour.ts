@@ -77,7 +77,7 @@ export function waitingColour(pixels: Uint8Array): string {
  * anything this dark or darker, with the accent and a page mark 3:1 (measured
  * as drawn by tests/e2e/ground.spec.ts).
  */
-export const GLOW_MOST = 0.12;
+export const GLOW_MOST = 0.095;
 
 /** One channel of a colour, 0 to 1, as light, and back. */
 const toLight = (channel: number): number =>

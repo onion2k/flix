@@ -17,7 +17,7 @@ import sharp from 'sharp';
 import { GLOW_MOST } from '../../src/catalogue/colour';
 import { test } from '../clock';
 
-const TEXT = '#f4f1e8';
+const TEXT = '#fff4fb';
 
 function light(channel: number): number {
   const c = channel / 255;
@@ -159,7 +159,7 @@ test.describe('the deep space ground', () => {
         const over = (ink: number): number => (ink + 0.05) / (ground + 0.05);
         expect(over(hexWeight(TEXT)), `title at ${share}`).toBeGreaterThan(4.5);
         expect(
-          over(hexWeight('#ffb81c')),
+          over(hexWeight('#ff7ad0')),
           `accent at ${share}`,
         ).toBeGreaterThan(3);
         expect(over(markWeight), `mark at ${share}`).toBeGreaterThan(3);
@@ -228,8 +228,8 @@ test.describe('the deep space ground', () => {
       });
       expect(found.small).toEqual([]);
       expect(found.large).toBeGreaterThan(3);
-      expect(found.header).toBe('rgb(12, 19, 17)');
-      expect(found.footer).toBe('rgb(12, 19, 17)');
+      expect(found.header).toBe('rgb(20, 4, 26)');
+      expect(found.footer).toBe('rgb(20, 4, 26)');
     });
   }
 

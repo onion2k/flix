@@ -15,13 +15,19 @@ const site = readFileSync(
   'utf8',
 );
 
-// From the plan's Layout section, "Tokens, from the mock you chose".
+// From the plan's Layout section, "Tokens, from the mock you chose", made hot
+// pink on 2026-12-18 (plans/pink.md).
 const colours: Record<string, string> = {
-  '--color-ground': '#0c1311',
-  '--color-panel': '#18251f',
-  '--color-text': '#f4f1e8',
-  '--color-accent': '#ffb81c',
-  '--color-picture-edge': '#2c3d35',
+  '--color-ground': '#14041a',
+  '--color-panel': '#240826',
+  '--color-text': '#fff4fb',
+  '--color-accent': '#ff7ad0',
+  '--color-picture-edge': '#5a2350',
+  // The 90s pop colours (2026-12-18): decoration alone, never a word's.
+  '--color-pop-cyan': '#3ef2ff',
+  '--color-pop-yellow': '#ffe94a',
+  '--color-pop-white': '#ffffff',
+  '--color-pop-violet': '#9b5cff',
 };
 
 // A declaration is the name at the start of a line, then a colon: a mention

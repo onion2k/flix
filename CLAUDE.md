@@ -11,7 +11,7 @@ from commit `d955f12`, when only the scaffold existed; each part of
 `plans/first-site.md` moved it on as it landed, `plans/cards.md` moved
 it on, on 2026-11-23, `plans/foils.md` on 2026-11-24, and the painted
 covers, the late cards, the deep space ground and the whole 16 by 9 pictures
-on 2026-12-06. How work is done is the
+on 2026-12-06, and the hot pink 90s look (`plans/pink.md`) on 2026-12-18. How work is done is the
 guardrails kit's: this project carries no copy of it, and is held to
 `~/projects/guardrails/GUARDRAILS.md` and, as a website, to
 `~/.claude/rules/websites.md`. The bar is WCAG 2.2 AAA, less 3.1.3 to
@@ -992,8 +992,15 @@ What `/ooer-design:polish` or a reader may question, kept on purpose.
   scrolls down. The owner chose the sideways rows, which are what make the
   site, over the stack that met it. The page itself never scrolls sideways.
 
-- **One theme, dark.** The pictures are the colour, and the look the owner
-  chose from the mocks (`plans/first-site-look/`) is a cinema listing. Since
+- **One theme, dark, and hot pink** (the owner, 2026-12-18: "a hot pink theme
+  with 90s vibes"; `plans/pink.md`). The ground is plum-black, the accent a
+  neon pink, and four pop colours (`--color-pop-*`: cyan, yellow, white,
+  violet) are decoration alone: the wordmark's and feature title's chrome,
+  hard offset shadows, the header's pennants and Memphis cluster, the
+  footer's band, a row bar's stripe. No word is in or on a pop colour. The
+  home page's ground has a synthwave sun and grid floor in cloud colours.
+  Before that the pictures were the colour, and the look the owner
+  chose from the mocks (`plans/first-site-look/`) was a cinema listing. Since
   2026-12-06 the home page's ground is deep space and not the flat near-black
   (the owner: "not keen on the plain black background"), still dark, and the
   404 and privacy pages keep the flat ground.

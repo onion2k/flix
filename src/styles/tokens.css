@@ -3,19 +3,29 @@
  * reads these with var() and holds no value of its own: without this file a
  * colour is typed in several places and they drift, and a contrast check has
  * nowhere single to read the pairs from. The site has one theme, dark, kept
- * on purpose: the pictures are the colour.
+ * on purpose: the pictures are the colour. Since 2026-12-18 it is a hot pink
+ * one with the look of a 90s arcade (the owner's ask): a plum-black ground,
+ * the accent a neon pink, and three pop colours that are decoration alone.
  */
 :root {
-  /* From the Marquee mock. The ground is dark green-black, not black. */
-  --color-ground: #0c1311;
-  --color-panel: #18251f;
-  --color-text: #f4f1e8;
-  --color-accent: #ffb81c;
-  --color-picture-edge: #2c3d35;
+  /* The ground is a plum-black, not black, and the panel a shade lighter;
+     the text is a pink-white and the accent hot pink, 7:1 on both. */
+  --color-ground: #14041a;
+  --color-panel: #240826;
+  --color-text: #fff4fb;
+  --color-accent: #ff7ad0;
+  --color-picture-edge: #5a2350;
+  /* The 90s pop colours: a hard offset shadow behind a title or a button, the
+     chrome of the wordmark, the zigzag bands. Decoration only: no word is
+     written in them or on them, and nothing is told by them alone. */
+  --color-pop-cyan: #3ef2ff;
+  --color-pop-yellow: #ffe94a;
+  --color-pop-white: #ffffff;
+  --color-pop-violet: #9b5cff;
   /* The marks of the pages a row is not on: paler than the accent and thinner,
      and 3:1 on the ground and on the lightest of the space colours below, so
      that they are seen as marks (1.4.11). The words say the page as well. */
-  --color-page-mark: #c4cec8;
+  --color-page-mark: #f5c6e4;
   /* The home page's ground is deep space (the owner, 2026-12-06, made bolder
      the same day): clouds of colour over the ground, a field of stars
      (public/stars.svg, made by tools/stars.mjs) and each row's own glow. Only
@@ -23,10 +33,25 @@
      plain ground. Each cloud is dark enough that large text is 4.5:1 on it,
      and the accent and a page mark 3:1 (tests/unit/contrast.test.ts), and
      nothing is laid over them that could make them lighter. */
-  --color-space-blue: #2a48ff;
-  --color-space-violet: #7a2cff;
-  --color-space-rose: #c00f94;
-  --color-space-teal: #007466;
+  --color-space-blue: #2f22e6;
+  --color-space-violet: #5a18c4;
+  --color-space-magenta: #a10f73;
+  --color-space-cyan: #005a6c;
+  /* The synthwave sun low on the horizon and the grid floor running to it:
+     the sun from magenta at its crown to a burnt orange at its foot, cut by
+     bands of the ground; the grid's lines in the magenta. Each is a cloud
+     colour by the rule above (tests/unit/contrast.test.ts). */
+  --color-space-sun-foot: #8c2a14;
+  --size-sun: min(46vw, 34rem);
+  --size-grid-cell: 5rem;
+  --size-grid-line: 3px;
+  --height-grid: 42vh;
+  --angle-grid: 64deg;
+  --depth-grid: 40vh;
+  --size-zigzag: 0.75rem;
+  /* How far a title's or a button's hard 90s shadow sits off it. */
+  --size-pop-shadow: 0.25rem;
+  --size-pop-shadow-title: 0.06em;
   --image-stars: url('/stars.svg');
   --size-stars: 480px;
   --size-stars-far: 300px;
@@ -418,6 +443,16 @@
   syntax: '<length>';
   inherits: true;
   initial-value: 0px;
+}
+
+/*
+ * Where the feature panel's border of pop colours starts its turn: nought at
+ * rest, turned round by the scroll in the no-preference block (site.css).
+ */
+@property --spin {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
 }
 
 @property --tilt-y {
