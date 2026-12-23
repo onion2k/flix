@@ -41,6 +41,21 @@ const LATE_IDS = readRows()
 const TOLERANCE = { maxDiffPixels: 20, threshold: 0.02 };
 
 /**
+ * Chromium draws a layer in tiles, and when part of one changes it paints that
+ * part alone over the tile it has. A card whose picture comes after the card
+ * was first painted is painted that way, and the smoothed pixels of the rounded
+ * corners and edges round the picture come out a little different from a tile
+ * painted whole. Which pictures come late is chance, card by card, so the home
+ * page at 390 had 8 drawings in 12 captures, at 320 9 in 12, and the focused
+ * first row 4 in 15, up to 251 pixels from the baselines. With painting in part
+ * switched off, 162 captures of 162 were the baselines pixel for pixel, and 8
+ * of 8 with every picture held back 700ms, where none of 8 was without the
+ * switch (2026-12-23, Playwright 1.65.1). A reader's browser still paints in
+ * part, so what is not looked at here is a shade on the edge of a corner.
+ */
+test.use({ launchOptions: { args: ['--disable-partial-raster'] } });
+
+/**
  * Fonts ready, every image loaded now and decoded, with no timeout. A late
  * card's picture waits for script until it is near showing, down the page or
  * along its row, and a picture taken after a strip has been moved must not
