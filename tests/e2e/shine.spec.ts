@@ -766,10 +766,19 @@ test.describe('nothing over the picture', () => {
         }),
       );
       const frame = card.locator('.front .frame');
-      await expect(frame.locator('img').first()).toHaveJSProperty(
-        'complete',
-        true,
-      );
+      // Arrived and decoded: an image whose address has not been given to it
+      // yet, as a late card's has not until its frame is near, says that it is
+      // complete, so its width is asked too. Without that the first picture
+      // here was now and then the frame waiting, and the rest the cover.
+      const cover = frame.locator('img').first();
+      await expect
+        .poll(() =>
+          cover.evaluate(
+            (el: HTMLImageElement) => el.complete && el.naturalWidth > 0,
+          ),
+        )
+        .toBe(true);
+      await cover.evaluate((el: HTMLImageElement) => el.decode());
       const shot = async (on: string, x: string, y: string) => {
         await card.evaluate(
           (el: HTMLElement, [on, x, y]) => {
