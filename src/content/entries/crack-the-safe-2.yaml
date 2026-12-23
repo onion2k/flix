@@ -1,0 +1,7 @@
+title: 'Crack the Safe 2'
+kind: game
+description: 'Turn the dial, listen for the ticks to rise and feel for each number, then reverse to set it. Get them all and the vault opens.'
+picture: ../pictures/crack-the-safe-2.webp
+pictureAlt: 'The Crack the Safe 2 title beside a big black safe dial, among brass cogs, copper pipes, steam and gauges.'
+url: https://onion2k.github.io/cts/
+needs: []

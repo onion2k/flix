@@ -345,6 +345,14 @@ test('a late picture’s markup holds no address to fetch, and the plain picture
       expect(noscript).toMatch(/<source srcset="[^"]+\.avif /);
       expect(noscript).toMatch(/<img src="[^"]+\.jpeg"/);
       expect(noscript).toContain('loading="lazy"');
+      // The JPEG is one address there too, the one script would use, and only
+      // the two modern formats are written at each width: four more JPEG
+      // addresses on every late card are what the page's weight budget cannot
+      // carry, and only a browser with no script and no WebP would read them.
+      const plain = noscript.match(/[^"\s]+\.jpeg/g) ?? [];
+      expect(plain).toEqual([/\sdata-src="([^"]+)"/.exec(out)?.[1]]);
+      expect(noscript.match(/\.avif \d+w/g)?.length).toBe(4);
+      expect(noscript.match(/\.webp \d+w/g)?.length).toBe(4);
       reached += 1;
     }
   }

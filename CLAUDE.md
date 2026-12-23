@@ -196,8 +196,8 @@ commit of its own that says what it is for.
   strip's very start, rests at the gutter, where no Previous shows. `src/scripts/pictures.ts` brings in the
   pictures of the **late cards** (every card but the first row's first four,
   `isLate` in `Row.astro`): a late card's `<picture>` holds its addresses in
-  `data-` attributes (the JPEG as one address, not at each width) and the
-  ordinary picture sits beside it in a `<noscript>`, and one
+  `data-` attributes and the ordinary picture sits beside it in a `<noscript>`
+  (the JPEG as one address in both, not at each width), and one
   IntersectionObserver over every late frame moves them into `srcset` and
   `src` when the frame is within `MARGIN` (300px) of showing, below the
   window (`rootMargin`) or along its row past the strip's edge
@@ -1008,6 +1008,13 @@ The nine points of the definition of done, as this project has them.
   The Forza tracker's cover is lettered Car Tracker. None has a loop. A
   subdomain made later is found by nothing here. A tool's link says "Play
   <title>", as every card's does.
+
+- **Crack the Safe 2's card is a draft** (2026-12-23): the game is on GitHub
+  Pages (`https://onion2k.github.io/cts/`, the repository `cts`), so the sweep
+  of the ooer.com subdomains did not find it. Its description, alt words and
+  `needs: []` are Claude's (the wheel and a swipe were tried on the live game;
+  it was not played to the end), and its picture is a capture of the live game
+  with its menu hidden, not one of the owner's painted covers. It has no loop.
 
 - **A scrollbar is only seen with flags.** Headless Chromium on this Mac
   draws none, so `rows.spec.ts` and `nojs.spec.ts` launch with

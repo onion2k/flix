@@ -98,11 +98,12 @@ const tail = rest.slice(rest.lastIndexOf(' ') + 1);
 
 // The same three files <Picture> would make (AVIF, WebP, then the JPEG that
 // is the fallback), written here so that their addresses can go in data-
-// attributes instead of src and srcset. The JPEG is written as its one address
-// and not at each width: a browser that runs the page's script and reads
-// neither AVIF nor WebP is rare enough that the list was not worth its bytes on
-// every late card, which is nearly every card (the page's budget without
-// pictures, gates/weight.json). The <noscript> picture keeps every width.
+// attributes instead of src and srcset, and again in the <noscript> as they
+// are. The JPEG is written as its one address in both and not at each width: a
+// browser that reads neither AVIF nor WebP is rare enough that the list was not
+// worth its bytes on every late card, which is nearly every card (the page's
+// budget without pictures, gates/weight.json). Such a browser fetches the 1280
+// picture, which is larger than it needs and not missing.
 const [avif, webp, jpeg] = late
   ? await Promise.all([
       getImage({ ...shared, format: 'avif' }),
@@ -148,14 +149,26 @@ const [avif, webp, jpeg] = late
             />
           </picture>
           <noscript>
-            <Picture
-              {...shared}
-              alt={card.pictureAlt}
-              formats={['avif', 'webp']}
-              fallbackFormat="jpeg"
-              loading="lazy"
-              decoding="async"
-            />
+            <picture>
+              <source
+                srcset={avif.srcSet.attribute}
+                type="image/avif"
+                sizes={sizes}
+              />
+              <source
+                srcset={webp.srcSet.attribute}
+                type="image/webp"
+                sizes={sizes}
+              />
+              <img
+                src={jpeg.src}
+                alt={card.pictureAlt}
+                loading="lazy"
+                decoding="async"
+                width={1280}
+                height={720}
+              />
+            </picture>
           </noscript>
         </div>
       ) : (
