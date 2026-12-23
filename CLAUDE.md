@@ -171,7 +171,8 @@ commit of its own that says what it is for.
   from `currentRow` (`src/catalogue/jumping.ts`: none until the header is
   stuck, then the last row whose top, less its scroll margin, is at the
   header's foot, the last at the page's foot), which also brings that link,
-  and one Tab reaches, wholly into the bar, and sets `--jump-height` to the
+  and one Tab reaches, wholly into the bar (the current one again when a link
+  changes size, since the links' font may come after), and sets `--jump-height` to the
   header's height so that the page's `scroll-padding-top` keeps what is
   scrolled to below it (a page without the bar has the stylesheet's one line);
   `index.astro`, `404.astro` and `privacy.astro` are the pages, `Feature`, `Row` and
@@ -671,8 +672,9 @@ Every new thing is taken through each of these that it can reach.
 | `tests/e2e/wordmark.spec.ts`        | the wordmark's arc from its pixels (ends 18% taller,       |
 |                                     | the foot one curve), script off; heard whole, its case     |
 | `tests/e2e/jump.spec.ts`            | the rows' bar: at the top, each row jumped to below it and |
-|                                     | the one marked, wholly in a phone's bar, none at the top;  |
-|                                     | script off lists all and marks none                        |
+|                                     | the one marked, wholly in a phone's bar, also when the     |
+|                                     | bold font comes late, none at the top; script off lists    |
+|                                     | all and marks none                                         |
 | `tests/e2e/privacy.spec.ts`         | the privacy page: sections, links, 80-character line       |
 | `tests/e2e/rows.spec.ts`            | edge arrows, marks and words, ends; a phone's rows         |
 | `tests/e2e/arrows.spec.ts`          | at rest no card wholly in is under an arrow: presses       |
@@ -849,8 +851,11 @@ The nine points of the definition of done, as this project has them.
   load or interaction.
 - **The look is one machine's.** Its baselines are this Mac's Chromium
   and were looked at by one person, once. Another GPU or font stack would
-  draw them a little differently. Nothing holds the 640 or forced-colors
-  pictures. A whole page is pictured in a window as tall as the page, never
+  draw them a little differently. They are taken with Chromium's painting of
+  part of a tile switched off (`--disable-partial-raster`, in
+  `look.spec.ts`, with the measurements), which a reader's browser has on: it
+  shades the edge of a picture's rounded corner by which picture came when.
+  Nothing holds the 640 or forced-colors pictures. A whole page is pictured in a window as tall as the page, never
   with Playwright's full-page shot, which collapses the window's width as
   it captures and made one card draw from a different file by chance
   (`openWhole` in `tests/look/look.spec.ts` has the measurements).

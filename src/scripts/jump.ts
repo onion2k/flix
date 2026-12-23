@@ -3,10 +3,12 @@
 // aria-current="location", which the stylesheet draws and a screen reader
 // says. It reads the rows' places at most once a frame, on scroll and resize,
 // and moves the bar along to the link where the bar is one line too narrow to
-// show every one (a phone's), without moving the page. The links are in the
-// header, which is what stays at the top, so its place is the bar's, and it
-// also says the header's height, for the page's scroll padding. With script off the bar
-// still lists and links every row; none is underlined.
+// show every one (a phone's), without moving the page, and again whenever a
+// link changes size: the links' font may come after the bar was first moved,
+// and wider links before the current one push its end out of the bar. The
+// links are in the header, which is what stays at the top, so its place is the
+// bar's, and it also says the header's height, for the page's scroll padding.
+// With script off the bar still lists and links every row; none is underlined.
 
 import { currentRow } from '../catalogue/jumping';
 
@@ -80,6 +82,10 @@ if (bar !== null && header !== null && links.length > 0) {
       `${String(header.offsetHeight)}px`,
     );
   }).observe(header);
+  const sizes = new ResizeObserver(() => {
+    bringIn(links[shown]);
+  });
+  for (const link of links) sizes.observe(link);
   bar.addEventListener('focusin', (event) => {
     if (event.target instanceof HTMLAnchorElement) bringIn(event.target);
   });

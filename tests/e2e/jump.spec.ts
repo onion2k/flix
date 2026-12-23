@@ -2,7 +2,8 @@
 // the window as the page scrolls, the row the reader is in is its one link
 // marked aria-current="location" (and underlined), a row jumped to stops
 // below the bar and is the one marked, on a phone the marked link is brought
-// wholly into the one-line bar without the page moving sideways, and with
+// wholly into the one-line bar without the page moving sideways, and stays
+// wholly in it when a font arrives after it was brought there, and with
 // script off the bar still lists every row and marks none. Without it the bar
 // could cover what it jumps to, or name a row the reader has left.
 import { expect, type Page } from '@playwright/test';
@@ -80,6 +81,74 @@ for (const viewport of [
     });
   });
 }
+
+test.describe('at 390 wide, the bold font late', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  // The links' own font, the bold, is held at a route until the bar has been
+  // brought to its last link in the fallback's letters, then let go: the links
+  // before the last one widen and push it along, and nothing scrolls or
+  // changes row. Left there it ended 6.6px past the bar, and the look's
+  // picture of the home page showed that or not by which font came last. The
+  // other fonts are not held: with the wordmark's late as well, the bar widens
+  // when it comes and hides the fault.
+  test('the marked link is still wholly in the bar once it comes', async ({
+    page,
+  }) => {
+    const html = await (await page.request.get('/')).text();
+    const bold = [...html.matchAll(/@font-face\s*\{[^}]*\}/g)]
+      .map(([rule]) => rule)
+      .filter((rule) => /font-weight:\s*700\b/.test(rule))
+      .map((rule) => /url\("?([^")]+)"?\)/.exec(rule)?.[1]);
+    expect(bold, 'the page has one bold font').toEqual([expect.any(String)]);
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((done) => {
+      release = done;
+    });
+    await page.route(`**${bold[0] ?? ''}`, async (route) => {
+      await gate;
+      await route.continue().catch(() => undefined);
+    });
+    /** How many of the page's fonts have come, and how many are on the way. */
+    const fonts = (): Promise<{ loaded: number; loading: number }> =>
+      page.evaluate(() => {
+        const all = [...document.fonts].map((face) => face.status);
+        return {
+          loaded: all.filter((status) => status === 'loaded').length,
+          loading: all.filter((status) => status === 'loading').length,
+        };
+      });
+    // The page's load waits for its fonts, so it is not waited for.
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.locator('.row[data-arrows]').first().waitFor();
+    await expect.poll(fonts).toEqual({ loaded: 2, loading: 1 });
+    await page.evaluate(() => {
+      window.scrollTo(0, document.documentElement.scrollHeight);
+    });
+    const last = page.locator('nav.jump a').last();
+    await expect(last).toHaveAttribute('aria-current', 'location');
+    // How far the link's end is past the bar's: under a pixel is wholly in.
+    const past = (): Promise<number> =>
+      last.evaluate((link) => {
+        const list = link.closest('ul');
+        if (list === null) throw new Error('the link is in no list');
+        return (
+          link.getBoundingClientRect().right -
+          list.getBoundingClientRect().right
+        );
+      });
+    expect(await past()).toBeLessThanOrEqual(1);
+    release();
+    await expect.poll(fonts).toEqual({ loaded: 3, loading: 0 });
+    await page.evaluate(
+      () =>
+        new Promise<void>((done) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => done())),
+        ),
+    );
+    expect(await past()).toBeLessThanOrEqual(1);
+  });
+});
 
 test.describe('with script off', () => {
   test.use({ javaScriptEnabled: false });
