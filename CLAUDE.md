@@ -172,7 +172,8 @@ commit of its own that says what it is for.
   stuck, then the last row whose top, less its scroll margin, is at the
   header's foot, the last at the page's foot), which also brings that link,
   and one Tab reaches, wholly into the bar (the current one again when a link
-  changes size, since the links' font may come after), and sets `--jump-height` to the
+  or the bar changes size, since the links' font may come after and a phone may
+  be turned), and sets `--jump-height` to the
   header's height so that the page's `scroll-padding-top` keeps what is
   scrolled to below it (a page without the bar has the stylesheet's one line);
   `index.astro`, `404.astro` and `privacy.astro` are the pages, `Feature`, `Row` and
@@ -673,8 +674,9 @@ Every new thing is taken through each of these that it can reach.
 |                                     | the foot one curve), script off; heard whole, its case     |
 | `tests/e2e/jump.spec.ts`            | the rows' bar: at the top, each row jumped to below it and |
 |                                     | the one marked, wholly in a phone's bar, also when the     |
-|                                     | bold font comes late, none at the top; script off lists    |
-|                                     | all and marks none                                         |
+|                                     | bold font comes late or the phone is turned; a swiped bar  |
+|                                     | left alone when only the height changes; none at the top;  |
+|                                     | script off lists all and marks none                        |
 | `tests/e2e/privacy.spec.ts`         | the privacy page: sections, links, 80-character line       |
 | `tests/e2e/rows.spec.ts`            | edge arrows, marks and words, ends; a phone's rows         |
 | `tests/e2e/arrows.spec.ts`          | at rest no card wholly in is under an arrow: presses       |
