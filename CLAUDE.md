@@ -1023,6 +1023,13 @@ The nine points of the definition of done, as this project has them.
   it was not played to the end), and its picture is a capture of the live game
   with its menu hidden, not one of the owner's painted covers. It has no loop.
 
+- **Intrinsic Scroller's card is a draft** (2026-12-23): it too is on GitHub
+  Pages (`https://onion2k.github.io/intrinsic/`, the repository `intrinsic`).
+  Its row (Generative art), kind, description, alt words and `needs: []` are
+  Claude's (the wheel, an arrow key and a swipe on an emulated phone each
+  moved it a chapter or more), and its picture is a capture of its Tide
+  chapter with its rail hidden, not a painted cover. It has no loop.
+
 - **A scrollbar is only seen with flags.** Headless Chromium on this Mac
   draws none, so `rows.spec.ts` and `nojs.spec.ts` launch with
   `--disable-features=OverlayScrollbar` and without `--hide-scrollbars`;

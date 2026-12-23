@@ -1,0 +1,7 @@
+title: 'Intrinsic Scroller'
+kind: toy
+description: 'Scroll through twenty-four chapters of op art, each one bending into the next. After the demo Intrinsic Gravity, by Still.'
+picture: ../pictures/intrinsic-scroller.webp
+pictureAlt: 'The Intrinsic Scroller title on a slanted black band, over rippling stripes in pink, violet and orange that close in on a triangle.'
+url: https://onion2k.github.io/intrinsic/
+needs: []
