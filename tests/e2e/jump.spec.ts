@@ -3,10 +3,12 @@
 // marked aria-current="location" (and underlined), a row jumped to stops
 // below the bar and is the one marked, on a phone the marked link is brought
 // wholly into the one-line bar without the page moving sideways, and stays
-// wholly in it when a font arrives after it was brought there, and with
+// wholly in it when a font arrives after it was brought there or the window
+// is narrowed (a phone turned upright), a bar the reader has swiped along is
+// left alone when only the window's height changes, and with
 // script off the bar still lists every row and marks none. Without it the bar
 // could cover what it jumps to, or name a row the reader has left.
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { test } from '../clock';
 import { readRows } from './catalogue';
 
@@ -21,6 +23,35 @@ function marked(page: Page): Promise<string[]> {
   return page
     .locator('nav.jump a[aria-current="location"]')
     .evaluateAll((all) => all.map((el) => el.textContent?.trim() ?? ''));
+}
+
+/** How far a link is past each end of the bar: under a pixel is wholly in. */
+function past(link: Locator): Promise<{ start: number; end: number }> {
+  return link.evaluate((el) => {
+    const list = el.closest('ul');
+    if (list === null) throw new Error('the link is in no list');
+    const [at, bar] = [
+      el.getBoundingClientRect(),
+      list.getBoundingClientRect(),
+    ];
+    return { start: bar.left - at.left, end: at.right - bar.right };
+  });
+}
+
+async function expectWhollyIn(link: Locator): Promise<void> {
+  const { start, end } = await past(link);
+  expect(start, 'past the start').toBeLessThanOrEqual(1);
+  expect(end, 'past the end').toBeLessThanOrEqual(1);
+}
+
+/** Long enough for a resize to be heard, laid out and drawn. */
+function twoFrames(page: Page): Promise<void> {
+  return page.evaluate(
+    () =>
+      new Promise<void>((done) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => done())),
+      ),
+  );
 }
 
 for (const viewport of [
@@ -127,26 +158,62 @@ test.describe('at 390 wide, the bold font late', () => {
     });
     const last = page.locator('nav.jump a').last();
     await expect(last).toHaveAttribute('aria-current', 'location');
-    // How far the link's end is past the bar's: under a pixel is wholly in.
-    const past = (): Promise<number> =>
-      last.evaluate((link) => {
-        const list = link.closest('ul');
-        if (list === null) throw new Error('the link is in no list');
-        return (
-          link.getBoundingClientRect().right -
-          list.getBoundingClientRect().right
-        );
-      });
-    expect(await past()).toBeLessThanOrEqual(1);
+    await expectWhollyIn(last);
     release();
     await expect.poll(fonts).toEqual({ loaded: 3, loading: 0 });
-    await page.evaluate(
-      () =>
-        new Promise<void>((done) =>
-          requestAnimationFrame(() => requestAnimationFrame(() => done())),
-        ),
-    );
-    expect(await past()).toBeLessThanOrEqual(1);
+    await twoFrames(page);
+    await expectWhollyIn(last);
+  });
+});
+
+test.describe('a phone turned, and its address bar hiding', () => {
+  // On its side a phone's bar shows more links than upright. Turned upright
+  // with the last row still current, the bar was left where it was and the
+  // current link was 356px past its end.
+  test('turned upright with the row the same, the marked link is wholly in the bar', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await ready(page);
+    await page.evaluate(() => document.fonts.ready);
+    const last = page.locator('nav.jump a').last();
+    await last.click();
+    await expect(last).toHaveAttribute('aria-current', 'location');
+    await expectWhollyIn(last);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await twoFrames(page);
+    await expect(last).toHaveAttribute('aria-current', 'location');
+    await expectWhollyIn(last);
+  });
+
+  // The window's height alone changes as a phone's address bar hides and shows,
+  // which is no reason to take the bar from where the reader has swiped it.
+  test('a bar the reader has swiped along stays there when only the height changes', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 780 });
+    await ready(page);
+    await page.evaluate(() => document.fonts.ready);
+    // A row in the middle, so that the page's foot is not what marks it.
+    const link = page
+      .locator('nav.jump a')
+      .nth(Math.floor(catalogue.rows.length / 2));
+    await link.click();
+    await expect(link).toHaveAttribute('aria-current', 'location');
+    await expectWhollyIn(link);
+    const list = page.locator('nav.jump ul');
+    await list.evaluate((el) => {
+      el.scrollLeft = 0;
+    });
+    // The swipe took the current link out of the bar: there is something to
+    // bring back, and so something to leave alone.
+    expect((await past(link)).end).toBeGreaterThan(1);
+    for (const height of [844, 780]) {
+      await page.setViewportSize({ width: 390, height });
+      await twoFrames(page);
+      await expect(link).toHaveAttribute('aria-current', 'location');
+      expect(await list.evaluate((el) => el.scrollLeft)).toBe(0);
+    }
   });
 });
 
